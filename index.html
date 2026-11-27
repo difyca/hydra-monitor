@@ -97,6 +97,35 @@ h1 {
     margin-top: 8px;
 }
 
+.week-selector {
+    margin-bottom: 20px;
+}
+
+.week-selector label {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+select {
+    width: 100%;
+    max-width: 350px;
+    padding: 13px 15px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+select:focus {
+    border-color: var(--blue);
+}
+
 .cards {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -285,6 +314,13 @@ footer {
     </div>
 </header>
 
+<section class="week-selector">
+    <label for="week-select">Consultar semana Bellatra</label>
+    <select id="week-select" disabled>
+        <option>Carregando semanas...</option>
+    </select>
+</section>
+
 <section class="cards">
     <div class="card">
         <div class="card-label">Posição Hydra</div>
@@ -335,7 +371,7 @@ footer {
 </section>
 
 <section class="panel">
-    <h2>📋 Últimas consultas</h2>
+    <h2>📋 Últimas consultas da semana</h2>
     <div class="table-wrap">
         <table>
             <thead>
@@ -354,7 +390,7 @@ footer {
 </section>
 
 <section class="panel">
-    <h2>🚨 Eventos da liderança</h2>
+    <h2>🚨 Eventos da liderança na semana</h2>
     <div id="events">
         <div class="empty">Carregando eventos...</div>
     </div>
@@ -371,6 +407,9 @@ footer {
 </div>
 
 <script>
+let dadosMonitor = null;
+let semanaSelecionada = null;
+
 const numero = valor =>
     Number(valor || 0).toLocaleString("pt-BR");
 
@@ -384,7 +423,7 @@ function escapar(texto) {
     })[caractere]);
 }
 
-// Datas e horários no padrão brasileiro e fuso de Brasília.
+// Data e horário no padrão brasileiro e fuso de Brasília.
 function dataFormatada(valor) {
     if (!valor) return "--";
 
@@ -404,7 +443,7 @@ function dataFormatada(valor) {
     });
 }
 
-// Semana Bellatra no padrão DD/MM/AAAA.
+// Data da semana no formato DD/MM/AAAA.
 function dataSemanaFormatada(valor) {
     if (!valor) return "--";
 
@@ -417,12 +456,49 @@ function dataSemanaFormatada(valor) {
     return `${dia}/${mes}/${ano}`;
 }
 
+function preencherSeletor(historico) {
+    const seletor = document.getElementById("week-select");
+
+    const semanas = [
+        ...new Set(
+            historico
+                .map(item => item.semana_bellatra)
+                .filter(Boolean)
+        )
+    ].sort((a, b) => b.localeCompare(a));
+
+    seletor.innerHTML = "";
+
+    if (!semanas.length) {
+        seletor.innerHTML = "<option>Nenhuma semana encontrada</option>";
+        seletor.disabled = true;
+        return;
+    }
+
+    semanas.forEach(semana => {
+        const opcao = document.createElement("option");
+
+        opcao.value = semana;
+        opcao.textContent = "Semana iniciada em " +
+            dataSemanaFormatada(semana);
+
+        seletor.appendChild(opcao);
+    });
+
+    if (!semanaSelecionada || !semanas.includes(semanaSelecionada)) {
+        semanaSelecionada = semanas[0];
+    }
+
+    seletor.value = semanaSelecionada;
+    seletor.disabled = false;
+}
+
 function desenharGrafico(historico) {
     const canvas = document.getElementById("chart");
     const info = document.getElementById("chart-info");
     const ctx = canvas.getContext("2d");
 
-    const registros = historico.slice(-30);
+    const registros = historico.slice(-50);
 
     const largura = canvas.clientWidth;
     const altura = canvas.clientHeight;
@@ -436,12 +512,13 @@ function desenharGrafico(historico) {
 
     if (registros.length < 2) {
         info.textContent =
-            "O gráfico aparecerá quando houver pelo menos duas consultas registradas.";
+            "O gráfico aparecerá quando houver pelo menos duas consultas nesta semana.";
         return;
     }
 
     info.textContent =
-        "Exibindo as últimas " + registros.length + " consultas.";
+        "Exibindo " + registros.length +
+        " consultas da semana selecionada.";
 
     const valores = registros.map(item =>
         Number(item.pontuacao_hydra || 0)
@@ -519,15 +596,25 @@ function desenharGrafico(historico) {
     ctx.fillText("Atual", largura - 45, altura - 8);
 }
 
-function atualizarPainel(dados) {
-    const historico = dados.historico || [];
-    const eventos = dados.eventos || [];
+function atualizarSemana() {
+    if (!dadosMonitor) return;
 
-    if (!historico.length) {
-        throw new Error("O histórico ainda não possui consultas.");
-    }
+    const historicoCompleto = dadosMonitor.historico || [];
+    const eventosCompletos = dadosMonitor.eventos || [];
 
-    const atual = historico[historico.length - 1];
+    const historicoSemana = historicoCompleto.filter(
+        item => item.semana_bellatra === semanaSelecionada
+    );
+
+    const eventosSemana = eventosCompletos.filter(
+        item => item.semana_bellatra === semanaSelecionada
+    );
+
+    if (!historicoSemana.length) return;
+
+    // A última consulta da semana representa o ranking mais recente
+    // que foi armazenado para aquela semana.
+    const atual = historicoSemana[historicoSemana.length - 1];
 
     const posicao = Number(atual.posicao_hydra);
     const pontosHydra = Number(atual.pontuacao_hydra);
@@ -542,7 +629,6 @@ function atualizarPainel(dados) {
     document.getElementById("difference").textContent =
         numero(diferenca);
 
-    // Semana Bellatra agora aparece como DD/MM/AAAA.
     document.getElementById("week").textContent =
         dataSemanaFormatada(atual.semana_bellatra);
 
@@ -554,15 +640,13 @@ function atualizarPainel(dados) {
     document.getElementById("difference").className =
         "card-value " + (lideranca ? "green" : "red");
 
-    document.getElementById("updated").textContent =
-        "Última consulta: " + dataFormatada(dados.ultima_atualizacao);
-
     const ranking = (atual.ranking || []).slice().sort(
         (a, b) => Number(a.posicao) - Number(b.posicao)
     );
 
     document.getElementById("ranking").innerHTML =
-        ranking.map(clan => {
+        ranking.length
+        ? ranking.map(clan => {
             const ehHydra =
                 String(clan.cla).toLowerCase() === "hydra";
 
@@ -573,9 +657,10 @@ function atualizarPainel(dados) {
                     <td>${numero(clan.pontuacao)}</td>
                 </tr>
             `;
-        }).join("");
+        }).join("")
+        : '<tr><td colspan="3">Ranking não disponível.</td></tr>';
 
-    const consultas = historico.slice(-15).reverse();
+    const consultas = historicoSemana.slice(-15).reverse();
 
     document.getElementById("history").innerHTML =
         consultas.map(item => `
@@ -591,7 +676,7 @@ function atualizarPainel(dados) {
             </tr>
         `).join("");
 
-    const ultimosEventos = eventos.slice(-15).reverse();
+    const ultimosEventos = eventosSemana.slice(-15).reverse();
 
     document.getElementById("events").innerHTML =
         ultimosEventos.length
@@ -603,8 +688,8 @@ function atualizarPainel(dados) {
                 <div class="event">
                     <div class="event-title ${perda ? "red" : "green"}">
                         ${perda
-                            ? "🔴 Perda da liderança"
-                            : "🟢 Recuperação da liderança"}
+                            ? "Perda da liderança"
+                            : "Recuperação da liderança"}
                     </div>
                     <div class="event-info">
                         Data: ${dataFormatada(evento.data_hora)}<br>
@@ -615,12 +700,9 @@ function atualizarPainel(dados) {
                 </div>
             `;
         }).join("")
-        : '<div class="empty">Nenhuma perda ou recuperação registrada até o momento.</div>';
+        : '<div class="empty">Nenhuma perda ou recuperação registrada nesta semana.</div>';
 
-    desenharGrafico(historico);
-
-    document.getElementById("status").textContent =
-        "MONITORAMENTO ATIVO";
+    desenharGrafico(historicoSemana);
 }
 
 async function carregarDados() {
@@ -636,7 +718,16 @@ async function carregarDados() {
 
         const dados = await resposta.json();
 
-        atualizarPainel(dados);
+        dadosMonitor = dados;
+
+        document.getElementById("updated").textContent =
+            "Última consulta: " + dataFormatada(dados.ultima_atualizacao);
+
+        preencherSeletor(dados.historico || []);
+        atualizarSemana();
+
+        document.getElementById("status").textContent =
+            "MONITORAMENTO ATIVO";
 
     } catch (erro) {
         console.error(erro);
@@ -649,11 +740,21 @@ async function carregarDados() {
     }
 }
 
+document.getElementById("week-select").addEventListener(
+    "change",
+    function() {
+        semanaSelecionada = this.value;
+        atualizarSemana();
+    }
+);
+
 carregarDados();
 
 setInterval(carregarDados, 5 * 60 * 1000);
 
-window.addEventListener("resize", carregarDados);
+window.addEventListener("resize", function() {
+    atualizarSemana();
+});
 </script>
 
 </body>
