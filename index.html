@@ -1,0 +1,638 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>HYDRA MONITOR | Bellatra Awell</title>
+
+<style>
+:root {
+    --bg: #0b1220;
+    --panel: #151f30;
+    --panel2: #1b293d;
+    --border: #29384d;
+    --text: #edf3fc;
+    --muted: #91a2b9;
+    --green: #35d49a;
+    --red: #ff6474;
+    --blue: #65a9ff;
+    --gold: #f5c76b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+    width: min(1100px, 94%);
+    margin: auto;
+    padding: 30px 0 45px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #243650;
+    font-size: 27px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 1.5px;
+}
+
+.status {
+    color: var(--green);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 7px;
+}
+
+.updated {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.card, .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.card {
+    padding: 20px;
+    min-height: 125px;
+}
+
+.card-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.card-value {
+    font-size: 27px;
+    font-weight: bold;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.green { color: var(--green); }
+.red { color: var(--red); }
+.gold { color: var(--gold); }
+.blue { color: var(--blue); }
+
+.panel {
+    padding: 21px;
+    margin-bottom: 18px;
+}
+
+.panel h2 {
+    font-size: 16px;
+    margin: 0 0 18px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th {
+    text-align: left;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: normal;
+    text-transform: uppercase;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 15px 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+.hydra-row {
+    background: rgba(53, 212, 154, 0.08);
+}
+
+.position {
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 260px;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.event {
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: var(--panel2);
+}
+
+.event-title {
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.event-info {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.empty {
+    color: var(--muted);
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 28px;
+}
+
+@media (max-width: 750px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    .card-value {
+        font-size: 22px;
+    }
+
+    header {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 420px) {
+    .container {
+        width: 92%;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card-value {
+        font-size: 19px;
+    }
+
+    .logo-icon {
+        width: 43px;
+        height: 43px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="logo">
+        <div class="logo-icon">🐉</div>
+        <div>
+            <h1>HYDRA MONITOR</h1>
+            <div class="subtitle">PRISTON TALE BRASIL • AWELL</div>
+        </div>
+    </div>
+
+    <div>
+        <div class="status" id="status">CONECTANDO</div>
+        <div class="updated" id="updated">Aguardando dados...</div>
+    </div>
+</header>
+
+<section class="cards">
+    <div class="card">
+        <div class="card-label">Posição Hydra</div>
+        <div class="card-value gold" id="position">--</div>
+    </div>
+
+    <div class="card">
+        <div class="card-label">Pontuação Hydra</div>
+        <div class="card-value blue" id="score">--</div>
+    </div>
+
+    <div class="card">
+        <div class="card-label" id="difference-label">Vantagem</div>
+        <div class="card-value green" id="difference">--</div>
+    </div>
+
+    <div class="card">
+        <div class="card-label">Semana Bellatra</div>
+        <div class="card-value" id="week">--</div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>🏆 Ranking Bellatra — Awell</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Posição</th>
+                    <th>Clã</th>
+                    <th>Pontuação</th>
+                </tr>
+            </thead>
+            <tbody id="ranking">
+                <tr><td colspan="3">Carregando ranking...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>📈 Evolução da pontuação Hydra</h2>
+    <div class="chart-container">
+        <canvas id="chart"></canvas>
+    </div>
+    <div class="empty" id="chart-info"></div>
+</section>
+
+<section class="panel">
+    <h2>📋 Últimas consultas</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Data e hora</th>
+                    <th>Posição</th>
+                    <th>Pontuação</th>
+                    <th>Situação</th>
+                </tr>
+            </thead>
+            <tbody id="history">
+                <tr><td colspan="4">Carregando histórico...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>🚨 Eventos da liderança</h2>
+    <div id="events">
+        <div class="empty">Carregando eventos...</div>
+    </div>
+</section>
+
+<footer>
+    HYDRA MONITOR • Monitoramento automático do Bellatra
+    <br><br>
+    Dados obtidos do ranking oficial do Priston Tale Brasil.
+    <br>
+    Atualização automática do painel a cada 5 minutos.
+</footer>
+
+</div>
+
+<script>
+const numero = valor =>
+    Number(valor || 0).toLocaleString("pt-BR");
+
+function escapar(texto) {
+    return String(texto ?? "").replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[caractere]);
+}
+
+function dataFormatada(valor) {
+    if (!valor) return "--";
+
+    const data = new Date(valor);
+
+    if (isNaN(data)) return "--";
+
+    return data.toLocaleString("pt-BR", {
+        timeZone: "America/Sao_Paulo"
+    });
+}
+
+function desenharGrafico(historico) {
+    const canvas = document.getElementById("chart");
+    const info = document.getElementById("chart-info");
+    const ctx = canvas.getContext("2d");
+
+    const registros = historico.slice(-30);
+
+    const largura = canvas.clientWidth;
+    const altura = canvas.clientHeight;
+    const escala = window.devicePixelRatio || 1;
+
+    canvas.width = largura * escala;
+    canvas.height = altura * escala;
+
+    ctx.scale(escala, escala);
+    ctx.clearRect(0, 0, largura, altura);
+
+    if (registros.length < 2) {
+        info.textContent =
+            "O gráfico aparecerá quando houver pelo menos duas consultas registradas.";
+        return;
+    }
+
+    info.textContent =
+        "Exibindo as últimas " + registros.length + " consultas.";
+
+    const valores = registros.map(item =>
+        Number(item.pontuacao_hydra || 0)
+    );
+
+    const minimo = Math.min(...valores);
+    const maximo = Math.max(...valores);
+
+    const margem = (maximo - minimo) * 0.2 || maximo * 0.01 || 1;
+
+    const menor = minimo - margem;
+    const maior = maximo + margem;
+
+    const esquerda = 65;
+    const direita = 15;
+    const topo = 15;
+    const base = altura - 35;
+
+    const areaLargura = largura - esquerda - direita;
+    const areaAltura = base - topo;
+
+    ctx.font = "11px Arial";
+    ctx.fillStyle = "#91a2b9";
+    ctx.strokeStyle = "#29384d";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+        const y = topo + areaAltura * i / 4;
+        const valor = maior - (maior - menor) * i / 4;
+
+        ctx.beginPath();
+        ctx.moveTo(esquerda, y);
+        ctx.lineTo(largura - direita, y);
+        ctx.stroke();
+
+        ctx.fillText(
+            (valor / 1000000).toFixed(1) + "M",
+            5,
+            y + 4
+        );
+    }
+
+    ctx.beginPath();
+
+    valores.forEach((valor, i) => {
+        const x = esquerda +
+            (areaLargura * i / (valores.length - 1));
+
+        const y = base -
+            ((valor - menor) / (maior - menor)) * areaAltura;
+
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+    });
+
+    ctx.strokeStyle = "#35d49a";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    valores.forEach((valor, i) => {
+        const x = esquerda +
+            (areaLargura * i / (valores.length - 1));
+
+        const y = base -
+            ((valor - menor) / (maior - menor)) * areaAltura;
+
+        ctx.beginPath();
+        ctx.arc(x, y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = "#35d49a";
+        ctx.fill();
+    });
+
+    ctx.fillStyle = "#91a2b9";
+    ctx.fillText("Início", esquerda, altura - 8);
+    ctx.fillText("Atual", largura - 45, altura - 8);
+}
+
+function atualizarPainel(dados) {
+    const historico = dados.historico || [];
+    const eventos = dados.eventos || [];
+
+    if (!historico.length) {
+        throw new Error("O histórico ainda não possui consultas.");
+    }
+
+    const atual = historico[historico.length - 1];
+
+    const posicao = Number(atual.posicao_hydra);
+    const pontosHydra = Number(atual.pontuacao_hydra);
+    const diferenca = Number(atual.diferenca_pontos);
+
+    document.getElementById("position").textContent =
+        posicao + "º lugar";
+
+    document.getElementById("score").textContent =
+        numero(pontosHydra);
+
+    document.getElementById("difference").textContent =
+        numero(diferenca);
+
+    document.getElementById("week").textContent =
+        atual.semana_bellatra || "--";
+
+    const lideranca = posicao === 1;
+
+    document.getElementById("difference-label").textContent =
+        lideranca ? "Vantagem sobre o 2º" : "Distância até o líder";
+
+    document.getElementById("difference").className =
+        "card-value " + (lideranca ? "green" : "red");
+
+    document.getElementById("updated").textContent =
+        "Última consulta: " + dataFormatada(dados.ultima_atualizacao);
+
+    const ranking = (atual.ranking || []).slice().sort(
+        (a, b) => Number(a.posicao) - Number(b.posicao)
+    );
+
+    document.getElementById("ranking").innerHTML =
+        ranking.map(clan => {
+            const ehHydra =
+                String(clan.cla).toLowerCase() === "hydra";
+
+            return `
+                <tr class="${ehHydra ? "hydra-row" : ""}">
+                    <td class="position">${escapar(clan.posicao)}º</td>
+                    <td>${escapar(clan.cla)}</td>
+                    <td>${numero(clan.pontuacao)}</td>
+                </tr>
+            `;
+        }).join("");
+
+    const consultas = historico.slice(-15).reverse();
+
+    document.getElementById("history").innerHTML =
+        consultas.map(item => `
+            <tr>
+                <td>${dataFormatada(item.data_hora)}</td>
+                <td>${escapar(item.posicao_hydra)}º</td>
+                <td>${numero(item.pontuacao_hydra)}</td>
+                <td class="${item.situacao === "NA_LIDERANCA" ? "green" : "red"}">
+                    ${item.situacao === "NA_LIDERANCA"
+                        ? "Na liderança"
+                        : "Fora da liderança"}
+                </td>
+            </tr>
+        `).join("");
+
+    const ultimosEventos = eventos.slice(-15).reverse();
+
+    document.getElementById("events").innerHTML =
+        ultimosEventos.length
+        ? ultimosEventos.map(evento => {
+            const perda =
+                evento.tipo === "PERDA_DA_LIDERANCA";
+
+            return `
+                <div class="event">
+                    <div class="event-title ${perda ? "red" : "green"}">
+                        ${perda
+                            ? "🔴 Perda da liderança"
+                            : "🟢 Recuperação da liderança"}
+                    </div>
+                    <div class="event-info">
+                        Data: ${dataFormatada(evento.data_hora)}<br>
+                        Clã líder: ${escapar(evento.cla_lider)}<br>
+                        Pontuação Hydra: ${numero(evento.pontuacao_hydra)}<br>
+                        Pontuação líder: ${numero(evento.pontuacao_lider)}
+                    </div>
+                </div>
+            `;
+        }).join("")
+        : '<div class="empty">Nenhuma perda ou recuperação registrada até o momento.</div>';
+
+    desenharGrafico(historico);
+
+    document.getElementById("status").textContent =
+        "MONITORAMENTO ATIVO";
+}
+
+async function carregarDados() {
+    try {
+        const resposta = await fetch(
+            "./historico.json?atualizacao=" + Date.now(),
+            { cache: "no-store" }
+        );
+
+        if (!resposta.ok) {
+            throw new Error("Não foi possível acessar historico.json.");
+        }
+
+        const dados = await resposta.json();
+
+        atualizarPainel(dados);
+
+    } catch (erro) {
+        console.error(erro);
+
+        document.getElementById("status").textContent =
+            "ERRO AO CARREGAR";
+
+        document.getElementById("updated").textContent =
+            erro.message;
+    }
+}
+
+carregarDados();
+
+setInterval(carregarDados, 5 * 60 * 1000);
+
+window.addEventListener("resize", carregarDados);
+</script>
+
+</body>
+</html>
