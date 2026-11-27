@@ -213,9 +213,36 @@ tr:last-child td { border-bottom: none; }
     height: 260px;
 }
 
+.chart-container.large {
+    height: 300px;
+}
+
 canvas {
     width: 100%;
     height: 100%;
+    display: block;
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    margin-top: 14px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.legend-color {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
 }
 
 .event {
@@ -421,6 +448,30 @@ footer {
 </section>
 
 <section class="panel">
+    <h2>📊 Evolução histórica da pontuação Hydra</h2>
+    <p class="panel-subtitle">
+        Compara a pontuação da Hydra na última consulta registrada de cada semana.
+    </p>
+    <div class="chart-container large">
+        <canvas id="weekly-score-chart"></canvas>
+    </div>
+    <div class="empty" id="weekly-score-info"></div>
+</section>
+
+<section class="panel">
+    <h2>⚔️ Disputa histórica entre clãs</h2>
+    <p class="panel-subtitle">
+        Compara a Hydra com os quatro clãs que mais aparecem entre os cinco primeiros
+        colocados nas semanas registradas.
+    </p>
+    <div class="chart-container large">
+        <canvas id="clan-comparison-chart"></canvas>
+    </div>
+    <div class="chart-legend" id="clan-chart-legend"></div>
+    <div class="empty" id="clan-comparison-info"></div>
+</section>
+
+<section class="panel">
     <h2>👑 Histórico de campeões</h2>
     <p class="panel-subtitle">
         Campeões identificados pela última consulta registrada de cada semana.
@@ -463,7 +514,7 @@ footer {
 </section>
 
 <section class="panel">
-    <h2>📈 Evolução da pontuação Hydra</h2>
+    <h2>📈 Evolução da pontuação Hydra na semana</h2>
     <div class="chart-container">
         <canvas id="chart"></canvas>
     </div>
@@ -734,7 +785,7 @@ function renderizarDesempenho(historicoCompleto) {
 
     const semanasExibidas = semanas.slice().reverse();
 
-    corpo.innerHTML = semanasExibidas.map((item, indice) => {
+    corpo.innerHTML = semanasExibidas.map(item => {
         const indiceOriginal = semanas.indexOf(item);
         const anterior = semanas[indiceOriginal - 1];
 
@@ -804,6 +855,255 @@ function renderizarHistoricoCampeoes(historicoCompleto) {
     }).join("");
 }
 
+/* FUNÇÕES DOS NOVOS GRÁFICOS HISTÓRICOS */
+
+function desenharGraficoHistorico(canvasId, infoId, datasets, labels, mensagemVazia) {
+    const canvas = document.getElementById(canvasId);
+    const info = document.getElementById(infoId);
+    const ctx = canvas.getContext("2d");
+
+    const largura = canvas.clientWidth;
+    const altura = canvas.clientHeight;
+    const escala = window.devicePixelRatio || 1;
+
+    canvas.width = Math.round(largura * escala);
+    canvas.height = Math.round(altura * escala);
+
+    ctx.setTransform(escala, 0, 0, escala, 0, 0);
+    ctx.clearRect(0, 0, largura, altura);
+
+    const valoresValidos = datasets.flatMap(dataset =>
+        dataset.values.filter(valor =>
+            valor !== null && Number.isFinite(valor)
+        )
+    );
+
+    if (!labels.length || !valoresValidos.length) {
+        info.textContent = mensagemVazia;
+        return;
+    }
+
+    info.textContent = labels.length === 1
+        ? "Há apenas uma semana registrada. O gráfico será ampliado conforme novas semanas forem armazenadas."
+        : "Exibindo " + labels.length + " semanas registradas.";
+
+    let minimo = Math.min(...valoresValidos);
+    let maximo = Math.max(...valoresValidos);
+
+    const margem = (maximo - minimo) * 0.15 || maximo * 0.02 || 1;
+
+    minimo = Math.max(0, minimo - margem);
+    maximo = maximo + margem;
+
+    const esquerda = 76;
+    const direita = 18;
+    const topo = 20;
+    const base = altura - 42;
+
+    const areaLargura = Math.max(1, largura - esquerda - direita);
+    const areaAltura = Math.max(1, base - topo);
+
+    ctx.font = "11px Arial";
+    ctx.fillStyle = "#91a2b9";
+    ctx.strokeStyle = "#29384d";
+    ctx.lineWidth = 1;
+
+    for (let i = 0; i <= 4; i++) {
+        const y = topo + areaAltura * i / 4;
+        const valor = maximo - (maximo - minimo) * i / 4;
+
+        ctx.beginPath();
+        ctx.moveTo(esquerda, y);
+        ctx.lineTo(largura - direita, y);
+        ctx.stroke();
+
+        ctx.fillText(
+            (valor / 1000000).toLocaleString("pt-BR", {
+                maximumFractionDigits: 1
+            }) + "M",
+            5,
+            y + 4
+        );
+    }
+
+    const posicaoX = indice => labels.length === 1
+        ? esquerda + areaLargura / 2
+        : esquerda + areaLargura * indice / (labels.length - 1);
+
+    const posicaoY = valor =>
+        base - ((valor - minimo) / (maximo - minimo)) * areaAltura;
+
+    datasets.forEach(dataset => {
+        ctx.beginPath();
+
+        let iniciou = false;
+
+        dataset.values.forEach((valor, indice) => {
+            if (valor === null || !Number.isFinite(valor)) {
+                iniciou = false;
+                return;
+            }
+
+            const x = posicaoX(indice);
+            const y = posicaoY(valor);
+
+            if (!iniciou) {
+                ctx.moveTo(x, y);
+                iniciou = true;
+            } else {
+                ctx.lineTo(x, y);
+            }
+        });
+
+        ctx.strokeStyle = dataset.color;
+        ctx.lineWidth = dataset.name.toLowerCase() === "hydra" ? 3.5 : 2.2;
+        ctx.stroke();
+
+        dataset.values.forEach((valor, indice) => {
+            if (valor === null || !Number.isFinite(valor)) return;
+
+            const x = posicaoX(indice);
+            const y = posicaoY(valor);
+
+            ctx.beginPath();
+            ctx.arc(x, y, dataset.name.toLowerCase() === "hydra" ? 4 : 3, 0, Math.PI * 2);
+            ctx.fillStyle = dataset.color;
+            ctx.fill();
+        });
+    });
+
+    ctx.fillStyle = "#91a2b9";
+    ctx.textAlign = "center";
+
+    const quantidadeEtiquetas = Math.min(labels.length, 8);
+
+    for (let i = 0; i < quantidadeEtiquetas; i++) {
+        const indice = quantidadeEtiquetas === 1
+            ? 0
+            : Math.round(i * (labels.length - 1) / (quantidadeEtiquetas - 1));
+
+        const x = posicaoX(indice);
+
+        ctx.fillText(
+            dataSemanaFormatada(labels[indice]),
+            x,
+            altura - 12
+        );
+    }
+
+    ctx.textAlign = "left";
+}
+
+function renderizarGraficoHistoricoHydra(historicoCompleto) {
+    const semanas = obterDadosPorSemana(historicoCompleto);
+
+    const labels = semanas.map(item => item.semana);
+
+    const dataset = {
+        name: "Hydra",
+        color: "#35d49a",
+        values: semanas.map(item => item.pontuacao || null)
+    };
+
+    desenharGraficoHistorico(
+        "weekly-score-chart",
+        "weekly-score-info",
+        [dataset],
+        labels,
+        "O gráfico aparecerá quando houver pontuações registradas."
+    );
+}
+
+function renderizarGraficoDisputaClas(historicoCompleto) {
+    const semanas = obterDadosPorSemana(historicoCompleto);
+
+    const frequencia = {};
+
+    semanas.forEach(item => {
+        obterRanking(item.registro.ranking)
+            .slice(0, 5)
+            .forEach(clan => {
+                const nome = String(clan.cla || "").trim();
+
+                if (!nome) return;
+
+                const chave = nome.toLowerCase();
+
+                if (!frequencia[chave]) {
+                    frequencia[chave] = {
+                        nome,
+                        quantidade: 0
+                    };
+                }
+
+                frequencia[chave].quantidade++;
+            });
+    });
+
+    const clãsSelecionados = Object.values(frequencia)
+        .sort((a, b) => b.quantidade - a.quantidade)
+        .slice(0, 5);
+
+    if (!clãsSelecionados.some(
+        clan => clan.nome.toLowerCase() === "hydra"
+    )) {
+        const hydra = Object.values(frequencia).find(
+            clan => clan.nome.toLowerCase() === "hydra"
+        );
+
+        if (hydra) {
+            clãsSelecionados.push(hydra);
+        }
+    }
+
+    const cores = [
+        "#35d49a",
+        "#65a9ff",
+        "#f5c76b",
+        "#ff6474",
+        "#b69cff",
+        "#50c8d8"
+    ];
+
+    const datasets = clãsSelecionados.map((clan, indice) => {
+        const chave = clan.nome.toLowerCase();
+
+        return {
+            name: clan.nome,
+            color: chave === "hydra" ? "#35d49a" : cores[indice % cores.length],
+            values: semanas.map(item => {
+                const encontrado = (item.registro.ranking || []).find(
+                    registro =>
+                        String(registro.cla || "").toLowerCase() === chave
+                );
+
+                return encontrado
+                    ? Number(encontrado.pontuacao || 0)
+                    : null;
+            })
+        };
+    });
+
+    const legenda = document.getElementById("clan-chart-legend");
+
+    legenda.innerHTML = datasets.map(dataset => `
+        <div class="legend-item">
+            <span class="legend-color" style="background:${dataset.color}"></span>
+            ${escapar(dataset.name)}
+        </div>
+    `).join("");
+
+    desenharGraficoHistorico(
+        "clan-comparison-chart",
+        "clan-comparison-info",
+        datasets,
+        semanas.map(item => item.semana),
+        "Ainda não há dados suficientes para comparar os clãs."
+    );
+}
+
+/* GRÁFICO DA SEMANA SELECIONADA */
+
 function desenharGrafico(historico) {
     const canvas = document.getElementById("chart");
     const info = document.getElementById("chart-info");
@@ -818,7 +1118,7 @@ function desenharGrafico(historico) {
     canvas.width = largura * escala;
     canvas.height = altura * escala;
 
-    ctx.scale(escala, escala);
+    ctx.setTransform(escala, 0, 0, escala, 0, 0);
     ctx.clearRect(0, 0, largura, altura);
 
     if (registros.length < 2) {
@@ -1037,6 +1337,10 @@ async function carregarDados() {
         preencherSeletor(historico);
         renderizarHistoricoCampeoes(historico);
         renderizarDesempenho(historico);
+
+        renderizarGraficoHistoricoHydra(historico);
+        renderizarGraficoDisputaClas(historico);
+
         atualizarSemana();
 
         document.getElementById("status").textContent =
@@ -1066,6 +1370,12 @@ carregarDados();
 setInterval(carregarDados, 5 * 60 * 1000);
 
 window.addEventListener("resize", function() {
+    if (!dadosMonitor) return;
+
+    const historico = dadosMonitor.historico || [];
+
+    renderizarGraficoHistoricoHydra(historico);
+    renderizarGraficoDisputaClas(historico);
     atualizarSemana();
 });
 </script>
