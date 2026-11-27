@@ -39,7 +39,6 @@ def enviar_telegram(mensagem):
     resposta.raise_for_status()
 
     resultado = resposta.json()
-
     if not resultado.get("ok"):
         raise RuntimeError("O Telegram não confirmou o envio da mensagem.")
 
@@ -57,7 +56,6 @@ def consultar_ranking():
 
     print(f"Status HTTP: {resposta.status_code}")
     resposta.raise_for_status()
-
     sopa = BeautifulSoup(resposta.text, "html.parser")
     tabelas = sopa.find_all("table")
 
@@ -102,7 +100,6 @@ def consultar_ranking():
         raise ValueError("Nenhum clã encontrado para Awell.")
 
     ranking.sort(key=lambda cla: cla["posicao"])
-
     return ranking
 
 
@@ -125,7 +122,8 @@ def carregar_historico():
             "cla": CLA_NOME,
             "ultima_atualizacao": None,
             "historico": [],
-            "eventos": []
+            "eventos": [],
+            "fechamentos_semanais": []
         }
 
     with ARQUIVO_HISTORICO.open("r", encoding="utf-8") as arquivo:
@@ -133,6 +131,7 @@ def carregar_historico():
 
     dados.setdefault("historico", [])
     dados.setdefault("eventos", [])
+    dados.setdefault("fechamentos_semanais", [])
 
     return dados
 
@@ -147,6 +146,153 @@ def salvar_historico(dados):
         )
 
     print("\nHistórico salvo em historico.json.")
+
+
+def fechar_semanas_anteriores(dados, semana_atual):
+    """
+    Fecha semanas anteriores quando o monitor identifica
+    que uma nova semana do Bellatra começou.
+
+    O resultado utiliza a última consulta armazenada
+    naquela semana.
+    """
+
+    semanas_ja_fechadas = {
+        item.get("semana_bellatra")
+        for item in dados["fechamentos_semanais"]
+    }
+
+    semanas_existentes = {
+        item.get("semana_bellatra")
+        for item in dados["historico"]
+        if item.get("semana_bellatra")
+    }
+
+    for semana in sorted(semanas_existentes):
+
+        # Não fecha a semana atual nem semanas futuras.
+        if semana >= semana_atual:
+            continue
+
+        # Não cria fechamento duplicado.
+        if semana in semanas_ja_fechadas:
+            continue
+
+        historico_semana = [
+            item for item in dados["historico"]
+            if item.get("semana_bellatra") == semana
+        ]
+
+        if not historico_semana:
+            continue
+
+        ultimo = historico_semana[-1]
+
+        ranking_final = sorted(
+            ultimo.get("ranking", []),
+            key=lambda cla: int(cla.get("posicao", 999999))
+        )
+
+        if not ranking_final:
+            print(
+                f"Não foi possível fechar a semana {semana}: "
+                "ranking não encontrado."
+            )
+            continue
+
+        campeao = ranking_final[0]
+
+        hydra = next(
+            (
+                cla for cla in ranking_final
+                if cla["cla"].lower() == CLA_NOME.lower()
+            ),
+            None
+        )
+
+        if hydra is None:
+            print(
+                f"Não foi possível fechar a semana {semana}: "
+                "Hydra não encontrado no ranking."
+            )
+            continue
+
+        if campeao["cla"].lower() == CLA_NOME.lower():
+            comparacao = next(
+                (
+                    cla for cla in ranking_final
+                    if cla["cla"].lower() != CLA_NOME.lower()
+                ),
+                None
+            )
+
+            diferenca = (
+                campeao["pontuacao"] - comparacao["pontuacao"]
+                if comparacao else 0
+            )
+
+            descricao_diferenca = "Vantagem Hydra sobre o segundo colocado"
+
+        else:
+            diferenca = (
+                campeao["pontuacao"] - hydra["pontuacao"]
+            )
+
+            descricao_diferenca = "Diferença para o clã campeão"
+
+        eventos_semana = [
+            evento for evento in dados["eventos"]
+            if evento.get("semana_bellatra") == semana
+        ]
+
+        total_perdas = sum(
+            1 for evento in eventos_semana
+            if evento.get("tipo") == "PERDA_DA_LIDERANCA"
+        )
+
+        total_recuperacoes = sum(
+            1 for evento in eventos_semana
+            if evento.get("tipo") == "RECUPERACAO_DA_LIDERANCA"
+        )
+
+        fechamento = {
+            "semana_bellatra": semana,
+            "data_ultima_consulta": ultimo.get("data_hora"),
+            "posicao_hydra": hydra["posicao"],
+            "pontuacao_hydra": hydra["pontuacao"],
+            "cla_campeao": campeao["cla"],
+            "pontuacao_campeao": campeao["pontuacao"],
+            "diferenca_pontos": diferenca,
+            "descricao_diferenca": descricao_diferenca,
+            "hydra_campea": (
+                campeao["cla"].lower() == CLA_NOME.lower()
+            ),
+            "total_perdas_lideranca": total_perdas,
+            "total_recuperacoes_lideranca": total_recuperacoes,
+            "total_consultas": len(historico_semana),
+            "ranking_final": ranking_final
+        }
+
+        dados["fechamentos_semanais"].append(fechamento)
+
+        print("\n========== FECHAMENTO SEMANAL ==========")
+        print(f"Semana: {semana}")
+        print(f"Campeão: {campeao['cla']}")
+        print(
+            f"Pontuação campeão: "
+            f"{formatar_pontos(campeao['pontuacao'])}"
+        )
+        print(f"Posição Hydra: {hydra['posicao']}º")
+        print(
+            f"Pontuação Hydra: "
+            f"{formatar_pontos(hydra['pontuacao'])}"
+        )
+        print(f"Consultas: {len(historico_semana)}")
+        print(f"Perdas da liderança: {total_perdas}")
+        print(f"Recuperações da liderança: {total_recuperacoes}")
+        print("========================================")
+
+        print(f"Semana {semana} encerrada e registrada.")
 
 
 def executar_monitor():
@@ -193,6 +339,9 @@ def executar_monitor():
         descricao_diferenca = "Distância até o primeiro colocado"
 
     dados = carregar_historico()
+
+    # Fecha semanas anteriores, se uma nova semana começou.
+    fechar_semanas_anteriores(dados, semana)
 
     registro = {
         "data_hora": agora.isoformat(),
@@ -291,6 +440,10 @@ def executar_monitor():
     print(f"Situação: {situacao}")
     print(f"Consultas armazenadas: {len(dados['historico'])}")
     print(f"Eventos registrados: {len(dados['eventos'])}")
+    print(
+        f"Semanas encerradas: "
+        f"{len(dados['fechamentos_semanais'])}"
+    )
     print("===================================")
 
     print("\nRANKING COMPLETO:")
