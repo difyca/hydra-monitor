@@ -1,0 +1,72 @@
+
+name: Teste dos Alertas Hydra
+
+on:
+  workflow_dispatch:
+
+jobs:
+  testar-alertas:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Enviar alertas simulados
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import urllib.request
+
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          chat_id = os.environ["TELEGRAM_CHAT_ID"]
+
+          url = f"https://api.telegram.org/bot{token}/sendMessage"
+
+          mensagens = [
+              (
+                  "🔴 HYDRA MONITOR — PERDA DA LIDERANÇA\n\n"
+                  "SIMULAÇÃO DE TESTE\n\n"
+                  "O clã Hydra caiu para o 2º lugar.\n\n"
+                  "Novo líder: RevoltZ\n"
+                  "Pontuação do líder: 610.624.272\n"
+                  "Pontuação Hydra: 600.000.000\n"
+                  "Distância até a liderança: 10.624.272 pontos\n\n"
+                  "Esta é apenas uma mensagem de teste."
+              ),
+              (
+                  "🟢 HYDRA MONITOR — LIDERANÇA RECUPERADA!\n\n"
+                  "SIMULAÇÃO DE TESTE\n\n"
+                  "O clã Hydra voltou ao 1º lugar!\n\n"
+                  "Pontuação Hydra: 620.327.160\n"
+                  "Segundo colocado: RevoltZ\n"
+                  "Pontuação do segundo colocado: 610.624.272\n"
+                  "Vantagem Hydra: 9.702.888 pontos\n\n"
+                  "Esta é apenas uma mensagem de teste."
+              )
+          ]
+
+          for mensagem in mensagens:
+              dados = {
+                  "chat_id": chat_id,
+                  "text": mensagem
+              }
+
+              requisicao = urllib.request.Request(
+                  url,
+                  data=json.dumps(dados).encode("utf-8"),
+                  headers={"Content-Type": "application/json"},
+                  method="POST"
+              )
+
+              with urllib.request.urlopen(requisicao, timeout=30) as resposta:
+                  resultado = json.loads(
+                      resposta.read().decode("utf-8")
+                  )
+
+              if not resultado.get("ok"):
+                  raise RuntimeError("Falha ao enviar alerta.")
+
+              print("Alerta enviado com sucesso.")
+          PY
