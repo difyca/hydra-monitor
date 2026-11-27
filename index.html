@@ -384,7 +384,7 @@ function escapar(texto) {
     })[caractere]);
 }
 
-// Datas no padrão brasileiro e horário de Brasília.
+// Datas e horários no padrão brasileiro e fuso de Brasília.
 function dataFormatada(valor) {
     if (!valor) return "--";
 
@@ -402,6 +402,19 @@ function dataFormatada(valor) {
         second: "2-digit",
         hour12: false
     });
+}
+
+// Semana Bellatra no padrão DD/MM/AAAA.
+function dataSemanaFormatada(valor) {
+    if (!valor) return "--";
+
+    const partes = String(valor).split("-");
+
+    if (partes.length !== 3) return valor;
+
+    const [ano, mes, dia] = partes;
+
+    return `${dia}/${mes}/${ano}`;
 }
 
 function desenharGrafico(historico) {
@@ -529,8 +542,9 @@ function atualizarPainel(dados) {
     document.getElementById("difference").textContent =
         numero(diferenca);
 
+    // Semana Bellatra agora aparece como DD/MM/AAAA.
     document.getElementById("week").textContent =
-        atual.semana_bellatra || "--";
+        dataSemanaFormatada(atual.semana_bellatra);
 
     const lideranca = posicao === 1;
 
