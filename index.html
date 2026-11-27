@@ -364,6 +364,63 @@ footer {
 </section>
 
 <section class="panel">
+    <h2>📊 Desempenho histórico da Hydra</h2>
+    <p class="panel-subtitle">
+        Indicadores calculados a partir da última consulta registrada de cada semana.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-label">Melhor pontuação</div>
+            <div class="card-value blue" id="best-score">--</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Semanas em 1º lugar</div>
+            <div class="card-value gold" id="title-count">--</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Percentual de títulos</div>
+            <div class="card-value green" id="title-rate">--</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Variação semanal</div>
+            <div class="card-value" id="weekly-change">--</div>
+        </div>
+    </div>
+
+    <div class="summary-note" id="performance-note">
+        Aguardando semanas suficientes para comparação.
+    </div>
+</section>
+
+<section class="panel">
+    <h2>📈 Comparativo de pontuação por semana</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Semana</th>
+                    <th>Pontuação Hydra</th>
+                    <th>Variação</th>
+                    <th>Posição</th>
+                    <th>Campeão</th>
+                </tr>
+            </thead>
+            <tbody id="weekly-comparison">
+                <tr><td colspan="5">Carregando comparativo...</td></tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="summary-note">
+        A variação compara a pontuação da última consulta de uma semana
+        com a última consulta da semana anterior.
+    </div>
+</section>
+
+<section class="panel">
     <h2>👑 Histórico de campeões</h2>
     <p class="panel-subtitle">
         Campeões identificados pela última consulta registrada de cada semana.
@@ -389,7 +446,6 @@ footer {
 
 <section class="panel">
     <h2>🏆 Ranking Bellatra — Awell</h2>
-
     <div class="table-wrap">
         <table>
             <thead>
@@ -550,6 +606,26 @@ function obterCampeao(registro) {
         || ranking[0];
 }
 
+function obterDadosPorSemana(historicoCompleto) {
+    const semanas = {};
+
+    historicoCompleto.forEach(registro => {
+        if (!registro.semana_bellatra) return;
+
+        semanas[registro.semana_bellatra] = registro;
+    });
+
+    return Object.entries(semanas)
+        .map(([semana, registro]) => ({
+            semana,
+            registro,
+            pontuacao: Number(registro.pontuacao_hydra || 0),
+            posicao: Number(registro.posicao_hydra || 0),
+            campeao: obterCampeao(registro)
+        }))
+        .sort((a, b) => a.semana.localeCompare(b.semana));
+}
+
 function renderizarResumoSemanal(atual, eventosSemana) {
     const campeao = obterCampeao(atual);
 
@@ -567,11 +643,8 @@ function renderizarResumoSemanal(atual, eventosSemana) {
     document.getElementById("weekly-champion-score").textContent =
         campeao ? numero(campeao.pontuacao) : "--";
 
-    document.getElementById("weekly-losses").textContent =
-        perdas;
-
-    document.getElementById("weekly-recoveries").textContent =
-        recuperacoes;
+    document.getElementById("weekly-losses").textContent = perdas;
+    document.getElementById("weekly-recoveries").textContent = recuperacoes;
 
     const hydra = (atual.ranking || []).find(
         item => String(item.cla).toLowerCase() === "hydra"
@@ -597,52 +670,133 @@ function renderizarResumoSemanal(atual, eventosSemana) {
     document.getElementById("weekly-note").textContent = observacao;
 }
 
+function renderizarDesempenho(historicoCompleto) {
+    const semanas = obterDadosPorSemana(historicoCompleto);
+
+    if (!semanas.length) return;
+
+    const melhorPontuacao = Math.max(
+        ...semanas.map(item => item.pontuacao)
+    );
+
+    const semanasCampeas = semanas.filter(
+        item => item.posicao === 1 ||
+        (item.campeao &&
+         String(item.campeao.cla).toLowerCase() === "hydra")
+    ).length;
+
+    const percentual = semanas.length
+        ? (semanasCampeas / semanas.length) * 100
+        : 0;
+
+    document.getElementById("best-score").textContent =
+        numero(melhorPontuacao);
+
+    document.getElementById("title-count").textContent =
+        semanasCampeas + " / " + semanas.length;
+
+    document.getElementById("title-rate").textContent =
+        percentual.toLocaleString("pt-BR", {
+            minimumFractionDigits: 1,
+            maximumFractionDigits: 1
+        }) + "%";
+
+    const variacaoElemento = document.getElementById("weekly-change");
+
+    if (semanas.length >= 2) {
+        const anterior = semanas[semanas.length - 2];
+        const atual = semanas[semanas.length - 1];
+        const variacao = atual.pontuacao - anterior.pontuacao;
+
+        variacaoElemento.textContent =
+            (variacao > 0 ? "+" : "") + numero(variacao);
+
+        variacaoElemento.className =
+            "card-value " + (
+                variacao > 0 ? "green" :
+                variacao < 0 ? "red" : "blue"
+            );
+
+        document.getElementById("performance-note").textContent =
+            "Comparação entre " +
+            dataSemanaFormatada(anterior.semana) +
+            " e " +
+            dataSemanaFormatada(atual.semana) +
+            ". A pontuação é baseada na última consulta registrada de cada semana.";
+    } else {
+        variacaoElemento.textContent = "--";
+        variacaoElemento.className = "card-value";
+        document.getElementById("performance-note").textContent =
+            "A variação semanal aparecerá quando houver pelo menos duas semanas registradas.";
+    }
+
+    const corpo = document.getElementById("weekly-comparison");
+
+    const semanasExibidas = semanas.slice().reverse();
+
+    corpo.innerHTML = semanasExibidas.map((item, indice) => {
+        const indiceOriginal = semanas.indexOf(item);
+        const anterior = semanas[indiceOriginal - 1];
+
+        let variacaoTexto = "--";
+        let classeVariacao = "";
+
+        if (anterior) {
+            const variacao = item.pontuacao - anterior.pontuacao;
+
+            variacaoTexto = (variacao > 0 ? "+" : "") + numero(variacao);
+
+            classeVariacao = variacao > 0
+                ? "green"
+                : variacao < 0 ? "red" : "";
+        }
+
+        const campeao = item.campeao ? item.campeao.cla : "--";
+
+        return `
+            <tr>
+                <td>${dataSemanaFormatada(item.semana)}</td>
+                <td>${numero(item.pontuacao)}</td>
+                <td class="${classeVariacao}">${variacaoTexto}</td>
+                <td>${item.posicao ? item.posicao + "º" : "--"}</td>
+                <td class="${String(campeao).toLowerCase() === "hydra" ? "champion" : ""}">
+                    ${escapar(campeao)}
+                </td>
+            </tr>
+        `;
+    }).join("");
+}
+
 function renderizarHistoricoCampeoes(historicoCompleto) {
-    const semanas = {};
-
-    historicoCompleto.forEach(registro => {
-        if (!registro.semana_bellatra) return;
-
-        const semana = registro.semana_bellatra;
-
-        // Como o histórico é armazenado em ordem cronológica,
-        // o último registro encontrado representa a consulta mais recente.
-        semanas[semana] = registro;
-    });
-
-    const lista = Object.entries(semanas)
-        .sort((a, b) => b[0].localeCompare(a[0]));
-
+    const semanas = obterDadosPorSemana(historicoCompleto);
     const corpo = document.getElementById("champions-history");
 
-    if (!lista.length) {
+    if (!semanas.length) {
         corpo.innerHTML =
             '<tr><td colspan="5">Nenhuma semana registrada.</td></tr>';
         return;
     }
 
-    corpo.innerHTML = lista.map(([semana, registro]) => {
-        const campeao = obterCampeao(registro);
-
-        const hydra = (registro.ranking || []).find(
-            item => String(item.cla).toLowerCase() === "hydra"
+    corpo.innerHTML = semanas.slice().reverse().map(item => {
+        const hydra = (item.registro.ranking || []).find(
+            clan => String(clan.cla).toLowerCase() === "hydra"
         );
 
         const posicaoHydra = hydra
             ? hydra.posicao
-            : registro.posicao_hydra;
+            : item.registro.posicao_hydra;
 
         const pontosHydra = hydra
             ? hydra.pontuacao
-            : registro.pontuacao_hydra;
+            : item.registro.pontuacao_hydra;
 
         return `
             <tr>
-                <td>${dataSemanaFormatada(semana)}</td>
+                <td>${dataSemanaFormatada(item.semana)}</td>
                 <td class="champion">
-                    ${campeao ? escapar(campeao.cla) : "--"}
+                    ${item.campeao ? escapar(item.campeao.cla) : "--"}
                 </td>
-                <td>${campeao ? numero(campeao.pontuacao) : "--"}</td>
+                <td>${item.campeao ? numero(item.campeao.pontuacao) : "--"}</td>
                 <td>${posicaoHydra ? escapar(posicaoHydra) + "º" : "--"}</td>
                 <td>${numero(pontosHydra)}</td>
             </tr>
@@ -878,10 +1032,11 @@ async function carregarDados() {
         document.getElementById("updated").textContent =
             "Última consulta: " + dataFormatada(dados.ultima_atualizacao);
 
-        preencherSeletor(dados.historico || []);
+        const historico = dados.historico || [];
 
-        renderizarHistoricoCampeoes(dados.historico || []);
-
+        preencherSeletor(historico);
+        renderizarHistoricoCampeoes(historico);
+        renderizarDesempenho(historico);
         atualizarSemana();
 
         document.getElementById("status").textContent =
