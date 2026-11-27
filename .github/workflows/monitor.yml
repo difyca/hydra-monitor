@@ -4,6 +4,25 @@ name: Hydra Monitor
 on:
   workflow_dispatch:
 
+  schedule:
+    # Sábado, domingo e segunda: a cada 4 horas (Brasília)
+    - cron: '0 3,7,11,15,19,23 * * 0,1,6'
+
+    # Terça-feira: a cada 2 horas (Brasília)
+    - cron: '0 3,5,7,9,11,13,15,17,19,21,23 * * 2'
+    - cron: '0 1 * * 3'
+
+    # Quarta e quinta: a cada 1 hora (Brasília)
+    - cron: '0 3-23 * * 3,4'
+    - cron: '0 0-2 * * 4,5'
+
+    # Sexta até 13h59: a cada 30 minutos (Brasília)
+    - cron: '0,30 3-16 * * 5'
+
+    # Sexta a partir das 14h: a cada 15 minutos (Brasília)
+    - cron: '*/15 17-23 * * 5'
+    - cron: '*/15 0-2 * * 6'
+
 permissions:
   contents: write
 
