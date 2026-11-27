@@ -1,50 +1,43 @@
+
 import requests
 from bs4 import BeautifulSoup
 
 URL = "https://zenit.games/priston/bellatra.php?id=4"
 
-def diagnosticar():
-    print("Acessando o ranking Bellatra...")
+print("Acessando o ranking Bellatra...")
 
-    try:
-        resposta = requests.get(
-            URL,
-            headers={"User-Agent": "Mozilla/5.0"},
-            timeout=20
-        )
+try:
+    resposta = requests.get(
+        URL,
+        timeout=30,
+        headers={"User-Agent": "Mozilla/5.0"}
+    )
 
-        resposta.raise_for_status()
+    print(f"Status HTTP: {resposta.status_code}")
+    resposta.raise_for_status()
 
-        print(f"Status HTTP: {resposta.status_code}")
+    sopa = BeautifulSoup(resposta.text, "html.parser")
 
-        soup = BeautifulSoup(resposta.text, "html.parser")
+    tabelas = sopa.find_all("table")
 
-        print(f"Título da página: {soup.title.get_text(strip=True) if soup.title else 'Não encontrado'}")
+    print(f"\nQuantidade de tabelas: {len(tabelas)}")
 
-        tabelas = soup.find_all("table")
-        print(f"\nQuantidade de tabelas encontradas: {len(tabelas)}")
+    for numero, tabela in enumerate(tabelas, start=1):
+        print(f"\n--- TABELA {numero} ---")
 
-        for numero, tabela in enumerate(tabelas, start=1):
-            print(f"\n--- TABELA {numero} ---")
+        linhas = tabela.find_all("tr")
 
-            for linha in tabela.find_all("tr"):
-                celulas = linha.find_all(["th", "td"])
-                dados = [celula.get_text(" ", strip=True) for celula in celulas]
+        for linha in linhas:
+            colunas = linha.find_all(["th", "td"])
 
-                if dados:
-                    texto = " | ".join(dados)
+            valores = [
+                coluna.get_text(" ", strip=True)
+                for coluna in colunas
+            ]
 
-                    if "Hydra" in texto or "Rank" in texto or "Clã" in texto:
-                        print(texto)
+            if valores:
+                print(" | ".join(valores))
 
-        if not tabelas:
-            print("\nNenhuma tabela HTML encontrada.")
-            print("Início do conteúdo recebido:")
-            print(soup.get_text(" ", strip=True)[:1000])
-
-    except requests.RequestException as erro:
-        print(f"Erro ao acessar o site: {erro}")
-
-
-if __name__ == "__main__":
-    diagnosticar()
+except Exception as erro:
+    print(f"\nERRO NO DIAGNÓSTICO: {erro}")
+    raise
