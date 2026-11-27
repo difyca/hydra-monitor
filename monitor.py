@@ -79,9 +79,17 @@ def executar_monitor():
     if hydra is None:
         raise ValueError("Hydra não encontrado no ranking.")
 
-    lider = min(ranking, key=lambda cla: cla["posicao"])
+concorrentes = [
+    cla for cla in ranking
+    if cla["cla"].lower() != CLA_NOME.lower()
+]
 
-    diferenca = lider["pontuacao"] - hydra["pontuacao"]
+if not concorrentes:
+    raise ValueError("Não existem outros clãs para comparação.")
+
+lider = min(concorrentes, key=lambda cla: cla["posicao"])
+
+diferenca = abs(lider["pontuacao"] - hydra["pontuacao"])
 
     print("\n========== HYDRA MONITOR ==========")
     print(f"Data e horário: {agora:%d/%m/%Y %H:%M:%S}")
