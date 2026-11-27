@@ -1,5 +1,6 @@
 
 import json
+import os
 import requests
 
 from bs4 import BeautifulSoup
@@ -14,6 +15,35 @@ SERVIDOR = "Awell"
 
 ARQUIVO_HISTORICO = Path("historico.json")
 FUSO_HORARIO = ZoneInfo("America/Sao_Paulo")
+
+
+def formatar_pontos(valor):
+    return f"{valor:,}".replace(",", ".")
+
+
+def enviar_telegram(mensagem):
+    token = os.environ["TELEGRAM_BOT_TOKEN"]
+    chat_id = os.environ["TELEGRAM_CHAT_ID"]
+
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+
+    resposta = requests.post(
+        url,
+        json={
+            "chat_id": chat_id,
+            "text": mensagem
+        },
+        timeout=30
+    )
+
+    resposta.raise_for_status()
+
+    resultado = resposta.json()
+
+    if not resultado.get("ok"):
+        raise RuntimeError("O Telegram não confirmou o envio da mensagem.")
+
+    print("Mensagem enviada ao Telegram com sucesso.")
 
 
 def consultar_ranking():
@@ -79,6 +109,7 @@ def consultar_ranking():
 def identificar_semana(agora):
     # A semana do Bellatra começa no sábado.
     dias_desde_sabado = (agora.weekday() - 5) % 7
+
     inicio_semana = agora.date() - timedelta(
         days=dias_desde_sabado
     )
@@ -185,10 +216,42 @@ def executar_monitor():
         situacao_anterior = registro_anterior.get("situacao")
 
         if situacao_anterior != situacao:
+
             if situacao == "FORA_DA_LIDERANCA":
                 tipo_evento = "PERDA_DA_LIDERANCA"
+
+                mensagem = (
+                    "🔴 HYDRA MONITOR — PERDA DA LIDERANÇA\n\n"
+                    f"O clã Hydra caiu para a posição {hydra['posicao']}º.\n\n"
+                    f"Novo líder: {comparacao['cla']}\n"
+                    f"Pontuação do líder: "
+                    f"{formatar_pontos(comparacao['pontuacao'])}\n"
+                    f"Pontuação Hydra: "
+                    f"{formatar_pontos(hydra['pontuacao'])}\n"
+                    f"Distância até a liderança: "
+                    f"{formatar_pontos(diferenca)} pontos\n\n"
+                    f"Data: {agora:%d/%m/%Y às %H:%M}"
+                )
+
             else:
                 tipo_evento = "RECUPERACAO_DA_LIDERANCA"
+
+                mensagem = (
+                    "🟢 HYDRA MONITOR — LIDERANÇA RECUPERADA!\n\n"
+                    "O clã Hydra voltou ao 1º lugar!\n\n"
+                    f"Pontuação Hydra: "
+                    f"{formatar_pontos(hydra['pontuacao'])}\n"
+                    f"Segundo colocado: {comparacao['cla']}\n"
+                    f"Pontuação do segundo colocado: "
+                    f"{formatar_pontos(comparacao['pontuacao'])}\n"
+                    f"Vantagem Hydra: "
+                    f"{formatar_pontos(diferenca)} pontos\n\n"
+                    f"Data: {agora:%d/%m/%Y às %H:%M}"
+                )
+
+            # Envia primeiro. Se falhar, o histórico não registra
+            # a mudança, permitindo tentar novamente na próxima consulta.
+            enviar_telegram(mensagem)
 
             evento = {
                 "tipo": tipo_evento,
@@ -215,18 +278,15 @@ def executar_monitor():
     print(f"Clã: {hydra['cla']}")
     print(f"Servidor: {hydra['servidor']}")
     print(f"Posição: {hydra['posicao']}º lugar")
-    print(
-        f"Pontuação Hydra: "
-        f"{hydra['pontuacao']:,}".replace(",", ".")
-    )
+    print(f"Pontuação Hydra: {formatar_pontos(hydra['pontuacao'])}")
     print(f"Clã de comparação: {comparacao['cla']}")
     print(
         f"Pontuação do concorrente: "
-        f"{comparacao['pontuacao']:,}".replace(",", ".")
+        f"{formatar_pontos(comparacao['pontuacao'])}"
     )
     print(
         f"{descricao_diferenca}: "
-        f"{diferenca:,}".replace(",", ".")
+        f"{formatar_pontos(diferenca)}"
     )
     print(f"Situação: {situacao}")
     print(f"Consultas armazenadas: {len(dados['historico'])}")
@@ -238,7 +298,7 @@ def executar_monitor():
     for cla in ranking:
         print(
             f"{cla['posicao']}º | {cla['cla']} | "
-            f"{cla['pontuacao']:,}".replace(",", ".")
+            f"{formatar_pontos(cla['pontuacao'])}"
         )
 
     return ranking
