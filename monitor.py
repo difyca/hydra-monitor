@@ -1,0 +1,101 @@
+
+import requests
+from bs4 import BeautifulSoup
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+URL = "https://zenit.games/priston/bellatra.php?id=4"
+CLA_NOME = "Hydra"
+SERVIDOR = "Awell"
+
+
+def consultar_ranking():
+    print("Consultando ranking Bellatra...")
+
+    resposta = requests.get(
+        URL,
+        timeout=30,
+        headers={"User-Agent": "Mozilla/5.0"}
+    )
+
+    resposta.raise_for_status()
+
+    sopa = BeautifulSoup(resposta.text, "html.parser")
+    tabelas = sopa.find_all("table")
+
+    if not tabelas:
+        raise ValueError("Nenhuma tabela encontrada no ranking.")
+
+    ranking = []
+
+    for tabela in tabelas:
+        for linha in tabela.find_all("tr"):
+            colunas = linha.find_all(["th", "td"])
+
+            valores = [
+                coluna.get_text(" ", strip=True)
+                for coluna in colunas
+            ]
+
+            if len(valores) < 4:
+                continue
+
+            try:
+                posicao = int(valores[0])
+                nome = valores[1]
+                servidor = valores[2]
+                pontuacao = int(
+                    valores[3].replace(".", "").replace(",", "")
+                )
+
+                if servidor.lower() == SERVIDOR.lower():
+                    ranking.append({
+                        "posicao": posicao,
+                        "cla": nome,
+                        "servidor": servidor,
+                        "pontuacao": pontuacao
+                    })
+
+            except (ValueError, IndexError):
+                continue
+
+    if not ranking:
+        raise ValueError("Nenhum clã encontrado para Awell.")
+
+    return ranking
+
+
+def executar_monitor():
+    agora = datetime.now(ZoneInfo("America/Sao_Paulo"))
+
+    ranking = consultar_ranking()
+
+    hydra = next(
+        (cla for cla in ranking
+         if cla["cla"].lower() == CLA_NOME.lower()),
+        None
+    )
+
+    if hydra is None:
+        raise ValueError("Hydra não encontrado no ranking.")
+
+    lider = min(ranking, key=lambda cla: cla["posicao"])
+
+    diferenca = lider["pontuacao"] - hydra["pontuacao"]
+
+    print("\n========== HYDRA MONITOR ==========")
+    print(f"Data e horário: {agora:%d/%m/%Y %H:%M:%S}")
+    print(f"Clã: {hydra['cla']}")
+    print(f"Servidor: {hydra['servidor']}")
+    print(f"Posição: {hydra['posicao']}º lugar")
+    print(f"Pontuação Hydra: {hydra['pontuacao']:,}".replace(",", "."))
+    print(f"Líder: {lider['cla']}")
+    print(f"Pontuação do líder: {lider['pontuacao']:,}".replace(",", "."))
+    print(f"Diferença: {diferenca:,}".replace(",", "."))
+    print("===================================")
+
+    return ranking
+
+
+if __name__ == "__main__":
+    executar_monitor()
