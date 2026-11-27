@@ -1,10 +1,45 @@
-
 {
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": null,
-  "historico": [],
+  "ultima_atualizacao": "2026-11-27T17:18:02.338633-03:00",
+  "historico": [
+    {
+      "data_hora": "2026-11-27T17:18:02.338633-03:00",
+      "semana_bellatra": "2026-11-21",
+      "posicao_hydra": 1,
+      "pontuacao_hydra": 620327160,
+      "cla_comparacao": "RevoltZ",
+      "pontuacao_comparacao": 610624272,
+      "diferenca_pontos": 9702888,
+      "situacao": "NA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 620327160
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 610624272
+        },
+        {
+          "posicao": 3,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 489200949
+        },
+        {
+          "posicao": 4,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 246919413
+        }
+      ]
+    }
+  ],
   "eventos": []
 }
-
