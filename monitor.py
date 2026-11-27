@@ -18,6 +18,7 @@ def consultar_ranking():
         headers={"User-Agent": "Mozilla/5.0"}
     )
 
+    print(f"Status HTTP: {resposta.status_code}")
     resposta.raise_for_status()
 
     sopa = BeautifulSoup(resposta.text, "html.parser")
@@ -44,6 +45,7 @@ def consultar_ranking():
                 posicao = int(valores[0])
                 nome = valores[1]
                 servidor = valores[2]
+
                 pontuacao = int(
                     valores[3].replace(".", "").replace(",", "")
                 )
@@ -62,6 +64,8 @@ def consultar_ranking():
     if not ranking:
         raise ValueError("Nenhum clã encontrado para Awell.")
 
+    ranking.sort(key=lambda cla: cla["posicao"])
+
     return ranking
 
 
@@ -71,36 +75,64 @@ def executar_monitor():
     ranking = consultar_ranking()
 
     hydra = next(
-        (cla for cla in ranking
-         if cla["cla"].lower() == CLA_NOME.lower()),
+        (
+            cla for cla in ranking
+            if cla["cla"].lower() == CLA_NOME.lower()
+        ),
         None
     )
 
     if hydra is None:
         raise ValueError("Hydra não encontrado no ranking.")
 
-concorrentes = [
-    cla for cla in ranking
-    if cla["cla"].lower() != CLA_NOME.lower()
-]
+    concorrentes = [
+        cla for cla in ranking
+        if cla["cla"].lower() != CLA_NOME.lower()
+    ]
 
-if not concorrentes:
-    raise ValueError("Não existem outros clãs para comparação.")
+    if not concorrentes:
+        raise ValueError("Não existem outros clãs para comparação.")
 
-lider = min(concorrentes, key=lambda cla: cla["posicao"])
+    lider = concorrentes[0]
 
-diferenca = abs(lider["pontuacao"] - hydra["pontuacao"])
+    diferenca = abs(
+        hydra["pontuacao"] - lider["pontuacao"]
+    )
+
+    if hydra["posicao"] == 1:
+        situacao = "HYDRA NA LIDERANÇA"
+        descricao = "Vantagem sobre o segundo colocado"
+    else:
+        situacao = "HYDRA FORA DA LIDERANÇA"
+        descricao = "Distância até o primeiro colocado"
 
     print("\n========== HYDRA MONITOR ==========")
     print(f"Data e horário: {agora:%d/%m/%Y %H:%M:%S}")
     print(f"Clã: {hydra['cla']}")
     print(f"Servidor: {hydra['servidor']}")
     print(f"Posição: {hydra['posicao']}º lugar")
-    print(f"Pontuação Hydra: {hydra['pontuacao']:,}".replace(",", "."))
+    print(
+        f"Pontuação Hydra: "
+        f"{hydra['pontuacao']:,}".replace(",", ".")
+    )
     print(f"Clã de comparação: {lider['cla']}")
-    print(f"Pontuação do líder: {lider['pontuacao']:,}".replace(",", "."))
-    print(f"Diferença: {diferenca:,}".replace(",", "."))
+    print(
+        f"Pontuação do concorrente: "
+        f"{lider['pontuacao']:,}".replace(",", ".")
+    )
+    print(
+        f"{descricao}: {diferenca:,}".replace(",", ".")
+    )
+    print(f"Situação: {situacao}")
     print("===================================")
+
+    print("\nRANKING COMPLETO:")
+
+    for cla in ranking:
+        print(
+            f"{cla['posicao']}º | {cla['cla']} | "
+            f"{cla['pontuacao']:,}".replace(",", ".")
+        )
 
     return ranking
 
