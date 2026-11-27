@@ -21,9 +21,7 @@
     --gold: #f5c76b;
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
@@ -97,9 +95,7 @@ h1 {
     margin-top: 8px;
 }
 
-.week-selector {
-    margin-bottom: 20px;
-}
+.week-selector { margin-bottom: 20px; }
 
 .week-selector label {
     display: block;
@@ -122,9 +118,7 @@ select {
     outline: none;
 }
 
-select:focus {
-    border-color: var(--blue);
-}
+select:focus { border-color: var(--blue); }
 
 .cards {
     display: grid;
@@ -173,9 +167,14 @@ select:focus {
     margin: 0 0 18px;
 }
 
-.table-wrap {
-    overflow-x: auto;
+.panel-subtitle {
+    color: var(--muted);
+    font-size: 12px;
+    margin: -9px 0 18px;
+    line-height: 1.6;
 }
+
+.table-wrap { overflow-x: auto; }
 
 table {
     width: 100%;
@@ -199,13 +198,9 @@ td {
     font-size: 13px;
 }
 
-tr:last-child td {
-    border-bottom: none;
-}
+tr:last-child td { border-bottom: none; }
 
-.hydra-row {
-    background: rgba(53, 212, 154, 0.08);
-}
+.hydra-row { background: rgba(53, 212, 154, 0.08); }
 
 .position {
     font-weight: bold;
@@ -249,6 +244,18 @@ canvas {
     padding: 15px 0;
 }
 
+.summary-note {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 14px;
+}
+
+.champion {
+    color: var(--gold);
+    font-weight: bold;
+}
+
 footer {
     text-align: center;
     color: var(--muted);
@@ -257,36 +264,16 @@ footer {
 }
 
 @media (max-width: 750px) {
-    .cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    h1 {
-        font-size: 20px;
-    }
-
-    .card-value {
-        font-size: 22px;
-    }
-
-    header {
-        align-items: flex-start;
-    }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+    h1 { font-size: 20px; }
+    .card-value { font-size: 22px; }
+    header { align-items: flex-start; }
 }
 
 @media (max-width: 420px) {
-    .container {
-        width: 92%;
-    }
-
-    .card {
-        padding: 15px;
-    }
-
-    .card-value {
-        font-size: 19px;
-    }
-
+    .container { width: 92%; }
+    .card { padding: 15px; }
+    .card-value { font-size: 19px; }
     .logo-icon {
         width: 43px;
         height: 43px;
@@ -340,6 +327,63 @@ footer {
     <div class="card">
         <div class="card-label">Semana Bellatra</div>
         <div class="card-value" id="week">--</div>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>🏆 Resumo semanal</h2>
+    <p class="panel-subtitle">
+        Resultado baseado na última consulta registrada para a semana selecionada.
+    </p>
+
+    <div class="cards">
+        <div class="card">
+            <div class="card-label">Campeão registrado</div>
+            <div class="card-value gold" id="weekly-champion">--</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Pontuação do campeão</div>
+            <div class="card-value blue" id="weekly-champion-score">--</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Perdas da liderança</div>
+            <div class="card-value red" id="weekly-losses">--</div>
+        </div>
+
+        <div class="card">
+            <div class="card-label">Recuperações</div>
+            <div class="card-value green" id="weekly-recoveries">--</div>
+        </div>
+    </div>
+
+    <div class="summary-note" id="weekly-note">
+        Aguardando informações da semana.
+    </div>
+</section>
+
+<section class="panel">
+    <h2>👑 Histórico de campeões</h2>
+    <p class="panel-subtitle">
+        Campeões identificados pela última consulta registrada de cada semana.
+    </p>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Semana iniciada em</th>
+                    <th>Campeão</th>
+                    <th>Pontuação</th>
+                    <th>Posição Hydra</th>
+                    <th>Pontuação Hydra</th>
+                </tr>
+            </thead>
+            <tbody id="champions-history">
+                <tr><td colspan="5">Carregando histórico...</td></tr>
+            </tbody>
+        </table>
     </div>
 </section>
 
@@ -423,7 +467,6 @@ function escapar(texto) {
     })[caractere]);
 }
 
-// Data e horário no padrão brasileiro e fuso de Brasília.
 function dataFormatada(valor) {
     if (!valor) return "--";
 
@@ -443,7 +486,6 @@ function dataFormatada(valor) {
     });
 }
 
-// Data da semana no formato DD/MM/AAAA.
 function dataSemanaFormatada(valor) {
     if (!valor) return "--";
 
@@ -491,6 +533,121 @@ function preencherSeletor(historico) {
 
     seletor.value = semanaSelecionada;
     seletor.disabled = false;
+}
+
+function obterRanking(ranking) {
+    return (ranking || []).slice().sort(
+        (a, b) => Number(a.posicao) - Number(b.posicao)
+    );
+}
+
+function obterCampeao(registro) {
+    const ranking = obterRanking(registro.ranking);
+
+    if (!ranking.length) return null;
+
+    return ranking.find(item => Number(item.posicao) === 1)
+        || ranking[0];
+}
+
+function renderizarResumoSemanal(atual, eventosSemana) {
+    const campeao = obterCampeao(atual);
+
+    const perdas = eventosSemana.filter(
+        evento => evento.tipo === "PERDA_DA_LIDERANCA"
+    ).length;
+
+    const recuperacoes = eventosSemana.filter(
+        evento => evento.tipo !== "PERDA_DA_LIDERANCA"
+    ).length;
+
+    document.getElementById("weekly-champion").textContent =
+        campeao ? campeao.cla : "--";
+
+    document.getElementById("weekly-champion-score").textContent =
+        campeao ? numero(campeao.pontuacao) : "--";
+
+    document.getElementById("weekly-losses").textContent =
+        perdas;
+
+    document.getElementById("weekly-recoveries").textContent =
+        recuperacoes;
+
+    const hydra = (atual.ranking || []).find(
+        item => String(item.cla).toLowerCase() === "hydra"
+    );
+
+    const posicaoHydra = hydra
+        ? Number(hydra.posicao)
+        : Number(atual.posicao_hydra);
+
+    let observacao = "Última consulta registrada em " +
+        dataFormatada(atual.data_hora) + ".";
+
+    if (campeao) {
+        observacao += " Campeão identificado: " + campeao.cla + ".";
+    }
+
+    if (posicaoHydra === 1) {
+        observacao += " A Hydra estava na liderança nessa consulta.";
+    } else {
+        observacao += " A Hydra estava fora da liderança nessa consulta.";
+    }
+
+    document.getElementById("weekly-note").textContent = observacao;
+}
+
+function renderizarHistoricoCampeoes(historicoCompleto) {
+    const semanas = {};
+
+    historicoCompleto.forEach(registro => {
+        if (!registro.semana_bellatra) return;
+
+        const semana = registro.semana_bellatra;
+
+        // Como o histórico é armazenado em ordem cronológica,
+        // o último registro encontrado representa a consulta mais recente.
+        semanas[semana] = registro;
+    });
+
+    const lista = Object.entries(semanas)
+        .sort((a, b) => b[0].localeCompare(a[0]));
+
+    const corpo = document.getElementById("champions-history");
+
+    if (!lista.length) {
+        corpo.innerHTML =
+            '<tr><td colspan="5">Nenhuma semana registrada.</td></tr>';
+        return;
+    }
+
+    corpo.innerHTML = lista.map(([semana, registro]) => {
+        const campeao = obterCampeao(registro);
+
+        const hydra = (registro.ranking || []).find(
+            item => String(item.cla).toLowerCase() === "hydra"
+        );
+
+        const posicaoHydra = hydra
+            ? hydra.posicao
+            : registro.posicao_hydra;
+
+        const pontosHydra = hydra
+            ? hydra.pontuacao
+            : registro.pontuacao_hydra;
+
+        return `
+            <tr>
+                <td>${dataSemanaFormatada(semana)}</td>
+                <td class="champion">
+                    ${campeao ? escapar(campeao.cla) : "--"}
+                </td>
+                <td>${campeao ? numero(campeao.pontuacao) : "--"}</td>
+                <td>${posicaoHydra ? escapar(posicaoHydra) + "º" : "--"}</td>
+                <td>${numero(pontosHydra)}</td>
+            </tr>
+        `;
+    }).join("");
 }
 
 function desenharGrafico(historico) {
@@ -612,8 +769,6 @@ function atualizarSemana() {
 
     if (!historicoSemana.length) return;
 
-    // A última consulta da semana representa o ranking mais recente
-    // que foi armazenado para aquela semana.
     const atual = historicoSemana[historicoSemana.length - 1];
 
     const posicao = Number(atual.posicao_hydra);
@@ -640,9 +795,7 @@ function atualizarSemana() {
     document.getElementById("difference").className =
         "card-value " + (lideranca ? "green" : "red");
 
-    const ranking = (atual.ranking || []).slice().sort(
-        (a, b) => Number(a.posicao) - Number(b.posicao)
-    );
+    const ranking = obterRanking(atual.ranking);
 
     document.getElementById("ranking").innerHTML =
         ranking.length
@@ -659,6 +812,8 @@ function atualizarSemana() {
             `;
         }).join("")
         : '<tr><td colspan="3">Ranking não disponível.</td></tr>';
+
+    renderizarResumoSemanal(atual, eventosSemana);
 
     const consultas = historicoSemana.slice(-15).reverse();
 
@@ -724,6 +879,9 @@ async function carregarDados() {
             "Última consulta: " + dataFormatada(dados.ultima_atualizacao);
 
         preencherSeletor(dados.historico || []);
+
+        renderizarHistoricoCampeoes(dados.historico || []);
+
         atualizarSemana();
 
         document.getElementById("status").textContent =
