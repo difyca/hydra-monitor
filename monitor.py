@@ -1,10 +1,9 @@
-
 import json
 import os
 import requests
 
 from bs4 import BeautifulSoup
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date, time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -16,6 +15,11 @@ SERVIDOR = "Awell"
 ARQUIVO_HISTORICO = Path("historico.json")
 FUSO_HORARIO = ZoneInfo("America/Sao_Paulo")
 
+# Sexta-feira, a partir deste horário, as consultas observam a virada.
+# Elas não alteram o resultado oficial da semana que está terminando.
+INICIO_OBSERVACAO_VIRADA = time(23, 45)
+MAX_OBSERVACOES_VIRADA = 50
+
 
 def formatar_pontos(valor):
     return f"{valor:,}".replace(",", ".")
@@ -24,18 +28,13 @@ def formatar_pontos(valor):
 def enviar_telegram(mensagem):
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     chat_id = os.environ["TELEGRAM_CHAT_ID"]
-
     url = f"https://api.telegram.org/bot{token}/sendMessage"
 
     resposta = requests.post(
         url,
-        json={
-            "chat_id": chat_id,
-            "text": mensagem
-        },
+        json={"chat_id": chat_id, "text": mensagem},
         timeout=30
     )
-
     resposta.raise_for_status()
 
     resultado = resposta.json()
@@ -56,18 +55,21 @@ def consultar_ranking():
 
     print(f"Status HTTP: {resposta.status_code}")
     resposta.raise_for_status()
+
     sopa = BeautifulSoup(resposta.text, "html.parser")
     tabelas = sopa.find_all("table")
 
     if not tabelas:
-        raise ValueError("Nenhuma tabela encontrada no ranking.")
+        raise ValueError(
+            "Nenhuma tabela encontrada no site. "
+            "A estrutura da página pode ter mudado."
+        )
 
     ranking = []
 
     for tabela in tabelas:
         for linha in tabela.find_all("tr"):
             colunas = linha.find_all(["th", "td"])
-
             valores = [
                 coluna.get_text(" ", strip=True)
                 for coluna in colunas
@@ -80,7 +82,6 @@ def consultar_ranking():
                 posicao = int(valores[0])
                 nome = valores[1]
                 servidor = valores[2]
-
                 pontuacao = int(
                     valores[3].replace(".", "").replace(",", "")
                 )
@@ -96,21 +97,21 @@ def consultar_ranking():
             except (ValueError, IndexError):
                 continue
 
-    if not ranking:
-        raise ValueError("Nenhum clã encontrado para Awell.")
-
     ranking.sort(key=lambda cla: cla["posicao"])
+
+    if not ranking:
+        print(
+            "A página foi acessada e contém tabelas, mas ainda não "
+            "foram encontrados clãs com pontuação para Awell."
+        )
+
     return ranking
 
 
 def identificar_semana(agora):
     # A semana do Bellatra começa no sábado.
     dias_desde_sabado = (agora.weekday() - 5) % 7
-
-    inicio_semana = agora.date() - timedelta(
-        days=dias_desde_sabado
-    )
-
+    inicio_semana = agora.date() - timedelta(days=dias_desde_sabado)
     return inicio_semana.isoformat()
 
 
@@ -123,7 +124,8 @@ def carregar_historico():
             "ultima_atualizacao": None,
             "historico": [],
             "eventos": [],
-            "fechamentos_semanais": []
+            "fechamentos_semanais": [],
+            "viradas_semanais": {}
         }
 
     with ARQUIVO_HISTORICO.open("r", encoding="utf-8") as arquivo:
@@ -132,29 +134,37 @@ def carregar_historico():
     dados.setdefault("historico", [])
     dados.setdefault("eventos", [])
     dados.setdefault("fechamentos_semanais", [])
-
+    dados.setdefault("viradas_semanais", {})
     return dados
 
 
 def salvar_historico(dados):
     with ARQUIVO_HISTORICO.open("w", encoding="utf-8") as arquivo:
-        json.dump(
-            dados,
-            arquivo,
-            ensure_ascii=False,
-            indent=2
-        )
+        json.dump(dados, arquivo, ensure_ascii=False, indent=2)
 
     print("\nHistórico salvo em historico.json.")
 
 
+def obter_ultimo_ranking_semana_anterior(dados, semana_nova):
+    data_semana_nova = date.fromisoformat(semana_nova)
+    semana_anterior = (data_semana_nova - timedelta(days=7)).isoformat()
+
+    registros = [
+        item for item in dados["historico"]
+        if item.get("semana_bellatra") == semana_anterior
+        and item.get("ranking")
+    ]
+
+    if not registros:
+        return None, semana_anterior
+
+    return registros[-1]["ranking"], semana_anterior
+
+
 def fechar_semanas_anteriores(dados, semana_atual):
     """
-    Fecha semanas anteriores quando o monitor identifica
-    que uma nova semana do Bellatra começou.
-
-    O resultado utiliza a última consulta armazenada
-    naquela semana.
+    Fecha semanas anteriores somente depois da confirmação da virada.
+    Usa a última consulta válida armazenada em cada semana.
     """
 
     semanas_ja_fechadas = {
@@ -169,13 +179,7 @@ def fechar_semanas_anteriores(dados, semana_atual):
     }
 
     for semana in sorted(semanas_existentes):
-
-        # Não fecha a semana atual nem semanas futuras.
-        if semana >= semana_atual:
-            continue
-
-        # Não cria fechamento duplicado.
-        if semana in semanas_ja_fechadas:
+        if semana >= semana_atual or semana in semanas_ja_fechadas:
             continue
 
         historico_semana = [
@@ -187,21 +191,16 @@ def fechar_semanas_anteriores(dados, semana_atual):
             continue
 
         ultimo = historico_semana[-1]
-
         ranking_final = sorted(
             ultimo.get("ranking", []),
             key=lambda cla: int(cla.get("posicao", 999999))
         )
 
         if not ranking_final:
-            print(
-                f"Não foi possível fechar a semana {semana}: "
-                "ranking não encontrado."
-            )
+            print(f"Não foi possível fechar a semana {semana}: ranking vazio.")
             continue
 
         campeao = ranking_final[0]
-
         hydra = next(
             (
                 cla for cla in ranking_final
@@ -213,7 +212,7 @@ def fechar_semanas_anteriores(dados, semana_atual):
         if hydra is None:
             print(
                 f"Não foi possível fechar a semana {semana}: "
-                "Hydra não encontrado no ranking."
+                "Hydra não encontrado no último ranking válido."
             )
             continue
 
@@ -225,19 +224,15 @@ def fechar_semanas_anteriores(dados, semana_atual):
                 ),
                 None
             )
-
             diferenca = (
                 campeao["pontuacao"] - comparacao["pontuacao"]
                 if comparacao else 0
             )
-
-            descricao_diferenca = "Vantagem Hydra sobre o segundo colocado"
-
-        else:
-            diferenca = (
-                campeao["pontuacao"] - hydra["pontuacao"]
+            descricao_diferenca = (
+                "Vantagem Hydra sobre o segundo colocado"
             )
-
+        else:
+            diferenca = campeao["pontuacao"] - hydra["pontuacao"]
             descricao_diferenca = "Diferença para o clã campeão"
 
         eventos_semana = [
@@ -249,7 +244,6 @@ def fechar_semanas_anteriores(dados, semana_atual):
             1 for evento in eventos_semana
             if evento.get("tipo") == "PERDA_DA_LIDERANCA"
         )
-
         total_recuperacoes = sum(
             1 for evento in eventos_semana
             if evento.get("tipo") == "RECUPERACAO_DA_LIDERANCA"
@@ -291,16 +285,247 @@ def fechar_semanas_anteriores(dados, semana_atual):
         print(f"Perdas da liderança: {total_perdas}")
         print(f"Recuperações da liderança: {total_recuperacoes}")
         print("========================================")
-
         print(f"Semana {semana} encerrada e registrada.")
 
 
-def executar_monitor():
-    agora = datetime.now(FUSO_HORARIO)
-    semana = identificar_semana(agora)
+def obter_semana_alvo_virada(agora):
+    # Sexta-feira às 23h45 ou depois: o alvo é o sábado seguinte.
+    if (
+        agora.weekday() == 4
+        and agora.time() >= INICIO_OBSERVACAO_VIRADA
+    ):
+        return identificar_semana(agora + timedelta(days=1))
 
-    ranking = consultar_ranking()
+    return identificar_semana(agora)
 
+
+def confirmar_virada(dados, semana_nova, agora, motivo):
+    virada = dados["viradas_semanais"].setdefault(
+        semana_nova,
+        {
+            "semana_bellatra": semana_nova,
+            "estado": "AGUARDANDO_ATUALIZACAO",
+            "confirmada": False,
+            "observacoes": [],
+            "verificacoes_vazias_consecutivas": 0,
+            "verificacoes_reducao_consecutivas": 0,
+            "verificacoes_sem_clas_consecutivas": 0
+        }
+    )
+
+    if virada.get("confirmada"):
+        return
+
+    virada["confirmada"] = True
+    virada["estado"] = "VIRADA_CONFIRMADA"
+    virada["data_confirmacao"] = agora.isoformat()
+    virada["motivo_confirmacao"] = motivo
+
+    print("\n========== VIRADA BELLATRA CONFIRMADA ==========")
+    print(f"Nova semana: {semana_nova}")
+    print(f"Motivo: {motivo}")
+    print("================================================")
+
+    fechar_semanas_anteriores(dados, semana_nova)
+
+
+def observar_virada(
+    dados,
+    semana_nova,
+    agora,
+    ranking,
+    antes_da_meia_noite=False
+):
+    """
+    Não mistura as consultas da transição com o histórico de pontuação.
+
+    Confirmação exige:
+    - três consultas consecutivas sem clãs pontuados após 00h; OU
+    - duas consultas consecutivas com queda de pontuação em todos
+      os clãs comparáveis da semana anterior; OU
+    - duas consultas consecutivas com clãs diferentes e pontuação
+      inferior à menor pontuação da semana anterior.
+
+    As verificações de sexta-feira antes de 00h são apenas observações.
+    """
+
+    virada = dados["viradas_semanais"].setdefault(
+        semana_nova,
+        {
+            "semana_bellatra": semana_nova,
+            "estado": "AGUARDANDO_ATUALIZACAO",
+            "confirmada": False,
+            "observacoes": [],
+            "verificacoes_vazias_consecutivas": 0,
+            "verificacoes_reducao_consecutivas": 0,
+            "verificacoes_sem_clas_consecutivas": 0
+        }
+    )
+
+    if virada.get("confirmada"):
+        return True
+
+    ranking_anterior, semana_anterior = (
+        obter_ultimo_ranking_semana_anterior(dados, semana_nova)
+    )
+
+    observacao = {
+        "data_hora": agora.isoformat(),
+        "fase": "PRE_VIRADA" if antes_da_meia_noite else "POS_VIRADA",
+        "quantidade_clas": len(ranking),
+        "hydra_encontrado": any(
+            cla["cla"].lower() == CLA_NOME.lower()
+            for cla in ranking
+        ),
+        "classificacao": None
+    }
+
+    motivo_confirmacao = None
+
+    if antes_da_meia_noite:
+        observacao["classificacao"] = (
+            "OBSERVACAO_ANTES_DA_VIRADA"
+            if ranking else "RANKING_SEM_DADOS_ANTES_DA_VIRADA"
+        )
+        virada["estado"] = "AGUARDANDO_MEIA_NOITE"
+
+    elif not ranking:
+        observacao["classificacao"] = "RANKING_ZERADO_OU_SEM_PONTUACAO"
+        virada["verificacoes_vazias_consecutivas"] = (
+            virada.get("verificacoes_vazias_consecutivas", 0) + 1
+        )
+        virada["verificacoes_reducao_consecutivas"] = 0
+        virada["verificacoes_sem_clas_consecutivas"] = 0
+        virada["estado"] = "RANKING_ZERADO_AGUARDANDO_CONFIRMACAO"
+
+        # Exige as três verificações: 00h00, 00h05 e 00h10,
+        # ou três consultas posteriores se o GitHub atrasar.
+        if virada["verificacoes_vazias_consecutivas"] >= 3:
+            motivo_confirmacao = (
+                "Três verificações consecutivas encontraram o ranking "
+                "sem clãs pontuados após a meia-noite."
+            )
+
+    else:
+        virada["verificacoes_vazias_consecutivas"] = 0
+
+        if ranking_anterior:
+            anterior_por_nome = {
+                cla["cla"].strip().lower(): int(cla["pontuacao"])
+                for cla in ranking_anterior
+            }
+
+            pontuacoes_compartilhadas = [
+                (
+                    cla["cla"].strip().lower(),
+                    int(cla["pontuacao"]),
+                    anterior_por_nome[cla["cla"].strip().lower()]
+                )
+                for cla in ranking
+                if cla["cla"].strip().lower() in anterior_por_nome
+            ]
+
+            if pontuacoes_compartilhadas:
+                todas_caíram = all(
+                    atual < anterior
+                    for _, atual, anterior in pontuacoes_compartilhadas
+                )
+
+                if todas_caíram:
+                    virada["verificacoes_reducao_consecutivas"] = (
+                        virada.get("verificacoes_reducao_consecutivas", 0) + 1
+                    )
+                    virada["verificacoes_sem_clas_consecutivas"] = 0
+                    observacao["classificacao"] = (
+                        "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
+                    )
+                    virada["estado"] = "POSSIVEL_NOVA_SEMANA"
+
+                    if virada["verificacoes_reducao_consecutivas"] >= 2:
+                        motivo_confirmacao = (
+                            "Duas verificações consecutivas mostraram "
+                            "pontuações menores que as da semana anterior."
+                        )
+                else:
+                    virada["verificacoes_reducao_consecutivas"] = 0
+                    virada["verificacoes_sem_clas_consecutivas"] = 0
+                    observacao["classificacao"] = (
+                        "RANKING_ANTERIOR_OU_ATUALIZACAO_PARCIAL"
+                    )
+                    virada["estado"] = "AGUARDANDO_ATUALIZACAO"
+
+            else:
+                pontuacoes_anteriores = [
+                    int(cla["pontuacao"]) for cla in ranking_anterior
+                ]
+                menor_pontuacao_anterior = min(pontuacoes_anteriores)
+                maior_pontuacao_atual = max(
+                    int(cla["pontuacao"]) for cla in ranking
+                )
+
+                if maior_pontuacao_atual < menor_pontuacao_anterior:
+                    virada["verificacoes_sem_clas_consecutivas"] = (
+                        virada.get("verificacoes_sem_clas_consecutivas", 0) + 1
+                    )
+                    virada["verificacoes_reducao_consecutivas"] = 0
+                    observacao["classificacao"] = (
+                        "NOVOS_CLAS_COM_PONTUACAO_INFERIOR"
+                    )
+                    virada["estado"] = "POSSIVEL_NOVA_SEMANA"
+
+                    if virada["verificacoes_sem_clas_consecutivas"] >= 2:
+                        motivo_confirmacao = (
+                            "Duas verificações consecutivas encontraram "
+                            "clãs diferentes com pontuações inferiores "
+                            "às pontuações da semana anterior."
+                        )
+                else:
+                    virada["verificacoes_sem_clas_consecutivas"] = 0
+                    virada["verificacoes_reducao_consecutivas"] = 0
+                    observacao["classificacao"] = (
+                        "RANKING_DIFERENTE_SEM_EVIDENCIA_SUFICIENTE"
+                    )
+                    virada["estado"] = "AGUARDANDO_ATUALIZACAO"
+
+        else:
+            observacao["classificacao"] = (
+                "SEM_BASE_ANTERIOR_PARA_COMPARACAO"
+            )
+            virada["estado"] = "AGUARDANDO_ATUALIZACAO"
+
+    virada["ultima_verificacao"] = agora.isoformat()
+    virada["ultima_classificacao"] = observacao["classificacao"]
+    virada["observacoes"].append(observacao)
+    virada["observacoes"] = (
+        virada["observacoes"][-MAX_OBSERVACOES_VIRADA:]
+    )
+
+    print("\n========== VERIFICAÇÃO DA VIRADA ==========")
+    print(f"Semana observada: {semana_nova}")
+    print(f"Semana anterior: {semana_anterior}")
+    print(f"Horário: {agora:%d/%m/%Y %H:%M:%S}")
+    print(f"Clãs encontrados: {len(ranking)}")
+    print(f"Resultado: {observacao['classificacao']}")
+    print(f"Estado: {virada['estado']}")
+    print(
+        "Verificações vazias consecutivas: "
+        f"{virada.get('verificacoes_vazias_consecutivas', 0)}"
+    )
+    print("===========================================")
+
+    if motivo_confirmacao:
+        confirmar_virada(
+            dados,
+            semana_nova,
+            agora,
+            motivo_confirmacao
+        )
+        return True
+
+    return False
+
+
+def processar_ranking_normal(dados, agora, semana, ranking):
     hydra = next(
         (
             cla for cla in ranking
@@ -310,21 +535,27 @@ def executar_monitor():
     )
 
     if hydra is None:
-        raise ValueError("Hydra não encontrado no ranking.")
+        print(
+            "\nHydra ainda não aparece no ranking. "
+            "Execução concluída sem erro; aguardando pontuação do clã."
+        )
+        return False
+
+    concorrentes = [
+        cla for cla in ranking
+        if cla["cla"].lower() != CLA_NOME.lower()
+    ]
+
+    if not concorrentes:
+        print(
+            "\nHydra já aparece, mas ainda não existe outro clã "
+            "para comparação. Aguardando novas pontuações."
+        )
+        return False
 
     if hydra["posicao"] == 1:
         situacao = "NA_LIDERANCA"
-
-        concorrentes = [
-            cla for cla in ranking
-            if cla["cla"].lower() != CLA_NOME.lower()
-        ]
-
-        if not concorrentes:
-            raise ValueError("Não existe outro clã para comparação.")
-
         comparacao = concorrentes[0]
-
     else:
         situacao = "FORA_DA_LIDERANCA"
         comparacao = ranking[0]
@@ -337,11 +568,6 @@ def executar_monitor():
         descricao_diferenca = "Vantagem sobre o segundo colocado"
     else:
         descricao_diferenca = "Distância até o primeiro colocado"
-
-    dados = carregar_historico()
-
-    # Fecha semanas anteriores, se uma nova semana começou.
-    fechar_semanas_anteriores(dados, semana)
 
     registro = {
         "data_hora": agora.isoformat(),
@@ -361,11 +587,9 @@ def executar_monitor():
     ]
 
     if historico_semana:
-        registro_anterior = historico_semana[-1]
-        situacao_anterior = registro_anterior.get("situacao")
+        situacao_anterior = historico_semana[-1].get("situacao")
 
         if situacao_anterior != situacao:
-
             if situacao == "FORA_DA_LIDERANCA":
                 tipo_evento = "PERDA_DA_LIDERANCA"
 
@@ -381,7 +605,6 @@ def executar_monitor():
                     f"{formatar_pontos(diferenca)} pontos\n\n"
                     f"Data: {agora:%d/%m/%Y às %H:%M}"
                 )
-
             else:
                 tipo_evento = "RECUPERACAO_DA_LIDERANCA"
 
@@ -398,11 +621,11 @@ def executar_monitor():
                     f"Data: {agora:%d/%m/%Y às %H:%M}"
                 )
 
-            # Envia primeiro. Se falhar, o histórico não registra
-            # a mudança, permitindo tentar novamente na próxima consulta.
+            # Envia primeiro. Se falhar, o evento não é salvo,
+            # permitindo nova tentativa na próxima execução.
             enviar_telegram(mensagem)
 
-            evento = {
+            dados["eventos"].append({
                 "tipo": tipo_evento,
                 "data_hora": agora.isoformat(),
                 "semana_bellatra": semana,
@@ -410,16 +633,11 @@ def executar_monitor():
                 "pontuacao_hydra": hydra["pontuacao"],
                 "cla_lider": comparacao["cla"],
                 "pontuacao_lider": comparacao["pontuacao"]
-            }
-
-            dados["eventos"].append(evento)
+            })
 
             print(f"\nNOVO EVENTO: {tipo_evento}")
 
     dados["historico"].append(registro)
-    dados["ultima_atualizacao"] = agora.isoformat()
-
-    salvar_historico(dados)
 
     print("\n========== HYDRA MONITOR ==========")
     print(f"Data e horário: {agora:%d/%m/%Y %H:%M:%S}")
@@ -433,10 +651,7 @@ def executar_monitor():
         f"Pontuação do concorrente: "
         f"{formatar_pontos(comparacao['pontuacao'])}"
     )
-    print(
-        f"{descricao_diferenca}: "
-        f"{formatar_pontos(diferenca)}"
-    )
+    print(f"{descricao_diferenca}: {formatar_pontos(diferenca)}")
     print(f"Situação: {situacao}")
     print(f"Consultas armazenadas: {len(dados['historico'])}")
     print(f"Eventos registrados: {len(dados['eventos'])}")
@@ -447,12 +662,110 @@ def executar_monitor():
     print("===================================")
 
     print("\nRANKING COMPLETO:")
-
     for cla in ranking:
         print(
             f"{cla['posicao']}º | {cla['cla']} | "
             f"{formatar_pontos(cla['pontuacao'])}"
         )
+
+    return True
+
+
+def executar_monitor():
+    agora = datetime.now(FUSO_HORARIO)
+    semana_atual = identificar_semana(agora)
+    dados = carregar_historico()
+
+    ranking = consultar_ranking()
+
+    # Sexta-feira às 23h45, 23h50 e 23h59:
+    # observa a semana seguinte, sem alterar a classificação atual.
+    verificacao_pre_virada = (
+        agora.weekday() == 4
+        and agora.time() >= INICIO_OBSERVACAO_VIRADA
+    )
+
+    if verificacao_pre_virada:
+        semana_alvo = obter_semana_alvo_virada(agora)
+
+        observar_virada(
+            dados,
+            semana_alvo,
+            agora,
+            ranking,
+            antes_da_meia_noite=True
+        )
+
+        dados["ultima_atualizacao"] = agora.isoformat()
+        salvar_historico(dados)
+
+        print(
+            "\nVerificação pré-virada concluída. "
+            "O ranking da semana atual foi preservado."
+        )
+        return ranking
+
+    _, semana_anterior = obter_ultimo_ranking_semana_anterior(
+        dados,
+        semana_atual
+    )
+
+    existe_historico_anterior = any(
+        item.get("semana_bellatra") == semana_anterior
+        for item in dados["historico"]
+    )
+
+    existe_historico_atual = any(
+        item.get("semana_bellatra") == semana_atual
+        for item in dados["historico"]
+    )
+
+    virada = dados["viradas_semanais"].get(semana_atual, {})
+    virada_confirmada = virada.get("confirmada", False)
+
+    if existe_historico_anterior and not existe_historico_atual:
+        if not virada_confirmada:
+            virada_confirmada = observar_virada(
+                dados,
+                semana_atual,
+                agora,
+                ranking,
+                antes_da_meia_noite=False
+            )
+
+        if not virada_confirmada:
+            dados["ultima_atualizacao"] = agora.isoformat()
+            salvar_historico(dados)
+
+            print(
+                "\nA virada ainda não foi confirmada. "
+                "Nenhum dado foi atribuído à nova semana."
+            )
+            return ranking
+
+        fechar_semanas_anteriores(dados, semana_atual)
+
+    elif virada_confirmada:
+        fechar_semanas_anteriores(dados, semana_atual)
+
+    if not ranking:
+        print(
+            "\nRanking sem pontuação disponível. "
+            "Nenhum registro de classificação foi criado."
+        )
+        dados["ultima_atualizacao"] = agora.isoformat()
+        salvar_historico(dados)
+        return ranking
+
+    processar_ranking_normal(
+        dados,
+        agora,
+        semana_atual,
+        ranking
+    )
+
+    dados["ultima_atualizacao"] = agora.isoformat()
+    salvar_historico(dados)
 
     return ranking
 
