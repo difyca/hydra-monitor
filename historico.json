@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-11-28T16:35:49.706498-03:00",
+  "ultima_atualizacao": "2026-11-28T19:04:43.017408-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -195,8 +195,8 @@
   "viradas_semanais": {
     "2026-11-28": {
       "semana_bellatra": "2026-11-28",
-      "estado": "POSSIVEL_NOVA_SEMANA",
-      "confirmada": false,
+      "estado": "VIRADA_CONFIRMADA",
+      "confirmada": true,
       "observacoes": [
         {
           "data_hora": "2026-11-28T16:35:49.706498-03:00",
@@ -204,13 +204,22 @@
           "quantidade_clas": 1,
           "hydra_encontrado": false,
           "classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
+        },
+        {
+          "data_hora": "2026-11-28T19:04:43.017408-03:00",
+          "fase": "POS_VIRADA",
+          "quantidade_clas": 1,
+          "hydra_encontrado": false,
+          "classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
         }
       ],
       "verificacoes_vazias_consecutivas": 0,
-      "verificacoes_reducao_consecutivas": 1,
+      "verificacoes_reducao_consecutivas": 2,
       "verificacoes_sem_clas_consecutivas": 0,
-      "ultima_verificacao": "2026-11-28T16:35:49.706498-03:00",
-      "ultima_classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
+      "ultima_verificacao": "2026-11-28T19:04:43.017408-03:00",
+      "ultima_classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL",
+      "data_confirmacao": "2026-11-28T19:04:43.017408-03:00",
+      "motivo_confirmacao": "Duas verificações consecutivas mostraram pontuações menores que as da semana anterior."
     }
   }
 }
