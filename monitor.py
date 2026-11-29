@@ -525,6 +525,143 @@ def observar_virada(
     return False
 
 
+
+def processar_alertas_inicio_pontuacao(dados, agora, semana, ranking):
+    """
+    Envia alertas progressivos quando outros clãs começam a pontuar
+    enquanto a Hydra continua zerada.
+
+    Cada nível é enviado no máximo uma vez por semana. Se a primeira
+    consulta já encontrar um nível mais alto, os níveis inferiores
+    são considerados cobertos, evitando mensagens em sequência.
+    """
+
+    virada = dados["viradas_semanais"].setdefault(
+        semana,
+        {
+            "semana_bellatra": semana,
+            "estado": "MONITORAMENTO_NORMAL",
+            "confirmada": True,
+            "observacoes": [],
+            "verificacoes_vazias_consecutivas": 0,
+            "verificacoes_reducao_consecutivas": 0,
+            "verificacoes_sem_clas_consecutivas": 0
+        }
+    )
+
+    alertas = virada.setdefault(
+        "alertas_inicio_pontuacao",
+        {
+            "niveis_enviados": [],
+            "niveis_cobertos": [],
+            "cancelado": False
+        }
+    )
+
+    if alertas.get("cancelado"):
+        print("Alertas de início de pontuação já foram cancelados nesta semana.")
+        return
+
+    hydra = next(
+        (
+            cla for cla in ranking
+            if cla["cla"].strip().lower() == CLA_NOME.lower()
+        ),
+        None
+    )
+
+    pontuacao_hydra = int(hydra["pontuacao"]) if hydra else 0
+
+    if pontuacao_hydra > 0:
+        alertas["cancelado"] = True
+        alertas["data_cancelamento"] = agora.isoformat()
+        alertas["motivo_cancelamento"] = "HYDRA_COMECOU_A_PONTUAR"
+
+        print(
+            "\nAlertas progressivos cancelados: "
+            "a Hydra já começou a pontuar."
+        )
+        return
+
+    concorrentes = [
+        cla for cla in ranking
+        if cla["cla"].strip().lower() != CLA_NOME.lower()
+        and int(cla["pontuacao"]) > 0
+    ]
+
+    quantidade = len(concorrentes)
+
+    if quantidade == 0:
+        print("Nenhum clã concorrente pontuando para gerar alerta inicial.")
+        return
+
+    if quantidade >= 3:
+        nivel = 3
+    elif quantidade == 2:
+        nivel = 2
+    else:
+        nivel = 1
+
+    niveis_enviados = set(alertas.get("niveis_enviados", []))
+    niveis_cobertos = set(alertas.get("niveis_cobertos", []))
+
+    if nivel in niveis_enviados or nivel in niveis_cobertos:
+        print(f"Alerta progressivo nível {nivel} já tratado nesta semana.")
+        return
+
+    titulos = {
+        1: "PRIMEIRO CLÃ CONCORRENTE PONTUOU",
+        2: "DOIS CLÃS CONCORRENTES JÁ PONTUARAM",
+        3: "TRÊS OU MAIS CLÃS JÁ PONTUARAM"
+    }
+
+    lista_clas = "\n".join(
+        f"• {cla['cla']}: {formatar_pontos(int(cla['pontuacao']))} pontos"
+        for cla in concorrentes
+    )
+
+    situacao_hydra = (
+        "A Hydra aparece no ranking, mas continua com pontuação zero."
+        if hydra
+        else "A Hydra ainda não aparece no ranking."
+    )
+
+    mensagem = (
+        f"🟡 HYDRA MONITOR — ALERTA NÍVEL {nivel}\n\n"
+        f"{titulos[nivel]}\n\n"
+        f"{situacao_hydra}\n\n"
+        f"Clãs concorrentes pontuando: {quantidade}\n"
+        f"{lista_clas}\n\n"
+        f"Semana Bellatra: {semana}\n"
+        f"Data: {agora:%d/%m/%Y às %H:%M}\n\n"
+        "Aguardando a primeira pontuação da Hydra."
+    )
+
+    # Envia antes de alterar o estado. Se o Telegram falhar,
+    # a próxima execução poderá tentar novamente.
+    enviar_telegram(mensagem)
+
+    # Ao alcançar um nível superior, os níveis inferiores ainda
+    # não enviados são cobertos por este alerta, sem mensagens extras.
+    for nivel_inferior in range(1, nivel):
+        if (
+            nivel_inferior not in niveis_enviados
+            and nivel_inferior not in niveis_cobertos
+        ):
+            niveis_cobertos.add(nivel_inferior)
+
+    niveis_enviados.add(nivel)
+    alertas["niveis_enviados"] = sorted(niveis_enviados)
+    alertas["niveis_cobertos"] = sorted(niveis_cobertos)
+    alertas["ultimo_alerta"] = {
+        "nivel": nivel,
+        "data_hora": agora.isoformat(),
+        "quantidade_clas_pontuando": quantidade
+    }
+
+    print(f"Alerta progressivo nível {nivel} enviado ao Telegram.")
+
+
 def processar_ranking_normal(dados, agora, semana, ranking):
     hydra = next(
         (
@@ -756,6 +893,15 @@ def executar_monitor():
         dados["ultima_atualizacao"] = agora.isoformat()
         salvar_historico(dados)
         return ranking
+
+    # Alertas progressivos: executados somente depois que a lógica
+    # de virada semanal permitiu processar o ranking desta semana.
+    processar_alertas_inicio_pontuacao(
+        dados,
+        agora,
+        semana_atual,
+        ranking
+    )
 
     processar_ranking_normal(
         dados,
