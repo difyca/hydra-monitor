@@ -1025,8 +1025,20 @@ function desenharGraficoHistorico(canvasId, infoId, datasets, labels, mensagemVa
 
         const x = posicaoX(indice);
 
+        const textoData = dataSemanaFormatada(labels[indice]);
+
+        // Mantém a primeira data dentro da margem esquerda e a última
+        // dentro da margem direita do gráfico.
+        if (indice === 0) {
+            ctx.textAlign = "left";
+        } else if (indice === labels.length - 1) {
+            ctx.textAlign = "right";
+        } else {
+            ctx.textAlign = "center";
+        }
+
         ctx.fillText(
-            dataSemanaFormatada(labels[indice]),
+            textoData,
             x,
             altura - 12
         );
@@ -1145,21 +1157,27 @@ function renderizarGraficoDisputaClas(historicoCompleto, viradasSemanais) {
         .sort((a, b) => b.quantidade - a.quantidade)
         .slice(0, 5);
 
-    const cores = [
-        "#35d49a",
+    const corHydra = "#35d49a";
+    const coresOutrosClãs = [
         "#65a9ff",
         "#f5c76b",
         "#ff6474",
         "#b69cff",
-        "#50c8d8"
+        "#50c8d8",
+        "#ff9f5a"
     ];
 
-    const datasets = clãsSelecionados.map((clan, indice) => {
+    let indiceOutraCor = 0;
+
+    const datasets = clãsSelecionados.map(clan => {
         const chave = clan.nome.toLowerCase();
+        const cor = chave === "hydra"
+            ? corHydra
+            : coresOutrosClãs[indiceOutraCor++ % coresOutrosClãs.length];
 
         return {
             name: clan.nome,
-            color: chave === "hydra" ? "#35d49a" : cores[indice % cores.length],
+            color: cor,
             values: semanas.map(item => {
                 const encontrado = (item.registro.ranking || []).find(
                     registro =>
