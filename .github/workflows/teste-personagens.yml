@@ -1,0 +1,35 @@
+
+name: Teste - Personagens Bellatra
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coletar-personagens:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Executar coletor de personagens
+        run: python teste_personagens.py
+
+      - name: Disponibilizar resultado JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultado-personagens-bellatra
+          path: teste_personagens_resultado.json
+          if-no-files-found: warn
+          retention-days: 30
