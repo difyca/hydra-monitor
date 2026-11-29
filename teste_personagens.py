@@ -23,6 +23,76 @@ SERVIDOR_ID = 1
 
 ARQUIVO_RESULTADO = Path("teste_personagens_resultado.json")
 
+# Correspondência dos ícones informada e conferida com o usuário.
+CLASSES_POR_ICONE = {
+    "icone_ranking_01.gif": {
+        "classe_pt": "Lutador",
+        "classe_en": "Fighter",
+        "sigla_en": "FS",
+        "sigla_pt": None,
+    },
+    "icone_ranking_02.gif": {
+        "classe_pt": "Mecânico",
+        "classe_en": "Mechanician",
+        "sigla_en": "MS",
+        "sigla_pt": None,
+    },
+    "icone_ranking_03.gif": {
+        "classe_pt": "Arqueira",
+        "classe_en": "Archer",
+        "sigla_en": "AS",
+        "sigla_pt": None,
+    },
+    "icone_ranking_04.gif": {
+        "classe_pt": "Pike",
+        "classe_en": "Pikeman",
+        "sigla_en": "PS",
+        "sigla_pt": None,
+    },
+    "icone_ranking_05.gif": {
+        "classe_pt": "Atalanta",
+        "classe_en": "Atalanta",
+        "sigla_en": "ATS",
+        "sigla_pt": None,
+    },
+    "icone_ranking_06.gif": {
+        "classe_pt": "Cavaleiro",
+        "classe_en": "Knight",
+        "sigla_en": "KS",
+        "sigla_pt": None,
+    },
+    "icone_ranking_07.gif": {
+        "classe_pt": "Mago",
+        "classe_en": "Magician",
+        "sigla_en": "MG",
+        "sigla_pt": None,
+    },
+    "icone_ranking_08.gif": {
+        "classe_pt": "Sacerdotisa",
+        "classe_en": "Priestess",
+        "sigla_en": "PRS",
+        "sigla_pt": "SC",
+    },
+    "icone_ranking_09.gif": {
+        "classe_pt": "Assassina",
+        "classe_en": "Assassin",
+        "sigla_en": "ASS",
+        "sigla_pt": None,
+    },
+    "icone_ranking_10.gif": {
+        "classe_pt": "Xamã",
+        "classe_en": "Shaman",
+        "sigla_en": "SS",
+        "sigla_pt": "XM",
+    },
+    "icone_ranking_11.gif": {
+        "classe_pt": "Guerreira",
+        "classe_en": "Brawler",
+        "sigla_en": "GS",
+        "sigla_pt": None,
+    },
+}
+
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:130.0) "
@@ -139,12 +209,18 @@ def extrair_personagens(html):
         if imagem_classe and imagem_classe.get("src"):
             icone_classe = imagem_classe["src"].split("/")[-1]
 
+        classe = CLASSES_POR_ICONE.get(icone_classe, {})
+
         personagens.append({
             "personagem": nome,
             "pontuacao": converter_pontuacao(pontuacao_texto),
             "pontuacao_texto": pontuacao_texto,
             "data_registro": data_registro,
             "icone_classe": icone_classe,
+            "classe_pt": classe.get("classe_pt"),
+            "classe_en": classe.get("classe_en"),
+            "sigla_en": classe.get("sigla_en"),
+            "sigla_pt": classe.get("sigla_pt"),
         })
 
     return personagens
