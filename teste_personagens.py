@@ -1,4 +1,5 @@
 import json
+import re
 import requests
 
 from bs4 import BeautifulSoup
@@ -7,14 +8,14 @@ from pathlib import Path
 
 
 # ============================================================
-# TESTE INDEPENDENTE: COLETA DOS PERSONAGENS DO BELLATRA
-# Este arquivo NÃO altera o monitor.py.
+# COLETOR INDEPENDENTE: PERSONAGENS DO RANKING BELLATRA
+# Este programa não altera nem depende do monitor.py.
 # ============================================================
 
 URL_RANKING = "https://zenit.games/priston/bellatra.php"
 ID_RANKING = 4
 
-# IDs informados para os servidores:
+# IDs informados:
 # Awell=1, Migal=2, Midranda=3, Valento=4,
 # Cronus=5, Idhas=6.
 SERVIDOR_NOME = "Awell"
@@ -34,24 +35,27 @@ HEADERS = {
 }
 
 
-def texto(elemento):
-    """Retorna o texto de um elemento HTML, sem espaços extras."""
+def obter_texto(elemento):
     if elemento is None:
         return ""
     return elemento.get_text(" ", strip=True)
 
 
+def converter_pontuacao(valor):
+    """Converte '46.627.932' em inteiro 46627932."""
+    numeros = re.sub(r"\D", "", valor or "")
+    return int(numeros) if numeros else 0
+
+
 def consultar_ranking(session):
-    """Obtém os clãs do servidor e os identificadores usados no tooltip."""
     parametros = {
         "id": ID_RANKING,
         "s": SERVIDOR_ID,
         "p": 1,
     }
 
-    url = f"{URL_RANKING}"
     resposta = session.get(
-        url,
+        URL_RANKING,
         params=parametros,
         headers=HEADERS,
         timeout=30,
@@ -59,7 +63,7 @@ def consultar_ranking(session):
     resposta.raise_for_status()
 
     soup = BeautifulSoup(resposta.text, "html.parser")
-    linhas = soup.select("table.bellatra_tabela_ranking tr.toolTip")
+    linhas = soup.select("tr.toolTip")
 
     if not linhas:
         raise RuntimeError(
@@ -75,104 +79,121 @@ def consultar_ranking(session):
         if len(celulas) < 4:
             continue
 
-        identificador_tooltip = linha.get("rel")
-        celula_servidor = celulas[2]
-
-        servidor = texto(celula_servidor)
-        identificador_servidor = celula_servidor.get("rel")
-
-        # Ignora linhas que não correspondem ao servidor escolhido.
+        servidor = obter_texto(celulas[2])
         if servidor.casefold() != SERVIDOR_NOME.casefold():
             continue
 
-        if not identificador_tooltip or not identificador_servidor:
+        identificador_t = linha.get("rel")
+        identificador_c = celulas[2].get("rel")
+
+        if not identificador_t or not identificador_c:
             print(
-                "Aviso: uma linha foi ignorada porque não possui "
-                "os identificadores esperados."
+                "Aviso: linha ignorada porque não possui os "
+                "identificadores t e/ou c."
             )
             continue
 
         clans.append({
-            "posicao": texto(celulas[0]),
-            "cla": texto(celulas[1]),
+            "posicao": obter_texto(celulas[0]),
+            "cla": obter_texto(celulas[1]),
             "servidor": servidor,
-            "pontuacao_cla": texto(celulas[3]),
-            "t": str(identificador_tooltip),
-            "c": str(identificador_servidor),
+            "pontuacao_cla_texto": obter_texto(celulas[3]),
+            "pontuacao_cla": converter_pontuacao(
+                obter_texto(celulas[3])
+            ),
+            "identificadores": {
+                "t": str(identificador_t),
+                "s": servidor,
+                "c": str(identificador_c),
+            },
         })
 
     return clans
 
 
-def consultar_personagens(session, cla):
-    """Consulta o mesmo endpoint POST utilizado pelo tooltip do site."""
-    parametros = {
-        "t": cla["t"],
-        "s": cla["servidor"],
-        "c": cla["c"],
-    }
+def extrair_personagens(html):
+    """Transforma a tabela HTML do tooltip em registros estruturados."""
+    soup = BeautifulSoup(html, "html.parser")
+    personagens = []
 
-    dados_formulario = {
-        "carregaDetalhes": "1",
-    }
+    for linha in soup.find_all("tr"):
+        celulas = linha.find_all(["td", "th"], recursive=False)
+
+        if len(celulas) < 3:
+            continue
+
+        celula_nome = celulas[0]
+        celula_pontuacao = celulas[1]
+        celula_data = celulas[2]
+
+        nome = obter_texto(celula_nome)
+        pontuacao_texto = obter_texto(celula_pontuacao)
+        data_registro = obter_texto(celula_data)
+
+        if not nome or not pontuacao_texto:
+            continue
+
+        imagem_classe = celula_nome.find("img")
+        icone_classe = None
+
+        if imagem_classe and imagem_classe.get("src"):
+            icone_classe = imagem_classe["src"].split("/")[-1]
+
+        personagens.append({
+            "personagem": nome,
+            "pontuacao": converter_pontuacao(pontuacao_texto),
+            "pontuacao_texto": pontuacao_texto,
+            "data_registro": data_registro,
+            "icone_classe": icone_classe,
+        })
+
+    return personagens
+
+
+def consultar_personagens(session, cla):
+    identificadores = cla["identificadores"]
 
     resposta = session.post(
         URL_RANKING,
-        params=parametros,
-        data=dados_formulario,
+        params={
+            "t": identificadores["t"],
+            "s": identificadores["s"],
+            "c": identificadores["c"],
+        },
+        data={"carregaDetalhes": "1"},
         headers=HEADERS,
         timeout=30,
     )
     resposta.raise_for_status()
 
-    soup = BeautifulSoup(resposta.text, "html.parser")
-
-    # A estrutura interna do HTML do tooltip ainda está sendo investigada.
-    # Por isso, nesta primeira versão, guardamos as linhas encontradas
-    # e também o texto integral retornado pelo site.
-    linhas_personagens = []
-
-    for linha in soup.find_all("tr"):
-        celulas = linha.find_all(["td", "th"], recursive=False)
-        valores = [texto(celula) for celula in celulas]
-        valores = [valor for valor in valores if valor]
-
-        if valores:
-            linhas_personagens.append(valores)
-
-    texto_resposta = soup.get_text(" | ", strip=True)
+    personagens = extrair_personagens(resposta.text)
 
     return {
         "status_http": resposta.status_code,
         "url_consultada": resposta.url,
-        "linhas_html": linhas_personagens,
-        "texto_resposta": texto_resposta,
+        "quantidade_personagens": len(personagens),
+        "personagens": personagens,
+        # Mantemos o HTML bruto para auditoria e ajustes futuros.
         "html_resposta": resposta.text,
     }
 
 
 def executar():
     print("=" * 65)
-    print("TESTE DE COLETA DOS PERSONAGENS DO BELLATRA")
+    print("COLETOR DE PERSONAGENS DO BELLATRA")
     print(f"Servidor: {SERVIDOR_NOME} (ID {SERVIDOR_ID})")
     print("=" * 65)
 
     session = requests.Session()
 
     try:
-        print("\n1. Consultando o ranking...")
+        print("\nConsultando ranking...")
         clans = consultar_ranking(session)
-
-        if not clans:
-            print(
-                f"Nenhum clã do servidor {SERVIDOR_NOME} foi encontrado."
-            )
-            return
-
         print(f"Clãs encontrados: {len(clans)}")
 
-        resultados = {
+        resultado = {
             "data_consulta": datetime.now().astimezone().isoformat(),
+            "ranking_id": ID_RANKING,
             "servidor": SERVIDOR_NOME,
             "servidor_id": SERVIDOR_ID,
             "clans": [],
@@ -182,63 +203,62 @@ def executar():
             print("\n" + "-" * 65)
             print(
                 f"{indice}. {cla['posicao']} lugar — {cla['cla']} "
-                f"| Pontuação do clã: {cla['pontuacao_cla']}"
-            )
-            print(
-                f"Identificadores encontrados: "
-                f"t={cla['t']} | s={cla['servidor']} | c={cla['c']}"
+                f"| Pontuação: {cla['pontuacao_cla_texto']}"
             )
 
             try:
                 detalhes = consultar_personagens(session, cla)
 
-                print(f"Resposta HTTP: {detalhes['status_http']}")
-                print("\nConteúdo retornado pelo tooltip:")
+                print(
+                    f"HTTP {detalhes['status_http']} — "
+                    f"{detalhes['quantidade_personagens']} personagem(ns)"
+                )
 
-                if detalhes["linhas_html"]:
-                    for linha in detalhes["linhas_html"]:
-                        print(" | ".join(linha))
-                elif detalhes["texto_resposta"]:
-                    print(detalhes["texto_resposta"])
-                else:
+                for personagem in detalhes["personagens"]:
                     print(
-                        "A resposta não apresentou texto ou linhas "
-                        "HTML reconhecíveis."
+                        f"  {personagem['personagem']}: "
+                        f"{personagem['pontuacao_texto']} "
+                        f"| {personagem['data_registro']} "
+                        f"| ícone: {personagem['icone_classe'] or 'não informado'}"
                     )
 
-                resultados["clans"].append({
+                resultado["clans"].append({
                     "posicao": cla["posicao"],
                     "cla": cla["cla"],
                     "pontuacao_cla": cla["pontuacao_cla"],
-                    "identificadores": {
-                        "t": cla["t"],
-                        "s": cla["servidor"],
-                        "c": cla["c"],
-                    },
+                    "pontuacao_cla_texto": cla["pontuacao_cla_texto"],
+                    "identificadores": cla["identificadores"],
                     "status_http": detalhes["status_http"],
-                    "linhas_personagens": detalhes["linhas_html"],
-                    "texto_resposta": detalhes["texto_resposta"],
-                    # Guardamos o HTML bruto para ajustar o parser depois,
-                    # caso a estrutura seja diferente entre respostas.
+                    "quantidade_personagens": detalhes[
+                        "quantidade_personagens"
+                    ],
+                    "personagens": detalhes["personagens"],
                     "html_resposta": detalhes["html_resposta"],
                 })
 
             except requests.RequestException as erro:
-                print(f"Falha ao consultar detalhes de {cla['cla']}: {erro}")
+                print(f"Falha na consulta de {cla['cla']}: {erro}")
             except Exception as erro:
                 print(f"Erro ao processar {cla['cla']}: {erro}")
 
         with ARQUIVO_RESULTADO.open("w", encoding="utf-8") as arquivo:
             json.dump(
-                resultados,
+                resultado,
                 arquivo,
                 ensure_ascii=False,
                 indent=4,
             )
 
+        total_personagens = sum(
+            cla["quantidade_personagens"]
+            for cla in resultado["clans"]
+        )
+
         print("\n" + "=" * 65)
-        print("TESTE CONCLUÍDO")
-        print(f"Resultado salvo em: {ARQUIVO_RESULTADO.resolve()}")
+        print("COLETA CONCLUÍDA")
+        print(f"Clãs processados: {len(resultado['clans'])}")
+        print(f"Personagens coletados: {total_personagens}")
+        print(f"Arquivo criado: {ARQUIVO_RESULTADO}")
         print("O monitor.py não foi alterado.")
         print("=" * 65)
 
