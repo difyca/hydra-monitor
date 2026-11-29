@@ -662,6 +662,45 @@ def processar_alertas_inicio_pontuacao(dados, agora, semana, ranking):
     print(f"Alerta progressivo nível {nivel} enviado ao Telegram.")
 
 
+
+def registrar_ranking_semana(dados, agora, semana, ranking):
+    """
+    Guarda a última fotografia do ranking da semana, inclusive quando
+    a Hydra ainda não pontuou e, por isso, não gera registro normal.
+    """
+    virada = dados["viradas_semanais"].setdefault(
+        semana,
+        {
+            "semana_bellatra": semana,
+            "estado": "MONITORAMENTO_NORMAL",
+            "confirmada": True,
+            "observacoes": [],
+            "verificacoes_vazias_consecutivas": 0,
+            "verificacoes_reducao_consecutivas": 0,
+            "verificacoes_sem_clas_consecutivas": 0
+        }
+    )
+
+    hydra = next(
+        (
+            cla for cla in ranking
+            if cla["cla"].strip().lower() == CLA_NOME.lower()
+        ),
+        None
+    )
+
+    virada["ultima_consulta_data_hora"] = agora.isoformat()
+    virada["ranking_atual"] = ranking
+    virada["hydra_com_pontuacao"] = bool(
+        hydra and int(hydra.get("pontuacao", 0)) > 0
+    )
+
+    print(
+        f"Fotografia do ranking da semana {semana} salva "
+        f"com {len(ranking)} clã(s)."
+    )
+
+
 def processar_ranking_normal(dados, agora, semana, ranking):
     hydra = next(
         (
@@ -897,6 +936,13 @@ def executar_monitor():
     # Alertas progressivos: executados somente depois que a lógica
     # de virada semanal permitiu processar o ranking desta semana.
     processar_alertas_inicio_pontuacao(
+        dados,
+        agora,
+        semana_atual,
+        ranking
+    )
+
+    registrar_ranking_semana(
         dados,
         agora,
         semana_atual,
