@@ -1035,15 +1035,66 @@ function desenharGraficoHistorico(canvasId, infoId, datasets, labels, mensagemVa
     ctx.textAlign = "left";
 }
 
-function renderizarGraficoHistoricoHydra(historicoCompleto) {
-    const semanas = obterDadosPorSemana(historicoCompleto);
+function obterDadosGraficoPorSemana(historicoCompleto, viradasSemanais) {
+    const mapa = new Map();
+
+    obterDadosPorSemana(historicoCompleto).forEach(item => {
+        mapa.set(item.semana, {
+            semana: item.semana,
+            registro: item.registro,
+            pontuacao: item.pontuacao,
+            provisoria: false
+        });
+    });
+
+    Object.entries(viradasSemanais || {}).forEach(([semana, virada]) => {
+        if (
+            !virada ||
+            !virada.confirmada ||
+            !Array.isArray(virada.ranking_atual) ||
+            !virada.ranking_atual.length
+        ) {
+            return;
+        }
+
+        const anterior = mapa.get(semana);
+        const registroBase = anterior ? anterior.registro : {};
+
+        // O ranking mais recente entra apenas nos gráficos comparativos.
+        // A pontuação histórica oficial da Hydra não é substituída.
+        const registroGrafico = {
+            ...registroBase,
+            semana_bellatra: semana,
+            data_hora: virada.ultima_consulta_data_hora || registroBase.data_hora,
+            ranking: virada.ranking_atual
+        };
+
+        mapa.set(semana, {
+            semana,
+            registro: registroGrafico,
+            pontuacao: anterior ? anterior.pontuacao : null,
+            provisoria: !anterior
+        });
+    });
+
+    return Array.from(mapa.values())
+        .sort((a, b) => a.semana.localeCompare(b.semana));
+}
+
+function renderizarGraficoHistoricoHydra(historicoCompleto, viradasSemanais) {
+    const semanas = obterDadosGraficoPorSemana(
+        historicoCompleto,
+        viradasSemanais
+    );
 
     const labels = semanas.map(item => item.semana);
 
     const dataset = {
         name: "Hydra",
         color: "#35d49a",
-        values: semanas.map(item => item.pontuacao || null)
+        values: semanas.map(item =>
+            item.provisoria ? null : (item.pontuacao || null)
+        )
     };
 
     desenharGraficoHistorico(
@@ -1053,10 +1104,19 @@ function renderizarGraficoHistoricoHydra(historicoCompleto) {
         labels,
         "O gráfico aparecerá quando houver pontuações registradas."
     );
+
+    const semanaProvisoria = semanas.some(item => item.provisoria);
+    if (semanaProvisoria) {
+        document.getElementById("weekly-score-info").textContent =
+            "A semana atual já aparece no eixo do gráfico, mas a Hydra ainda não possui pontuação oficial nela.";
+    }
 }
 
-function renderizarGraficoDisputaClas(historicoCompleto) {
-    const semanas = obterDadosPorSemana(historicoCompleto);
+function renderizarGraficoDisputaClas(historicoCompleto, viradasSemanais) {
+    const semanas = obterDadosGraficoPorSemana(
+        historicoCompleto,
+        viradasSemanais
+    );
 
     const frequencia = {};
 
@@ -1084,18 +1144,6 @@ function renderizarGraficoDisputaClas(historicoCompleto) {
     const clãsSelecionados = Object.values(frequencia)
         .sort((a, b) => b.quantidade - a.quantidade)
         .slice(0, 5);
-
-    if (!clãsSelecionados.some(
-        clan => clan.nome.toLowerCase() === "hydra"
-    )) {
-        const hydra = Object.values(frequencia).find(
-            clan => clan.nome.toLowerCase() === "hydra"
-        );
-
-        if (hydra) {
-            clãsSelecionados.push(hydra);
-        }
-    }
 
     const cores = [
         "#35d49a",
@@ -1141,6 +1189,11 @@ function renderizarGraficoDisputaClas(historicoCompleto) {
         semanas.map(item => item.semana),
         "Ainda não há dados suficientes para comparar os clãs."
     );
+
+    if (semanas.some(item => item.provisoria)) {
+        document.getElementById("clan-comparison-info").textContent =
+            "Inclui a última consulta do ranking da semana atual. Esses pontos são provisórios e serão atualizados nas próximas consultas.";
+    }
 }
 
 /* GRÁFICO DA SEMANA SELECIONADA */
@@ -1436,8 +1489,8 @@ async function carregarDados() {
         renderizarHistoricoCampeoes(historico);
         renderizarDesempenho(historico);
 
-        renderizarGraficoHistoricoHydra(historico);
-        renderizarGraficoDisputaClas(historico);
+        renderizarGraficoHistoricoHydra(historico, dados.viradas_semanais || {});
+        renderizarGraficoDisputaClas(historico, dados.viradas_semanais || {});
 
         atualizarSemana();
 
@@ -1472,8 +1525,8 @@ window.addEventListener("resize", function() {
 
     const historico = dadosMonitor.historico || [];
 
-    renderizarGraficoHistoricoHydra(historico);
-    renderizarGraficoDisputaClas(historico);
+    renderizarGraficoHistoricoHydra(historico, dadosMonitor.viradas_semanais || {});
+    renderizarGraficoDisputaClas(historico, dadosMonitor.viradas_semanais || {});
     atualizarSemana();
 });
 </script>
