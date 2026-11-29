@@ -95,6 +95,34 @@ h1 {
     margin-top: 8px;
 }
 
+
+.pontuacao-notice[hidden] {
+    display: none !important;
+}
+
+.pontuacao-notice {
+    display: block;
+    margin: 0 0 20px;
+    padding: 16px 18px;
+    border: 1px solid rgba(245, 199, 107, 0.55);
+    border-left: 5px solid var(--gold);
+    border-radius: 12px;
+    background: rgba(245, 199, 107, 0.09);
+    color: var(--text);
+}
+.pontuacao-notice strong {
+    display: block;
+    color: var(--gold);
+    margin-bottom: 5px;
+    font-size: 15px;
+}
+.pontuacao-notice p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.5;
+    font-size: 13px;
+}
+
 .week-selector { margin-bottom: 20px; }
 
 .week-selector label {
@@ -355,6 +383,11 @@ footer {
         <div class="card-label">Semana Bellatra</div>
         <div class="card-value" id="week">--</div>
     </div>
+</section>
+
+<section class="pontuacao-notice" id="pontuacao-notice" role="status" aria-live="polite" hidden>
+    <strong>⏳ A HYDRA AINDA NÃO PONTOU NESTA SEMANA</strong>
+    <p>Até a última consulta do ranking, a Hydra ainda não registrou pontuação nesta semana de Bellatra. O monitor continuará acompanhando e atualizará este painel assim que o clã pontuar.</p>
 </section>
 
 <section class="panel">
@@ -1251,6 +1284,8 @@ function atualizarSemana() {
             situacao: "AGUARDANDO_PONTUACAO_HYDRA"
         };
     } else {
+        const avisoPontuacao = document.getElementById("pontuacao-notice");
+        if (avisoPontuacao) avisoPontuacao.hidden = true;
         document.getElementById("position").textContent = "--";
         document.getElementById("score").textContent = "--";
         document.getElementById("difference").textContent = "--";
@@ -1281,6 +1316,11 @@ function atualizarSemana() {
         item => String(item.cla).toLowerCase() === "hydra"
     );
     const hydraPontuou = Boolean(hydra && Number(hydra.pontuacao) > 0);
+    const avisoPontuacao = document.getElementById("pontuacao-notice");
+
+    if (avisoPontuacao) {
+        avisoPontuacao.hidden = hydraPontuou;
+    }
 
     if (hydraPontuou) {
         document.getElementById("position").textContent =
