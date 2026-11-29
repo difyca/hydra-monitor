@@ -1,11 +1,14 @@
-
 name: Teste - Personagens Bellatra
 
 on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: teste-personagens
+  cancel-in-progress: false
 
 jobs:
   coletar-personagens:
@@ -23,13 +26,28 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Executar coletor de personagens
+      - name: Executar coletor e atualizar historico
         run: python teste_personagens.py
 
-      - name: Disponibilizar resultado JSON
+      - name: Salvar historico permanente no GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historico_personagens.json
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza historico de personagens SOD"
+            git push
+          else
+            echo "Nenhuma alteracao no historico de personagens."
+          fi
+
+      - name: Disponibilizar resultados para download
         uses: actions/upload-artifact@v4
         with:
           name: resultado-personagens-bellatra
-          path: teste_personagens_resultado.json
-          if-no-files-found: warn
+          path: |
+            teste_personagens_resultado.json
+            historico_personagens.json
+          if-no-files-found: error
           retention-days: 30
