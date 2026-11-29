@@ -3,8 +3,9 @@ import re
 import requests
 
 from bs4 import BeautifulSoup
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 
 # ============================================================
@@ -22,6 +23,9 @@ SERVIDOR_NOME = "Awell"
 SERVIDOR_ID = 1
 
 ARQUIVO_RESULTADO = Path("teste_personagens_resultado.json")
+
+ARQUIVO_HISTORICO = Path("historico_personagens.json")
+FUSO_HORARIO = ZoneInfo("America/Sao_Paulo")
 
 # Correspondência dos ícones informada e conferida com o usuário.
 CLASSES_POR_ICONE = {
@@ -254,6 +258,203 @@ def consultar_personagens(session, cla):
     }
 
 
+
+def identificar_semana(agora):
+    """
+    Considera a semana do Bellatra de sábado a sexta-feira,
+    usando o horário de Brasília.
+    """
+    data_local = agora.astimezone(FUSO_HORARIO).date()
+    dias_desde_sabado = (data_local.weekday() + 2) % 7
+    inicio = data_local - timedelta(days=dias_desde_sabado)
+    fim = inicio + timedelta(days=6)
+    return inicio.isoformat(), fim.isoformat()
+
+
+def carregar_historico():
+    """Carrega o histórico existente sem sobrescrever dados inválidos."""
+    if not ARQUIVO_HISTORICO.exists():
+        return {
+            "versao": 1,
+            "fuso_horario": "America/Sao_Paulo",
+            "regra_semana": "sábado a sexta-feira",
+            "observacoes": [],
+            "resumo_personagens": {},
+            "melhores_por_cla_semana": {},
+        }
+
+    try:
+        with ARQUIVO_HISTORICO.open("r", encoding="utf-8") as arquivo:
+            historico = json.load(arquivo)
+    except (json.JSONDecodeError, OSError) as erro:
+        raise RuntimeError(
+            "Não foi possível ler historico_personagens.json. "
+            "O arquivo não será sobrescrito para proteger os registros."
+        ) from erro
+
+    if not isinstance(historico, dict):
+        raise RuntimeError(
+            "O histórico existente não possui o formato esperado. "
+            "Ele não será sobrescrito."
+        )
+
+    historico.setdefault("versao", 1)
+    historico.setdefault("fuso_horario", "America/Sao_Paulo")
+    historico.setdefault("regra_semana", "sábado a sexta-feira")
+    historico.setdefault("observacoes", [])
+    historico.setdefault("resumo_personagens", {})
+    historico.setdefault("melhores_por_cla_semana", {})
+    return historico
+
+
+def atualizar_historico(historico, resultado):
+    """Acrescenta a coleta atual e atualiza os melhores resultados."""
+    agora = datetime.now(FUSO_HORARIO)
+    inicio_semana, fim_semana = identificar_semana(agora)
+    consultado_em = agora.isoformat()
+
+    historico["ultima_atualizacao"] = consultado_em
+    historico["servidor"] = resultado["servidor"]
+    historico["servidor_id"] = resultado["servidor_id"]
+
+    quantidade_novas_observacoes = 0
+
+    for cla in resultado["clans"]:
+        nome_cla = cla["cla"]
+        servidor = resultado["servidor"]
+
+        for personagem in cla["personagens"]:
+            nome = personagem["personagem"].strip()
+            if not nome:
+                continue
+
+            pontuacao = int(personagem.get("pontuacao") or 0)
+            chave_personagem = f"{servidor.casefold()}|{nome.casefold()}"
+            chave_cla_semana = (
+                f"{servidor.casefold()}|{inicio_semana}|"
+                f"{nome_cla.casefold()}|{nome.casefold()}"
+            )
+
+            observacao = {
+                "consultado_em": consultado_em,
+                "semana_inicio": inicio_semana,
+                "semana_fim": fim_semana,
+                "servidor": servidor,
+                "servidor_id": resultado["servidor_id"],
+                "cla": nome_cla,
+                "personagem": nome,
+                "pontuacao": pontuacao,
+                "pontuacao_texto": personagem.get("pontuacao_texto"),
+                "data_registro_site": personagem.get("data_registro"),
+                "icone_classe": personagem.get("icone_classe"),
+                "classe_pt": personagem.get("classe_pt"),
+                "classe_en": personagem.get("classe_en"),
+                "sigla_en": personagem.get("sigla_en"),
+                "sigla_pt": personagem.get("sigla_pt"),
+            }
+
+            # Cada execução é uma observação histórica. Não somamos passadas.
+            historico["observacoes"].append(observacao)
+            quantidade_novas_observacoes += 1
+
+            # Melhor resultado do personagem dentro de cada clã e semana.
+            melhor_cla = historico["melhores_por_cla_semana"].get(
+                chave_cla_semana
+            )
+            if melhor_cla is None:
+                historico["melhores_por_cla_semana"][chave_cla_semana] = {
+                    "servidor": servidor,
+                    "semana_inicio": inicio_semana,
+                    "semana_fim": fim_semana,
+                    "cla": nome_cla,
+                    "personagem": nome,
+                    "melhor_pontuacao": pontuacao,
+                    "data_melhor_pontuacao": consultado_em,
+                    "classe_pt": personagem.get("classe_pt"),
+                    "classe_en": personagem.get("classe_en"),
+                    "icone_classe": personagem.get("icone_classe"),
+                }
+            else:
+                melhor_cla["ultima_observacao"] = consultado_em
+                if pontuacao > int(melhor_cla.get("melhor_pontuacao", 0)):
+                    melhor_cla["melhor_pontuacao"] = pontuacao
+                    melhor_cla["data_melhor_pontuacao"] = consultado_em
+                    melhor_cla["classe_pt"] = personagem.get("classe_pt")
+                    melhor_cla["classe_en"] = personagem.get("classe_en")
+                    melhor_cla["icone_classe"] = personagem.get("icone_classe")
+
+            # Resumo do personagem por servidor, independente de mudança de clã.
+            resumo = historico["resumo_personagens"].get(chave_personagem)
+            if resumo is None:
+                resumo = {
+                    "servidor": servidor,
+                    "personagem": nome,
+                    "classe_pt": personagem.get("classe_pt"),
+                    "classe_en": personagem.get("classe_en"),
+                    "sigla_en": personagem.get("sigla_en"),
+                    "sigla_pt": personagem.get("sigla_pt"),
+                    "icone_classe": personagem.get("icone_classe"),
+                    "recorde_historico": pontuacao,
+                    "data_recorde_historico": consultado_em,
+                    "semanas": {},
+                    "clans_observados": [],
+                }
+                historico["resumo_personagens"][chave_personagem] = resumo
+
+            resumo["ultima_observacao"] = consultado_em
+            resumo["classe_pt"] = personagem.get("classe_pt")
+            resumo["classe_en"] = personagem.get("classe_en")
+            resumo["sigla_en"] = personagem.get("sigla_en")
+            resumo["sigla_pt"] = personagem.get("sigla_pt")
+            resumo["icone_classe"] = personagem.get("icone_classe")
+
+            if nome_cla not in resumo["clans_observados"]:
+                resumo["clans_observados"].append(nome_cla)
+
+            semana = resumo["semanas"].get(inicio_semana)
+            if semana is None:
+                resumo["semanas"][inicio_semana] = {
+                    "semana_fim": fim_semana,
+                    "melhor_pontuacao": pontuacao,
+                    "data_melhor_pontuacao": consultado_em,
+                    "cla_na_melhor_pontuacao": nome_cla,
+                    "quantidade_observacoes": 1,
+                }
+            else:
+                semana["quantidade_observacoes"] += 1
+                if pontuacao > int(semana.get("melhor_pontuacao", 0)):
+                    semana["melhor_pontuacao"] = pontuacao
+                    semana["data_melhor_pontuacao"] = consultado_em
+                    semana["cla_na_melhor_pontuacao"] = nome_cla
+
+            if pontuacao > int(resumo.get("recorde_historico", 0)):
+                resumo["recorde_historico"] = pontuacao
+                resumo["data_recorde_historico"] = consultado_em
+
+    historico["total_observacoes"] = len(historico["observacoes"])
+    historico["total_personagens"] = len(historico["resumo_personagens"])
+    historico["total_melhores_por_cla_semana"] = len(
+        historico["melhores_por_cla_semana"]
+    )
+
+    return quantidade_novas_observacoes
+
+
+def salvar_historico(historico):
+    """Grava o histórico em JSON, preservando todos os registros anteriores."""
+    temporario = ARQUIVO_HISTORICO.with_suffix(".json.tmp")
+
+    with temporario.open("w", encoding="utf-8") as arquivo:
+        json.dump(
+            historico,
+            arquivo,
+            ensure_ascii=False,
+            indent=4,
+        )
+
+    temporario.replace(ARQUIVO_HISTORICO)
+
+
 def executar():
     print("=" * 65)
     print("COLETOR DE PERSONAGENS DO BELLATRA")
@@ -325,6 +526,10 @@ def executar():
                 indent=4,
             )
 
+        historico = carregar_historico()
+        novas_observacoes = atualizar_historico(historico, resultado)
+        salvar_historico(historico)
+
         total_personagens = sum(
             cla["quantidade_personagens"]
             for cla in resultado["clans"]
@@ -334,7 +539,11 @@ def executar():
         print("COLETA CONCLUÍDA")
         print(f"Clãs processados: {len(resultado['clans'])}")
         print(f"Personagens coletados: {total_personagens}")
-        print(f"Arquivo criado: {ARQUIVO_RESULTADO}")
+        print(f"Novas observações históricas: {novas_observacoes}")
+        print(f"Total de observações acumuladas: {historico['total_observacoes']}")
+        print(f"Personagens no histórico: {historico['total_personagens']}")
+        print(f"Arquivo de resultado: {ARQUIVO_RESULTADO}")
+        print(f"Histórico permanente: {ARQUIVO_HISTORICO}")
         print("O monitor.py não foi alterado.")
         print("=" * 65)
 
