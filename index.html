@@ -494,7 +494,7 @@ footer {
 <section class="panel">
     <h2>⚔️ Disputa histórica entre clãs</h2>
     <p class="panel-subtitle">
-        Compara a Hydra com os quatro clãs que mais aparecem entre os cinco primeiros
+        Compara o CLÃ HYDRA com os quatro clãs adversários que mais aparecem entre os cinco primeiros
         colocados nas semanas registradas.
     </p>
     <div class="chart-container large">
@@ -997,7 +997,7 @@ function desenharGraficoHistorico(canvasId, infoId, datasets, labels, mensagemVa
         });
 
         ctx.strokeStyle = dataset.color;
-        ctx.lineWidth = dataset.name.toLowerCase() === "hydra" ? 3.5 : 2.2;
+        ctx.lineWidth = dataset.name.toLowerCase().includes("hydra") ? 3.5 : 2.2;
         ctx.stroke();
 
         dataset.values.forEach((valor, indice) => {
@@ -1007,7 +1007,7 @@ function desenharGraficoHistorico(canvasId, infoId, datasets, labels, mensagemVa
             const y = posicaoY(valor);
 
             ctx.beginPath();
-            ctx.arc(x, y, dataset.name.toLowerCase() === "hydra" ? 4 : 3, 0, Math.PI * 2);
+            ctx.arc(x, y, dataset.name.toLowerCase().includes("hydra") ? 4 : 3, 0, Math.PI * 2);
             ctx.fillStyle = dataset.color;
             ctx.fill();
         });
@@ -1176,7 +1176,7 @@ function renderizarGraficoDisputaClas(historicoCompleto, viradasSemanais) {
             : coresOutrosClãs[indiceOutraCor++ % coresOutrosClãs.length];
 
         return {
-            name: clan.nome,
+            name: chave === "hydra" ? "CLÃ HYDRA" : clan.nome,
             color: cor,
             values: semanas.map(item => {
                 const encontrado = (item.registro.ranking || []).find(
