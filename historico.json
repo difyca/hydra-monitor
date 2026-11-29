@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-11-29T15:32:15.001326-03:00",
+  "ultima_atualizacao": "2026-11-29T15:39:26.600058-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -235,7 +235,7 @@
           "quantidade_clas_pontuando": 3
         }
       },
-      "ultima_consulta_data_hora": "2026-11-29T15:32:15.001326-03:00",
+      "ultima_consulta_data_hora": "2026-11-29T15:39:26.600058-03:00",
       "ranking_atual": [
         {
           "posicao": 1,
