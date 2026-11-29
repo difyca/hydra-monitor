@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-11-29T13:06:47.284332-03:00",
+  "ultima_atualizacao": "2026-11-29T14:48:05.804020-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -219,7 +219,22 @@
       "ultima_verificacao": "2026-11-28T19:04:43.017408-03:00",
       "ultima_classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL",
       "data_confirmacao": "2026-11-28T19:04:43.017408-03:00",
-      "motivo_confirmacao": "Duas verificações consecutivas mostraram pontuações menores que as da semana anterior."
+      "motivo_confirmacao": "Duas verificações consecutivas mostraram pontuações menores que as da semana anterior.",
+      "alertas_inicio_pontuacao": {
+        "niveis_enviados": [
+          3
+        ],
+        "niveis_cobertos": [
+          1,
+          2
+        ],
+        "cancelado": false,
+        "ultimo_alerta": {
+          "nivel": 3,
+          "data_hora": "2026-11-29T14:48:05.804020-03:00",
+          "quantidade_clas_pontuando": 3
+        }
+      }
     }
   }
 }
