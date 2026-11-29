@@ -605,15 +605,21 @@ function dataSemanaFormatada(valor) {
     return `${dia}/${mes}/${ano}`;
 }
 
-function preencherSeletor(historico) {
+function preencherSeletor(historico, viradasSemanais) {
     const seletor = document.getElementById("week-select");
 
-    const semanas = [
-        ...new Set(
-            historico
-                .map(item => item.semana_bellatra)
-                .filter(Boolean)
+    const semanasHistorico = historico
+        .map(item => item.semana_bellatra)
+        .filter(Boolean);
+
+    const semanasConfirmadas = Object.entries(viradasSemanais || {})
+        .filter(([semana, virada]) =>
+            Boolean(virada && virada.confirmada)
         )
+        .map(([semana]) => semana);
+
+    const semanas = [
+        ...new Set([...semanasHistorico, ...semanasConfirmadas])
     ].sort((a, b) => b.localeCompare(a));
 
     seletor.innerHTML = "";
@@ -703,19 +709,21 @@ function renderizarResumoSemanal(atual, eventosSemana) {
 
     const posicaoHydra = hydra
         ? Number(hydra.posicao)
-        : Number(atual.posicao_hydra);
+        : Number(atual.posicao_hydra || 0);
 
-    let observacao = "Última consulta registrada em " +
+    let observacao = "Última consulta do ranking: " +
         dataFormatada(atual.data_hora) + ".";
 
     if (campeao) {
-        observacao += " Campeão identificado: " + campeao.cla + ".";
+        observacao += " Líder atual: " + campeao.cla + ".";
     }
 
-    if (posicaoHydra === 1) {
-        observacao += " A Hydra estava na liderança nessa consulta.";
+    if (hydra && Number(hydra.pontuacao) > 0) {
+        observacao += posicaoHydra === 1
+            ? " A Hydra está na liderança."
+            : " A Hydra está fora da liderança.";
     } else {
-        observacao += " A Hydra estava fora da liderança nessa consulta.";
+        observacao += " A Hydra ainda não possui pontuação nesta semana.";
     }
 
     document.getElementById("weekly-note").textContent = observacao;
@@ -1208,10 +1216,12 @@ function desenharGrafico(historico) {
 }
 
 function atualizarSemana() {
-    if (!dadosMonitor) return;
+    if (!dadosMonitor || !semanaSelecionada) return;
 
     const historicoCompleto = dadosMonitor.historico || [];
     const eventosCompletos = dadosMonitor.eventos || [];
+    const viradas = dadosMonitor.viradas_semanais || {};
+    const viradaSelecionada = viradas[semanaSelecionada] || {};
 
     const historicoSemana = historicoCompleto.filter(
         item => item.semana_bellatra === semanaSelecionada
@@ -1221,33 +1231,79 @@ function atualizarSemana() {
         item => item.semana_bellatra === semanaSelecionada
     );
 
-    if (!historicoSemana.length) return;
+    // Se a Hydra ainda não pontuou, usa a fotografia do ranking
+    // armazenada em viradas_semanais, sem inventar posição ou pontuação.
+    let atual;
 
-    const atual = historicoSemana[historicoSemana.length - 1];
+    if (historicoSemana.length) {
+        atual = historicoSemana[historicoSemana.length - 1];
+    } else if (
+        viradaSelecionada.confirmada &&
+        Array.isArray(viradaSelecionada.ranking_atual)
+    ) {
+        atual = {
+            data_hora: viradaSelecionada.ultima_consulta_data_hora,
+            semana_bellatra: semanaSelecionada,
+            ranking: viradaSelecionada.ranking_atual,
+            posicao_hydra: null,
+            pontuacao_hydra: 0,
+            diferenca_pontos: 0,
+            situacao: "AGUARDANDO_PONTUACAO_HYDRA"
+        };
+    } else {
+        document.getElementById("position").textContent = "--";
+        document.getElementById("score").textContent = "--";
+        document.getElementById("difference").textContent = "--";
+        document.getElementById("week").textContent =
+            dataSemanaFormatada(semanaSelecionada);
+        document.getElementById("difference-label").textContent = "Situação";
+        document.getElementById("weekly-note").textContent =
+            "A semana está confirmada, mas ainda não há uma consulta de ranking salva.";
+        document.getElementById("ranking").innerHTML =
+            '<tr><td colspan="3">Aguardando consulta do ranking.</td></tr>';
+        document.getElementById("history").innerHTML =
+            '<tr><td colspan="4">Ainda não há consultas com pontuação da Hydra nesta semana.</td></tr>';
+        document.getElementById("events").innerHTML =
+            '<div class="empty">Nenhuma perda ou recuperação registrada nesta semana.</div>';
+        document.getElementById("weekly-champion").textContent = "--";
+        document.getElementById("weekly-champion-score").textContent = "--";
+        document.getElementById("weekly-losses").textContent = eventosSemana.filter(
+            evento => evento.tipo === "PERDA_DA_LIDERANCA"
+        ).length;
+        document.getElementById("weekly-recoveries").textContent = eventosSemana.filter(
+            evento => evento.tipo === "RECUPERACAO_DA_LIDERANCA"
+        ).length;
+        desenharGrafico([]);
+        return;
+    }
 
-    const posicao = Number(atual.posicao_hydra);
-    const pontosHydra = Number(atual.pontuacao_hydra);
-    const diferenca = Number(atual.diferenca_pontos);
+    const hydra = (atual.ranking || []).find(
+        item => String(item.cla).toLowerCase() === "hydra"
+    );
+    const hydraPontuou = Boolean(hydra && Number(hydra.pontuacao) > 0);
 
-    document.getElementById("position").textContent =
-        posicao + "º lugar";
-
-    document.getElementById("score").textContent =
-        numero(pontosHydra);
-
-    document.getElementById("difference").textContent =
-        numero(diferenca);
+    if (hydraPontuou) {
+        document.getElementById("position").textContent =
+            Number(hydra.posicao) + "º lugar";
+        document.getElementById("score").textContent =
+            numero(hydra.pontuacao);
+        document.getElementById("difference").textContent =
+            numero(atual.diferenca_pontos);
+        const lideranca = Number(hydra.posicao) === 1;
+        document.getElementById("difference-label").textContent =
+            lideranca ? "Vantagem sobre o 2º" : "Distância até o líder";
+        document.getElementById("difference").className =
+            "card-value " + (lideranca ? "green" : "red");
+    } else {
+        document.getElementById("position").textContent = "Sem pontuação";
+        document.getElementById("score").textContent = "0";
+        document.getElementById("difference").textContent = "--";
+        document.getElementById("difference-label").textContent = "Situação";
+        document.getElementById("difference").className = "card-value gold";
+    }
 
     document.getElementById("week").textContent =
-        dataSemanaFormatada(atual.semana_bellatra);
-
-    const lideranca = posicao === 1;
-
-    document.getElementById("difference-label").textContent =
-        lideranca ? "Vantagem sobre o 2º" : "Distância até o líder";
-
-    document.getElementById("difference").className =
-        "card-value " + (lideranca ? "green" : "red");
+        dataSemanaFormatada(semanaSelecionada);
 
     const ranking = obterRanking(atual.ranking);
 
@@ -1272,7 +1328,8 @@ function atualizarSemana() {
     const consultas = historicoSemana.slice(-15).reverse();
 
     document.getElementById("history").innerHTML =
-        consultas.map(item => `
+        consultas.length
+        ? consultas.map(item => `
             <tr>
                 <td>${dataFormatada(item.data_hora)}</td>
                 <td>${escapar(item.posicao_hydra)}º</td>
@@ -1283,7 +1340,8 @@ function atualizarSemana() {
                         : "Fora da liderança"}
                 </td>
             </tr>
-        `).join("");
+        `).join("")
+        : '<tr><td colspan="4">Ainda não há consultas com pontuação da Hydra nesta semana. O ranking acima mostra os clãs que já pontuaram.</td></tr>';
 
     const ultimosEventos = eventosSemana.slice(-15).reverse();
 
@@ -1334,7 +1392,7 @@ async function carregarDados() {
 
         const historico = dados.historico || [];
 
-        preencherSeletor(historico);
+        preencherSeletor(historico, dados.viradas_semanais || {});
         renderizarHistoricoCampeoes(historico);
         renderizarDesempenho(historico);
 
