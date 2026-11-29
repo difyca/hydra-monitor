@@ -365,12 +365,12 @@ footer {
 
 <section class="cards">
     <div class="card">
-        <div class="card-label">Posição Hydra</div>
+        <div class="card-label">Posição do CLÃ HYDRA</div>
         <div class="card-value gold" id="position">--</div>
     </div>
 
     <div class="card">
-        <div class="card-label">Pontuação Hydra</div>
+        <div class="card-label">Pontuação do CLÃ HYDRA</div>
         <div class="card-value blue" id="score">--</div>
     </div>
 
@@ -386,8 +386,8 @@ footer {
 </section>
 
 <section class="pontuacao-notice" id="pontuacao-notice" role="status" aria-live="polite" hidden>
-    <strong>⏳ O CLAN HYDRA AINDA NÃO PONTOU NESTA SEMANA</strong>
-    <p>Até a última consulta do ranking, a Hydra ainda não registrou pontuação nesta semana de Bellatra. O monitor continuará acompanhando e atualizará este painel assim que o clã pontuar.</p>
+    <strong>⏳ O CLÃ HYDRA AINDA NÃO PONTOU NESTA SEMANA</strong>
+    <p>Até a última consulta do ranking, o CLÃ HYDRA ainda não registrou pontuação nesta semana de Bellatra. O monitor continuará acompanhando e atualizará este painel assim que o clã pontuar.</p>
 </section>
 
 <section class="panel">
@@ -424,7 +424,7 @@ footer {
 </section>
 
 <section class="panel">
-    <h2>📊 Desempenho histórico da Hydra</h2>
+    <h2>📊 Desempenho histórico do CLÃ HYDRA</h2>
     <p class="panel-subtitle">
         Indicadores calculados a partir da última consulta registrada de cada semana.
     </p>
@@ -463,7 +463,7 @@ footer {
             <thead>
                 <tr>
                     <th>Semana</th>
-                    <th>Pontuação Hydra</th>
+                    <th>Pontuação do CLÃ HYDRA</th>
                     <th>Variação</th>
                     <th>Posição</th>
                     <th>Campeão</th>
@@ -481,9 +481,9 @@ footer {
 </section>
 
 <section class="panel">
-    <h2>📊 Evolução histórica da pontuação Hydra</h2>
+    <h2>📊 Evolução histórica da pontuação do CLÃ HYDRA</h2>
     <p class="panel-subtitle">
-        Compara a pontuação da Hydra na última consulta registrada de cada semana.
+        Compara a pontuação do CLÃ HYDRA na última consulta registrada de cada semana.
     </p>
     <div class="chart-container large">
         <canvas id="weekly-score-chart"></canvas>
@@ -517,8 +517,8 @@ footer {
                     <th>Semana iniciada em</th>
                     <th>Campeão</th>
                     <th>Pontuação</th>
-                    <th>Posição Hydra</th>
-                    <th>Pontuação Hydra</th>
+                    <th>Posição do CLÃ HYDRA</th>
+                    <th>Pontuação do CLÃ HYDRA</th>
                 </tr>
             </thead>
             <tbody id="champions-history">
@@ -547,7 +547,7 @@ footer {
 </section>
 
 <section class="panel">
-    <h2>📈 Evolução da pontuação Hydra na semana</h2>
+    <h2>📈 Evolução da pontuação do CLÃ HYDRA na semana</h2>
     <div class="chart-container">
         <canvas id="chart"></canvas>
     </div>
@@ -753,10 +753,10 @@ function renderizarResumoSemanal(atual, eventosSemana) {
 
     if (hydra && Number(hydra.pontuacao) > 0) {
         observacao += posicaoHydra === 1
-            ? " A Hydra está na liderança."
-            : " A Hydra está fora da liderança.";
+            ? " O CLÃ HYDRA está na liderança."
+            : " O CLÃ HYDRA está fora da liderança.";
     } else {
-        observacao += " A Hydra ainda não possui pontuação nesta semana.";
+        observacao += " O CLÃ HYDRA ainda não possui pontuação nesta semana.";
     }
 
     document.getElementById("weekly-note").textContent = observacao;
@@ -1073,7 +1073,7 @@ function obterDadosGraficoPorSemana(historicoCompleto, viradasSemanais) {
         const registroBase = anterior ? anterior.registro : {};
 
         // O ranking mais recente entra apenas nos gráficos comparativos.
-        // A pontuação histórica oficial da Hydra não é substituída.
+        // A pontuação histórica oficial do CLÃ HYDRA não é substituída.
         const registroGrafico = {
             ...registroBase,
             semana_bellatra: semana,
@@ -1120,7 +1120,7 @@ function renderizarGraficoHistoricoHydra(historicoCompleto, viradasSemanais) {
     const semanaProvisoria = semanas.some(item => item.provisoria);
     if (semanaProvisoria) {
         document.getElementById("weekly-score-info").textContent =
-            "A semana atual já aparece no eixo do gráfico, mas a Hydra ainda não possui pontuação oficial nela.";
+            "A semana atual já aparece no eixo do gráfico, mas o CLÃ HYDRA ainda não possui pontuação oficial nela.";
     }
 }
 
@@ -1176,7 +1176,7 @@ function renderizarGraficoDisputaClas(historicoCompleto, viradasSemanais) {
             : coresOutrosClãs[indiceOutraCor++ % coresOutrosClãs.length];
 
         return {
-            name: chave === "hydra" ? "CLÃ HYDRA" : clan.nome,
+            name: chave === "hydra" ? "Hydra" : clan.nome,
             color: cor,
             values: semanas.map(item => {
                 const encontrado = (item.registro.ranking || []).find(
@@ -1335,7 +1335,7 @@ function atualizarSemana() {
         item => item.semana_bellatra === semanaSelecionada
     );
 
-    // Se a Hydra ainda não pontuou, usa a fotografia do ranking
+    // Se o CLÃ HYDRA ainda não pontuou, usa a fotografia do ranking
     // armazenada em viradas_semanais, sem inventar posição ou pontuação.
     let atual;
 
@@ -1368,7 +1368,7 @@ function atualizarSemana() {
         document.getElementById("ranking").innerHTML =
             '<tr><td colspan="3">Aguardando consulta do ranking.</td></tr>';
         document.getElementById("history").innerHTML =
-            '<tr><td colspan="4">Ainda não há consultas com pontuação da Hydra nesta semana.</td></tr>';
+            '<tr><td colspan="4">Ainda não há consultas com pontuação do CLÃ HYDRA nesta semana.</td></tr>';
         document.getElementById("events").innerHTML =
             '<div class="empty">Nenhuma perda ou recuperação registrada nesta semana.</div>';
         document.getElementById("weekly-champion").textContent = "--";
@@ -1452,7 +1452,7 @@ function atualizarSemana() {
                 </td>
             </tr>
         `).join("")
-        : '<tr><td colspan="4">Ainda não há consultas com pontuação da Hydra nesta semana. O ranking acima mostra os clãs que já pontuaram.</td></tr>';
+        : '<tr><td colspan="4">Ainda não há consultas com pontuação do CLÃ HYDRA nesta semana. O ranking acima mostra os clãs que já pontuaram.</td></tr>';
 
     const ultimosEventos = eventosSemana.slice(-15).reverse();
 
@@ -1472,7 +1472,7 @@ function atualizarSemana() {
                     <div class="event-info">
                         Data: ${dataFormatada(evento.data_hora)}<br>
                         Clã líder: ${escapar(evento.cla_lider)}<br>
-                        Pontuação Hydra: ${numero(evento.pontuacao_hydra)}<br>
+                        Pontuação do CLÃ HYDRA: ${numero(evento.pontuacao_hydra)}<br>
                         Pontuação líder: ${numero(evento.pontuacao_lider)}
                     </div>
                 </div>
