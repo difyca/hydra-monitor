@@ -253,15 +253,38 @@ function renderCharacters(){
   document.getElementById("characters-body").innerHTML=rows.map(x=>`<tr><td><b>${esc(x.personagem)}</b></td><td>${esc(x.cla)}</td><td><span class="pill">${esc(x.classe_pt||"Não identificada")}</span></td><td class="blue"><b>${fmt(x.pontuacao)}</b></td><td>${dateBR(x.consultado_em)}</td></tr>`).join("")||`<tr><td colspan="5" class="empty">Nenhum personagem encontrado com esses filtros.</td></tr>`;
 }
 
+
+function updateEvolutionPersonOptions(){
+  const select=document.getElementById("character-evolution-person");
+  const selectedClan=document.getElementById("character-clan").value;
+  const selectedWeek=document.getElementById("character-week").value || WEEKS[0] || "";
+  const previous=select.value;
+  const names=unique(OBS
+    .filter(x=>(!selectedClan || x.cla===selectedClan) && (!selectedWeek || x.semana_inicio===selectedWeek))
+    .map(x=>x.personagem)
+    .filter(Boolean))
+    .sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  select.innerHTML='<option value="">Selecione um personagem</option>'+
+    names.map(name=>`<option value="${esc(name)}">${esc(name)}</option>`).join("");
+  if(names.includes(previous)){
+    select.value=previous;
+  }else{
+    select.value="";
+    document.getElementById("character-evolution-chart").innerHTML=
+      '<div class="empty">Selecione um personagem para visualizar sua evolução.</div>';
+  }
+}
+
 function renderCharacterEvolution(){
   const target=document.getElementById("character-evolution-chart");
   const person=document.getElementById("character-evolution-person").value;
   const week=document.getElementById("character-week").value || WEEKS[0] || "";
+  const clan=document.getElementById("character-clan").value;
   if(!person){
     target.innerHTML='<div class="empty">Selecione um personagem para visualizar sua evolução.</div>';
     return;
   }
-  const rows=OBS.filter(x=>x.semana_inicio===week && (x.personagem||"").toLocaleLowerCase()===person.toLocaleLowerCase())
+  const rows=OBS.filter(x=>x.semana_inicio===week && (!clan || x.cla===clan) && (x.personagem||"").toLocaleLowerCase()===person.toLocaleLowerCase())
     .slice().sort((a,b)=>new Date(a.consultado_em)-new Date(b.consultado_em));
   if(!rows.length){
     target.innerHTML='<div class="empty">Não há observações deste personagem na semana selecionada.</div>';
@@ -474,7 +497,7 @@ function init(data){
   BEST=groupBest(OBS);
   document.getElementById("m-characters").textContent="—";
   fillSelect("character-clan",CLANS);fillSelect("character-class",unique(OBS.map(x=>x.classe_pt)));
-  fillSelect("character-week",WEEKS,weekBR);fillSelect("character-evolution-person",unique(OBS.map(x=>x.personagem)).sort((a,b)=>a.localeCompare(b,"pt-BR")));fillSelect("clan-week",WEEKS,weekBR);
+  fillSelect("character-week",WEEKS,weekBR);updateEvolutionPersonOptions();fillSelect("clan-week",WEEKS,weekBR);
   fillSelect("history-week",WEEKS,weekBR);fillSelect("history-clan",CLANS);
   renderOverview();renderCharacters();renderCharacterEvolution();renderClans();renderHistory();
   document.getElementById("status").innerHTML="● DADOS CARREGADOS<small id='updated'>Última coleta: "+dateBR(DATA.ultima_atualizacao)+"</small>";
@@ -483,7 +506,11 @@ document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===btn.dataset.tab));
 }));
-["character-search","character-clan","character-class","character-week"].forEach(id=>document.getElementById(id).addEventListener(id==="character-search"?"input":"change",()=>{renderCharacters();renderCharacterEvolution();}));
+["character-search","character-clan","character-class","character-week"].forEach(id=>document.getElementById(id).addEventListener(id==="character-search"?"input":"change",()=>{
+  renderCharacters();
+  if(id==="character-clan" || id==="character-week") updateEvolutionPersonOptions();
+  renderCharacterEvolution();
+}));
 document.getElementById("character-evolution-person").addEventListener("change",renderCharacterEvolution);
 ["clan-week"].forEach(id=>document.getElementById(id).addEventListener("change",renderClans));
 ["history-week","history-clan"].forEach(id=>document.getElementById(id).addEventListener("change",renderHistory));
