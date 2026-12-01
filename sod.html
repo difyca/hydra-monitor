@@ -23,6 +23,12 @@
 .bar-row{display:grid;grid-template-columns:120px 1fr 90px;gap:10px;align-items:center;margin:12px 0;font-size:12px}.bar{height:9px;background:#0d1726;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:var(--blue);border-radius:20px}
 .chart{width:100%;height:260px;display:block}.empty{padding:28px;text-align:center;color:var(--muted)}.note{color:var(--muted);font-size:11px;margin-top:12px}
 .evolution-wrap{width:100%;overflow-x:auto}.evolution-svg{display:block;width:100%;min-width:620px;height:auto}.evolution-legend{display:flex;flex-wrap:wrap;gap:12px 18px;margin:10px 0 0}.legend-item{display:flex;align-items:center;gap:7px;color:#c5d3e5;font-size:11px}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}.evolution-note{color:var(--muted);font-size:11px;margin:10px 0 0}
+.weekly-comparison{margin:0 0 16px;background:var(--panel2)}
+.comparison-status{padding:13px 15px;border:1px dashed var(--line);border-radius:10px;color:var(--muted);font-size:12px;line-height:1.6}
+.comparison-positive{color:var(--green);font-weight:750}
+.comparison-negative{color:var(--red);font-weight:750}
+.comparison-neutral{color:var(--muted)}
+.comparison-table{min-width:720px}
 .history-card{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.history-card:last-child{border:0}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.clan-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.wrap{padding:18px 12px 35px}.top{align-items:flex-start;flex-direction:column}.status{text-align:left}.brand h1{font-size:18px}.grid{grid-template-columns:1fr 1fr}.metric{font-size:21px}.clan-grid{grid-template-columns:1fr}.tab{padding:9px 11px;font-size:12px}.bar-row{grid-template-columns:90px 1fr 76px}}
@@ -79,7 +85,7 @@
 </section>
 
 <section class="view" id="clans">
-  <div class="panel"><h2>Comparativo entre clãs</h2><p class="sub">Soma dos melhores registros individuais identificados por clã na semana selecionada. Não representa a pontuação oficial do ranking de clãs.</p><div class="filters"><select id="clan-week"><option value="">Semana mais recente</option></select></div><div class="panel" style="margin:0 0 16px;background:var(--panel2)"><h2>Evolução da pontuação identificada por clã</h2><p class="sub">Soma das pontuações mais recentes observadas para cada personagem identificado, ao longo das coletas da semana selecionada.</p><div id="clan-evolution"></div><p class="evolution-note">A escala vertical é ajustada para destacar as variações. Os valores representam apenas personagens identificados pelo coletor, não a pontuação oficial do clã.</p></div><div id="clan-cards" class="clan-grid"></div></div>
+  <div class="panel"><h2>Comparativo entre clãs</h2><p class="sub">Soma dos melhores registros individuais identificados por clã na semana selecionada. Não representa a pontuação oficial do ranking de clãs.</p><div class="filters"><select id="clan-week"><option value="">Semana mais recente</option></select></div><div class="panel" style="margin:0 0 16px;background:var(--panel2)"><h2>Evolução da pontuação identificada por clã</h2><p class="sub">Soma das pontuações mais recentes observadas para cada personagem identificado, ao longo das coletas da semana selecionada.</p><div id="clan-evolution"></div><p class="evolution-note">A escala vertical é ajustada para destacar as variações. Os valores representam apenas personagens identificados pelo coletor, não a pontuação oficial do clã.</p></div><div class="panel weekly-comparison"><h2>Comparativo de desempenho entre semanas</h2><p class="sub">Compara a soma dos melhores registros individuais identificados de cada clã na semana selecionada com a semana anterior disponível.</p><div id="clan-weekly-comparison"></div></div><div id="clan-cards" class="clan-grid"></div></div>
 </section>
 
 <section class="view" id="history">
@@ -187,6 +193,64 @@ function renderClanEvolution(week){
   target.innerHTML=`<div class="evolution-wrap">${svg}</div><div class="evolution-legend">${legend}</div>`;
 }
 
+function renderClanWeeklyComparison(week){
+  const target=document.getElementById("clan-weekly-comparison");
+  const selectedWeek=week||WEEKS[0]||"";
+  const weekIndex=WEEKS.indexOf(selectedWeek);
+  const previousWeek=weekIndex>=0?WEEKS[weekIndex+1]:"";
+
+  if(!selectedWeek){
+    target.innerHTML='<div class="comparison-status">Ainda não há semanas registradas para comparar.</div>';
+    return;
+  }
+  if(!previousWeek){
+    target.innerHTML='<div class="comparison-status">O histórico ainda contém apenas uma semana registrada. A comparação ficará disponível automaticamente quando houver dados de uma semana anterior. Nenhuma pontuação será estimada ou inventada.</div>';
+    return;
+  }
+
+  const totalsByWeek=(weekKey)=>{
+    const totals=new Map();
+    BEST.filter(x=>x.semana_inicio===weekKey).forEach(x=>{
+      const clan=x.cla||"Sem clã";
+      totals.set(clan,(totals.get(clan)||0)+Number(x.pontuacao||0));
+    });
+    return totals;
+  };
+  const currentTotals=totalsByWeek(selectedWeek);
+  const previousTotals=totalsByWeek(previousWeek);
+  const clans=unique([...currentTotals.keys(),...previousTotals.keys()]);
+  const rows=clans.map(clan=>{
+    const hasCurrent=currentTotals.has(clan);
+    const hasPrevious=previousTotals.has(clan);
+    const current=currentTotals.get(clan)||0;
+    const previous=previousTotals.get(clan)||0;
+    const comparable=hasCurrent&&hasPrevious;
+    const delta=comparable?current-previous:null;
+    const percent=comparable&&previous!==0?(delta/previous)*100:null;
+    return {clan,current,previous,hasCurrent,hasPrevious,comparable,delta,percent};
+  }).sort((a,b)=>{
+    if(a.comparable!==b.comparable)return a.comparable?-1:1;
+    if(a.comparable&&b.comparable)return b.delta-a.delta;
+    return b.current-a.current;
+  });
+
+  const labelWeek=w=>weekBR(w);
+  target.innerHTML=`
+    <p class="note" style="margin:0 0 12px">Semana atual: <b>${labelWeek(selectedWeek)}</b> · Semana anterior: <b>${labelWeek(previousWeek)}</b></p>
+    <div class="table-wrap"><table class="comparison-table"><thead><tr><th>Clã</th><th>Semana anterior</th><th>Semana atual</th><th>Variação de pontos</th><th>Variação %</th></tr></thead><tbody>
+    ${rows.map(x=>{
+      const deltaClass=x.delta>0?"comparison-positive":x.delta<0?"comparison-negative":"comparison-neutral";
+      const deltaText=!x.comparable?"—":(x.delta>0?"+":"")+fmt(x.delta);
+      const percentText=!x.comparable||x.percent===null?"—":`${x.percent>0?"+":""}${x.percent.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1})}%`;
+      const previousText=x.hasPrevious?fmt(x.previous):"Sem registro";
+      const currentText=x.hasCurrent?fmt(x.current):"Sem registro";
+      const status=!x.comparable?`<span class="comparison-neutral">${x.hasCurrent?"Sem base anterior":"Sem registro na semana atual"}</span>`:"";
+      return `<tr><td><b>${esc(x.clan)}</b>${status?`<div class="note">${status}</div>`:""}</td><td>${previousText}</td><td>${currentText}</td><td class="${deltaClass}">${deltaText}</td><td class="${deltaClass}">${percentText}</td></tr>`;
+    }).join("")}
+    </tbody></table></div>
+    <p class="note">O comparativo usa a soma dos melhores registros individuais de cada personagem identificado em cada semana. Clãs sem registro em uma das semanas aparecem sem variação calculada, para evitar interpretar ausência de coleta como perda ou ganho de pontos.</p>`;
+}
+
 function renderClans(){
   const week=document.getElementById("clan-week").value||WEEKS[0]||"";
   const rows=latestByPerson(week);
@@ -197,6 +261,7 @@ function renderClans(){
     return `<div class="card"><div class="clan-title">${esc(name)}</div><div class="metric blue">${fmt(members.length)}</div><div class="metric-label">Personagens identificados</div><div style="margin-top:12px" class="metric gold">${fmt(sum)}</div><div class="metric-label">Soma dos melhores registros individuais</div><div class="note">${members.slice(0,5).map(x=>`${esc(x.personagem)} · ${fmt(x.pontuacao)}`).join("<br>")}</div></div>`;
   });
   document.getElementById("clan-cards").innerHTML=cards.join("")||`<div class="empty">Sem dados para esta semana.</div>`;
+  renderClanWeeklyComparison(week);
   renderClanEvolution(week);
 }
 function renderHistory(){
