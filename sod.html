@@ -25,12 +25,29 @@
 .history-card{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.history-card:last-child{border:0}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.clan-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.wrap{padding:18px 12px 35px}.top{align-items:flex-start;flex-direction:column}.status{text-align:left}.brand h1{font-size:18px}.grid{grid-template-columns:1fr 1fr}.metric{font-size:21px}.clan-grid{grid-template-columns:1fr}.tab{padding:9px 11px;font-size:12px}.bar-row{grid-template-columns:90px 1fr 76px}}
+
+/* Janela "Sobre este projeto" */
+.about-trigger{display:inline-flex;align-items:center;gap:6px;margin-top:9px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--muted);font-size:11px;font-weight:650;cursor:pointer;transition:.2s}
+.about-trigger:hover,.about-trigger:focus-visible{border-color:var(--blue);color:var(--text);background:#1b2b42;outline:none}
+.about-dialog{width:min(620px,calc(100% - 28px));max-height:min(82vh,760px);padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 24px 80px #0009}
+.about-dialog::backdrop{background:rgba(3,8,16,.78);backdrop-filter:blur(3px)}
+.about-content{padding:24px}
+.about-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.about-header h2{margin:0;font-size:19px;letter-spacing:.3px}
+.about-kicker{margin:4px 0 0;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.about-close{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#0e1929;color:var(--text);font-size:20px;cursor:pointer}
+.about-section{padding:13px 0;border-top:1px solid var(--line)}
+.about-section h3{margin:0 0 6px;color:var(--blue);font-size:13px}
+.about-section p{margin:0;color:#c5d3e5;font-size:13px;line-height:1.65}
+.about-section ul{margin:7px 0 0;padding-left:19px;color:#c5d3e5;font-size:13px;line-height:1.75}
+@media(max-width:560px){.about-content{padding:19px}.about-header h2{font-size:16px}}
+
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="brand"><div class="logo">⚔️</div><div><h1>SOD CHARACTER ANALYTICS</h1><p>PRISTON TALE BRASIL · AWELL</p></div></div>
+  <div class="brand"><div class="logo">⚔️</div><div><h1>SOD CHARACTER ANALYTICS</h1><p>PRISTON TALE BRASIL · AWELL</p><button class="about-trigger" id="about-open" type="button" aria-haspopup="dialog" aria-controls="about-dialog">ⓘ Sobre este projeto</button></div></div>
   <div class="status" id="status">● CARREGANDO DADOS<small id="updated">Aguardando histórico</small></div>
 </header>
 
@@ -208,5 +225,55 @@ async function loadData(){
 }
 loadData();
 </script>
+
+<dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title">
+  <div class="about-content">
+    <div class="about-header">
+      <div><h2 id="about-title">SOD CHARACTER ANALYTICS</h2><p class="about-kicker">Conheça o projeto</p></div>
+      <button class="about-close" id="about-close" type="button" aria-label="Fechar">×</button>
+    </div>
+    <section class="about-section">
+      <h3>O que é?</h3>
+      <p>É um sistema de monitoramento e análise individual dos personagens que participam do SOD no Priston Tale, no servidor Awell. Ele coleta informações como nome, clã, classe e pontuação, formando um histórico das observações ao longo das semanas.</p>
+    </section>
+    <section class="about-section">
+      <h3>Para qual finalidade?</h3>
+      <p>Transformar os dados coletados em informações que ajudem a entender o desempenho individual dos personagens e o desempenho coletivo dos clãs. O painel organiza essas informações em Visão geral, Personagens, Clãs e Histórico.</p>
+    </section>
+    <section class="about-section">
+      <h3>O que esperamos dele?</h3>
+      <ul>
+        <li>Identificar personagens com maiores pontuações.</li>
+        <li>Acompanhar a evolução individual dos jogadores.</li>
+        <li>Observar a atividade e a pontuação identificada por clã.</li>
+        <li>Comparar o desempenho entre semanas.</li>
+        <li>Construir uma base histórica para análises mais completas do SOD.</li>
+      </ul>
+    </section>
+    <section class="about-section">
+      <h3>Onde queremos chegar?</h3>
+      <p>Transformar o painel em uma ferramenta capaz de mostrar não apenas quem fez mais pontos, mas também quem está contribuindo, quanto evoluiu, como cada clã está se desenvolvendo e quais personagens se destacam ao longo do tempo.</p>
+    </section>
+    <section class="about-section">
+      <h3>Uma observação importante</h3>
+      <p>A soma dos melhores registros individuais identificados não representa a pontuação oficial do clã. O painel analisa os personagens encontrados pelo coletor, e não necessariamente todos os participantes.</p>
+    </section>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const dialog = document.getElementById("about-dialog");
+  const openButton = document.getElementById("about-open");
+  const closeButton = document.getElementById("about-close");
+  if (!dialog || !openButton || !closeButton) return;
+  openButton.addEventListener("click", () => dialog.showModal());
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+})();
+</script>
+
 </body>
 </html>
