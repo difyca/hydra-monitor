@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0b1220">
-<title>SOD CHARACTER ANALYTICS  | Awell</title>
+<title>SOD CHARACTER ANALYTICS | Awell</title>
 <style>
 :root{--bg:#0b1220;--panel:#151f30;--panel2:#18263a;--line:#26364d;--text:#edf4ff;--muted:#8fa6c3;--blue:#62a5ff;--green:#29d6a0;--gold:#ffc65c;--red:#ff687d;--purple:#b89aff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
@@ -67,6 +67,18 @@
 @media(max-width:850px){.highlights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.highlight-columns{grid-template-columns:1fr}.highlight-metric strong{font-size:18px}}
 
+
+/* Evolução individual */
+.person-evolution-controls{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.person-evolution-controls select{background:#0e1929;border:1px solid var(--line);border-radius:8px;color:var(--text);padding:10px 12px;min-width:210px}
+.person-chart-wrap{width:100%;overflow-x:auto}
+.person-chart{display:block;width:100%;min-width:580px;height:auto}
+.person-chart-legend{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:11px;margin-top:8px}
+.person-chart-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.person-chart-summary>div{background:var(--panel2);border:1px solid var(--line);border-radius:9px;padding:11px}
+.person-chart-summary strong{display:block;font-size:17px;margin-top:4px}
+@media(max-width:560px){.person-chart-summary{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -105,6 +117,15 @@
   <div class="panel"><h2>Ranking de personagens</h2><p class="sub">Uma linha por personagem, usando sua maior pontuação observada na semana selecionada.</p>
     <div class="filters"><input id="character-search" type="search" placeholder="Buscar personagem..."><select id="character-clan"><option value="">Todos os clãs</option></select><select id="character-class"><option value="">Todas as classes</option></select><select id="character-week"><option value="">Todas as semanas</option></select></div>
     <div class="table-wrap"><table><thead><tr><th>Personagem</th><th>Clã</th><th>Classe</th><th>Melhor pontuação observada</th><th>Último registro</th></tr></thead><tbody id="characters-body"></tbody></table></div>
+  </div>
+  <div class="panel">
+    <h2>Evolução individual dos personagens</h2>
+    <p class="sub">Acompanhe como a pontuação observada de um personagem mudou ao longo das coletas da semana selecionada.</p>
+    <div class="person-evolution-controls">
+      <select id="character-evolution-person"><option value="">Selecione um personagem</option></select>
+    </div>
+    <div id="character-evolution-chart"><div class="empty">Selecione um personagem para visualizar sua evolução.</div></div>
+    <p class="note">O gráfico utiliza os horários das consultas do coletor. Eles indicam quando a pontuação foi observada, não necessariamente quando os pontos foram obtidos.</p>
   </div>
 </section>
 
@@ -231,6 +252,64 @@ function renderCharacters(){
   const rows=latestByPerson(week).filter(x=>(!search||x.personagem.toLowerCase().includes(search))&&(!clan||x.cla===clan)&&(!cls||x.classe_pt===cls));
   document.getElementById("characters-body").innerHTML=rows.map(x=>`<tr><td><b>${esc(x.personagem)}</b></td><td>${esc(x.cla)}</td><td><span class="pill">${esc(x.classe_pt||"Não identificada")}</span></td><td class="blue"><b>${fmt(x.pontuacao)}</b></td><td>${dateBR(x.consultado_em)}</td></tr>`).join("")||`<tr><td colspan="5" class="empty">Nenhum personagem encontrado com esses filtros.</td></tr>`;
 }
+
+function renderCharacterEvolution(){
+  const target=document.getElementById("character-evolution-chart");
+  const person=document.getElementById("character-evolution-person").value;
+  const week=document.getElementById("character-week").value || WEEKS[0] || "";
+  if(!person){
+    target.innerHTML='<div class="empty">Selecione um personagem para visualizar sua evolução.</div>';
+    return;
+  }
+  const rows=OBS.filter(x=>x.semana_inicio===week && (x.personagem||"").toLocaleLowerCase()===person.toLocaleLowerCase())
+    .slice().sort((a,b)=>new Date(a.consultado_em)-new Date(b.consultado_em));
+  if(!rows.length){
+    target.innerHTML='<div class="empty">Não há observações deste personagem na semana selecionada.</div>';
+    return;
+  }
+  const points=[];
+  rows.forEach(x=>{
+    const value=Number(x.pontuacao)||0;
+    const prev=points.length?points[points.length-1].value:null;
+    if(!points.length || prev!==value){
+      points.push({time:x.consultado_em,value,clan:x.cla||"Sem clã"});
+    }else{
+      points[points.length-1].time=x.consultado_em;
+    }
+  });
+  if(!points.length){
+    target.innerHTML='<div class="empty">Não há pontos suficientes para montar o gráfico.</div>';
+    return;
+  }
+  const values=points.map(p=>p.value);
+  const min=Math.min(...values), max=Math.max(...values);
+  const delta=values[values.length-1]-values[0];
+  const width=760,height=270,left=76,right=24,top=24,bottom=48;
+  const plotW=width-left-right,plotH=height-top-bottom;
+  const range=Math.max(1,max-min);
+  const x=i=>points.length===1?left+plotW/2:left+i*plotW/(points.length-1);
+  const y=v=>top+(max-v)/range*plotH;
+  const path=points.map((p,i)=>`${i?"L":"M"} ${x(i).toFixed(1)} ${y(p.value).toFixed(1)}`).join(" ");
+  const grid=[0,1,2,3].map(i=>{
+    const val=max-(range*i/3), yy=top+plotH*i/3;
+    return `<line x1="${left}" y1="${yy}" x2="${width-right}" y2="${yy}" stroke="#26364d" stroke-dasharray="4 5"/><text x="${left-10}" y="${yy+4}" fill="#8fa6c3" font-size="10" text-anchor="end">${fmt(Math.round(val))}</text>`;
+  }).join("");
+  const dots=points.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.value)}" r="5" fill="#62a5ff" stroke="#0b1220" stroke-width="2"><title>${dateBR(p.time)} · ${fmt(p.value)}</title></circle>`).join("");
+  const labels=points.length===1
+    ? `<text x="${x(0)}" y="${height-14}" fill="#8fa6c3" font-size="10" text-anchor="middle">${dateBR(points[0].time)}</text>`
+    : [0,Math.floor((points.length-1)/2),points.length-1].filter((v,i,a)=>a.indexOf(v)===i).map(i=>`<text x="${x(i)}" y="${height-14}" fill="#8fa6c3" font-size="10" text-anchor="middle">${dateBR(points[i].time)}</text>`).join("");
+  target.innerHTML=`
+    <div class="person-chart-summary">
+      <div><span class="metric-label">Primeira pontuação</span><strong>${fmt(points[0].value)}</strong></div>
+      <div><span class="metric-label">Última pontuação</span><strong class="blue">${fmt(points[points.length-1].value)}</strong></div>
+      <div><span class="metric-label">Variação observada</span><strong class="${delta>0?"green":delta<0?"comparison-negative":"comparison-neutral"}">${delta>0?"+":""}${fmt(delta)}</strong></div>
+    </div>
+    <div class="person-chart-wrap"><svg class="person-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Gráfico de evolução da pontuação de ${esc(person)}">
+      ${grid}<path d="${path}" fill="none" stroke="#62a5ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${labels}
+    </svg></div>
+    <div class="person-chart-legend"><span>Personagem: <b>${esc(person)}</b></span><span>Clã observado: <b>${esc(points[points.length-1].clan)}</b></span><span>${points.length} registro(s) com pontuação distinta</span></div>`;
+}
+
 function renderClanEvolution(week){
   const target=document.getElementById("clan-evolution");
   const rows=OBS.filter(x=>!week||x.semana_inicio===week).slice().sort((a,b)=>new Date(a.consultado_em)-new Date(b.consultado_em));
@@ -395,16 +474,17 @@ function init(data){
   BEST=groupBest(OBS);
   document.getElementById("m-characters").textContent="—";
   fillSelect("character-clan",CLANS);fillSelect("character-class",unique(OBS.map(x=>x.classe_pt)));
-  fillSelect("character-week",WEEKS,weekBR);fillSelect("clan-week",WEEKS,weekBR);
+  fillSelect("character-week",WEEKS,weekBR);fillSelect("character-evolution-person",unique(OBS.map(x=>x.personagem)).sort((a,b)=>a.localeCompare(b,"pt-BR")));fillSelect("clan-week",WEEKS,weekBR);
   fillSelect("history-week",WEEKS,weekBR);fillSelect("history-clan",CLANS);
-  renderOverview();renderCharacters();renderClans();renderHistory();
+  renderOverview();renderCharacters();renderCharacterEvolution();renderClans();renderHistory();
   document.getElementById("status").innerHTML="● DADOS CARREGADOS<small id='updated'>Última coleta: "+dateBR(DATA.ultima_atualizacao)+"</small>";
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b===btn));
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===btn.dataset.tab));
 }));
-["character-search","character-clan","character-class","character-week"].forEach(id=>document.getElementById(id).addEventListener(id==="character-search"?"input":"change",renderCharacters));
+["character-search","character-clan","character-class","character-week"].forEach(id=>document.getElementById(id).addEventListener(id==="character-search"?"input":"change",()=>{renderCharacters();renderCharacterEvolution();}));
+document.getElementById("character-evolution-person").addEventListener("change",renderCharacterEvolution);
 ["clan-week"].forEach(id=>document.getElementById(id).addEventListener("change",renderClans));
 ["history-week","history-clan"].forEach(id=>document.getElementById(id).addEventListener("change",renderHistory));
 
