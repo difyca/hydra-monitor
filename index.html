@@ -155,6 +155,13 @@ select:focus { border-color: var(--blue); }
     margin-bottom: 20px;
 }
 
+.historical-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 4px;
+}
+
 .card, .panel {
     background: var(--panel);
     border: 1px solid var(--border);
@@ -319,6 +326,7 @@ footer {
 }
 
 @media (max-width: 750px) {
+     .historical-stats-grid { grid-template-columns: repeat(2, 1fr); }
     .cards { grid-template-columns: repeat(2, 1fr); }
     h1 { font-size: 20px; }
     .card-value { font-size: 22px; }
@@ -386,7 +394,7 @@ footer {
 </section>
 
 <section class="pontuacao-notice" id="pontuacao-notice" role="status" aria-live="polite" hidden>
-    <strong>⏳ O CLÃ HYDRA AINDA NÃO PONTOU NESTA SEMANA</strong>
+    <strong>⏳ O CLÃ HYDRA AINDA NÃO PONTUOU NESTA SEMANA</strong>
     <p>Até a última consulta do ranking, o CLÃ HYDRA ainda não registrou pontuação nesta semana de Bellatra. O monitor continuará acompanhando e atualizará este painel assim que o clã pontuar.</p>
 </section>
 
@@ -424,35 +432,66 @@ footer {
 </section>
 
 <section class="panel">
-    <h2>📊 Desempenho histórico do CLÃ HYDRA</h2>
+    <h2>📊 Estatísticas históricas oficiais do CLÃ HYDRA</h2>
     <p class="panel-subtitle">
-        Indicadores calculados a partir da última consulta registrada de cada semana.
+        Indicadores calculados exclusivamente com semanas oficialmente encerradas.
+        A semana atual em andamento não entra nesta contagem.
     </p>
 
-    <div class="cards">
+    <div class="historical-stats-grid">
         <div class="card">
-            <div class="card-label">Melhor pontuação</div>
-            <div class="card-value blue" id="best-score">--</div>
-        </div>
-
-        <div class="card">
-            <div class="card-label">Semanas em 1º lugar</div>
+            <div class="card-label">Títulos conquistados</div>
             <div class="card-value gold" id="title-count">--</div>
         </div>
-
+        <div class="card">
+            <div class="card-label">Maior pontuação</div>
+            <div class="card-value blue" id="best-score">--</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Média por semana encerrada</div>
+            <div class="card-value blue" id="average-score">--</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Sequência atual de títulos</div>
+            <div class="card-value gold" id="title-streak">--</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Semanas encerradas</div>
+            <div class="card-value" id="closed-weeks">--</div>
+        </div>
         <div class="card">
             <div class="card-label">Percentual de títulos</div>
             <div class="card-value green" id="title-rate">--</div>
         </div>
+    </div>
+    <div class="summary-note" id="performance-note">
+        Aguardando semanas oficialmente encerradas.
+    </div>
+</section>
 
+<section class="panel">
+    <h2>🏆 Recordes históricos do CLÃ HYDRA</h2>
+    <p class="panel-subtitle">
+        Recordes calculados somente com semanas oficialmente encerradas.
+        Vantagens e vitórias apertadas consideram apenas semanas vencidas pelo CLÃ HYDRA.
+    </p>
+
+    <div class="historical-stats-grid">
         <div class="card">
-            <div class="card-label">Variação semanal</div>
-            <div class="card-value" id="weekly-change">--</div>
+            <div class="card-label">Maior vantagem sobre o 2º colocado</div>
+            <div class="card-value green" id="record-largest-margin">--</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Vitória mais apertada</div>
+            <div class="card-value gold" id="record-smallest-margin">--</div>
+        </div>
+        <div class="card">
+            <div class="card-label">Melhor colocação histórica</div>
+            <div class="card-value blue" id="record-best-position">--</div>
         </div>
     </div>
-
-    <div class="summary-note" id="performance-note">
-        Aguardando semanas suficientes para comparação.
+    <div class="summary-note" id="records-note">
+        Aguardando semanas oficialmente encerradas.
     </div>
 </section>
 
@@ -762,95 +801,197 @@ function renderizarResumoSemanal(atual, eventosSemana) {
     document.getElementById("weekly-note").textContent = observacao;
 }
 
-function renderizarDesempenho(historicoCompleto) {
-    const semanas = obterDadosPorSemana(historicoCompleto);
+function renderizarDesempenho(fechamentosSemanais) {
+    const fechamentos = (fechamentosSemanais || [])
+        .filter(item => item && item.semana_bellatra)
+        .slice()
+        .sort((a, b) => a.semana_bellatra.localeCompare(b.semana_bellatra));
 
-    if (!semanas.length) return;
+    const totalSemanas = fechamentos.length;
 
-    const melhorPontuacao = Math.max(
-        ...semanas.map(item => item.pontuacao)
-    );
+    const recordLargest = document.getElementById("record-largest-margin");
+    const recordSmallest = document.getElementById("record-smallest-margin");
+    const recordPosition = document.getElementById("record-best-position");
+    const recordsNote = document.getElementById("records-note");
 
-    const semanasCampeas = semanas.filter(
-        item => item.posicao === 1 ||
-        (item.campeao &&
-         String(item.campeao.cla).toLowerCase() === "hydra")
-    ).length;
+    if (recordLargest) recordLargest.textContent = "--";
+    if (recordSmallest) recordSmallest.textContent = "--";
+    if (recordPosition) recordPosition.textContent = "--";
+    if (recordsNote) {
+        recordsNote.textContent =
+            "Ainda não há semanas oficialmente encerradas para calcular recordes.";
+    }
 
-    const percentual = semanas.length
-        ? (semanasCampeas / semanas.length) * 100
-        : 0;
+    if (!totalSemanas) {
+        document.getElementById("best-score").textContent = "--";
+        document.getElementById("title-count").textContent = "0";
+        document.getElementById("average-score").textContent = "--";
+        document.getElementById("title-streak").textContent = "0";
+        document.getElementById("closed-weeks").textContent = "0";
+        document.getElementById("title-rate").textContent = "--";
+        document.getElementById("performance-note").textContent =
+            "Ainda não há semanas oficialmente encerradas. A semana atual não é contabilizada.";
+        document.getElementById("weekly-comparison").innerHTML =
+            '<tr><td colspan="5">Nenhuma semana oficialmente encerrada.</td></tr>';
+        return;
+    }
 
-    document.getElementById("best-score").textContent =
-        numero(melhorPontuacao);
+    const pontuacoes = fechamentos.map(item => {
+        const valor = Number(item.pontuacao_hydra);
+        return Number.isFinite(valor) ? valor : 0;
+    });
 
-    document.getElementById("title-count").textContent =
-        semanasCampeas + " / " + semanas.length;
+    const ehCampea = item => {
+        if (typeof item.hydra_campea === "boolean") return item.hydra_campea;
+        return String(item.cla_campeao || "").trim().toLowerCase() === "hydra";
+    };
 
+    const totalTitulos = fechamentos.filter(ehCampea).length;
+    const melhorPontuacao = Math.max(...pontuacoes);
+    const mediaPontuacao = pontuacoes.reduce((soma, valor) => soma + valor, 0) / totalSemanas;
+    const percentual = (totalTitulos / totalSemanas) * 100;
+
+    // Recordes são calculados exclusivamente com fechamentos oficiais.
+    const semanasComPosicao = fechamentos
+        .map(item => ({
+            semana: item.semana_bellatra,
+            posicao: Number(item.posicao_hydra)
+        }))
+        .filter(item => Number.isFinite(item.posicao) && item.posicao > 0);
+
+    const melhorPosicao = semanasComPosicao.length
+        ? Math.min(...semanasComPosicao.map(item => item.posicao))
+        : null;
+
+    const semanasVencidas = fechamentos
+        .filter(ehCampea)
+        .map(item => {
+            const ranking = Array.isArray(item.ranking_final)
+                ? item.ranking_final.slice().sort(
+                    (a, b) => Number(a.posicao || 999) - Number(b.posicao || 999)
+                )
+                : [];
+
+            const hydra = ranking.find(
+                cla => String(cla.cla || "").trim().toLowerCase() === "hydra"
+            );
+            const segundo = ranking.find(
+                cla => String(cla.cla || "").trim().toLowerCase() !== "hydra"
+            );
+
+            let margem = null;
+            if (hydra && segundo) {
+                margem = Number(hydra.pontuacao) - Number(segundo.pontuacao);
+            } else if (Number.isFinite(Number(item.diferenca_pontos))) {
+                margem = Number(item.diferenca_pontos);
+            }
+
+            return {
+                semana: item.semana_bellatra,
+                margem: Number.isFinite(margem) && margem > 0 ? margem : null
+            };
+        })
+        .filter(item => item.margem !== null);
+
+    const maiorVantagem = semanasVencidas.length
+        ? semanasVencidas.reduce((melhor, item) =>
+            item.margem > melhor.margem ? item : melhor
+        )
+        : null;
+
+    const vitoriaMaisApertada = semanasVencidas.length
+        ? semanasVencidas.reduce((menor, item) =>
+            item.margem < menor.margem ? item : menor
+        )
+        : null;
+
+    let sequenciaAtual = 0;
+    for (let i = fechamentos.length - 1; i >= 0; i--) {
+        if (!ehCampea(fechamentos[i])) break;
+        sequenciaAtual++;
+    }
+
+    document.getElementById("best-score").textContent = numero(melhorPontuacao);
+    document.getElementById("title-count").textContent = numero(totalTitulos);
+    document.getElementById("average-score").textContent = numero(Math.round(mediaPontuacao));
+    document.getElementById("title-streak").textContent = numero(sequenciaAtual);
+    document.getElementById("closed-weeks").textContent = numero(totalSemanas);
     document.getElementById("title-rate").textContent =
         percentual.toLocaleString("pt-BR", {
             minimumFractionDigits: 1,
             maximumFractionDigits: 1
         }) + "%";
 
-    const variacaoElemento = document.getElementById("weekly-change");
-
-    if (semanas.length >= 2) {
-        const anterior = semanas[semanas.length - 2];
-        const atual = semanas[semanas.length - 1];
-        const variacao = atual.pontuacao - anterior.pontuacao;
-
-        variacaoElemento.textContent =
-            (variacao > 0 ? "+" : "") + numero(variacao);
-
-        variacaoElemento.className =
-            "card-value " + (
-                variacao > 0 ? "green" :
-                variacao < 0 ? "red" : "blue"
-            );
-
-        document.getElementById("performance-note").textContent =
-            "Comparação entre " +
-            dataSemanaFormatada(anterior.semana) +
-            " e " +
-            dataSemanaFormatada(atual.semana) +
-            ". A pontuação é baseada na última consulta registrada de cada semana.";
-    } else {
-        variacaoElemento.textContent = "--";
-        variacaoElemento.className = "card-value";
-        document.getElementById("performance-note").textContent =
-            "A variação semanal aparecerá quando houver pelo menos duas semanas registradas.";
+    if (recordLargest) {
+        recordLargest.textContent = maiorVantagem
+            ? numero(maiorVantagem.margem)
+            : "--";
+    }
+    if (recordSmallest) {
+        recordSmallest.textContent = vitoriaMaisApertada
+            ? numero(vitoriaMaisApertada.margem)
+            : "--";
+    }
+    if (recordPosition) {
+        recordPosition.textContent = melhorPosicao
+            ? melhorPosicao + "º lugar"
+            : "--";
     }
 
-    const corpo = document.getElementById("weekly-comparison");
+    if (recordsNote) {
+        const partesNota = [
+            "Base: " + totalSemanas + (totalSemanas === 1
+                ? " semana oficialmente encerrada."
+                : " semanas oficialmente encerradas.")
+        ];
 
-    const semanasExibidas = semanas.slice().reverse();
+        if (maiorVantagem) {
+            partesNota.push(
+                "Maior vantagem registrada em " +
+                dataSemanaFormatada(maiorVantagem.semana) + "."
+            );
+        }
+        if (vitoriaMaisApertada) {
+            partesNota.push(
+                "Vitória mais apertada em " +
+                dataSemanaFormatada(vitoriaMaisApertada.semana) + "."
+            );
+        }
+        recordsNote.textContent = partesNota.join(" ");
+    }
+
+    document.getElementById("performance-note").textContent =
+        "Base: " + totalSemanas + (totalSemanas === 1
+            ? " semana oficialmente encerrada."
+            : " semanas oficialmente encerradas.") +
+        " A média considera todas as semanas encerradas, inclusive semanas em que o CLÃ HYDRA tenha ficado sem pontuação. " +
+        "A semana atual em andamento fica fora dos indicadores.";
+
+    const corpo = document.getElementById("weekly-comparison");
+    const semanasExibidas = fechamentos.slice().reverse();
 
     corpo.innerHTML = semanasExibidas.map(item => {
-        const indiceOriginal = semanas.indexOf(item);
-        const anterior = semanas[indiceOriginal - 1];
-
+        const indiceOriginal = fechamentos.indexOf(item);
+        const anterior = fechamentos[indiceOriginal - 1];
+        const pontuacao = Number(item.pontuacao_hydra || 0);
         let variacaoTexto = "--";
         let classeVariacao = "";
 
         if (anterior) {
-            const variacao = item.pontuacao - anterior.pontuacao;
-
+            const variacao = pontuacao - Number(anterior.pontuacao_hydra || 0);
             variacaoTexto = (variacao > 0 ? "+" : "") + numero(variacao);
-
-            classeVariacao = variacao > 0
-                ? "green"
-                : variacao < 0 ? "red" : "";
+            classeVariacao = variacao > 0 ? "green" : variacao < 0 ? "red" : "";
         }
 
-        const campeao = item.campeao ? item.campeao.cla : "--";
+        const posicao = Number(item.posicao_hydra || 0);
+        const campeao = item.cla_campeao || "--";
 
         return `
             <tr>
-                <td>${dataSemanaFormatada(item.semana)}</td>
-                <td>${numero(item.pontuacao)}</td>
+                <td>${dataSemanaFormatada(item.semana_bellatra)}</td>
+                <td>${numero(pontuacao)}</td>
                 <td class="${classeVariacao}">${variacaoTexto}</td>
-                <td>${item.posicao ? item.posicao + "º" : "--"}</td>
+                <td>${posicao ? posicao + "º" : "--"}</td>
                 <td class="${String(campeao).toLowerCase() === "hydra" ? "champion" : ""}">
                     ${escapar(campeao)}
                 </td>
@@ -1505,7 +1646,7 @@ async function carregarDados() {
 
         preencherSeletor(historico, dados.viradas_semanais || {});
         renderizarHistoricoCampeoes(historico);
-        renderizarDesempenho(historico);
+        renderizarDesempenho(dados.fechamentos_semanais || []);
 
         renderizarGraficoHistoricoHydra(historico, dados.viradas_semanais || {});
         renderizarGraficoDisputaClas(historico, dados.viradas_semanais || {});
