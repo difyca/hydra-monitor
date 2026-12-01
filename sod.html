@@ -66,7 +66,7 @@
 
 <section class="view" id="history">
   <div class="panel"><h2>Histórico de coletas</h2><p class="sub">Exibe a primeira pontuação observada e somente os horários em que ela mudou.</p><div class="filters"><select id="history-week"><option value="">Todas as semanas</option></select><select id="history-clan"><option value="">Todos os clãs</option></select></div><div id="history-list"></div></div>
-  <div class="panel"><h2>Últimas observações</h2><div class="table-wrap"><table><thead><tr><th>Data da coleta</th><th>Personagem</th><th>Clã</th><th>Classe</th><th>Pontuação observada</th></tr></thead><tbody id="history-body"></tbody></table></div></div>
+  <div class="panel"><h2>Últimas observações</h2><div class="table-wrap"><table><thead><tr><th>Data da coleta</th><th>Personagem</th><th>Clã</th><th>Classe</th><th>Pontuação observada</th><th>Variação de pontos</th></tr></thead><tbody id="history-body"></tbody></table></div></div>
 </section>
 </div>
 
@@ -154,8 +154,13 @@ function renderHistory(){
     ].join("|");
     const pontuacao=Number(x.pontuacao||0);
 
-    if(!ultimaPontuacao.has(chave) || ultimaPontuacao.get(chave)!==pontuacao){
-      mudancas.push(x);
+    if(!ultimaPontuacao.has(chave)){
+      // Primeiro registro conhecido: não há pontuação anterior para comparar.
+      mudancas.push({...x, variacao_pontos:null});
+      ultimaPontuacao.set(chave,pontuacao);
+    }else if(ultimaPontuacao.get(chave)!==pontuacao){
+      const variacao=pontuacao-ultimaPontuacao.get(chave);
+      mudancas.push({...x, variacao_pontos:variacao});
       ultimaPontuacao.set(chave,pontuacao);
     }
   });
@@ -164,7 +169,12 @@ function renderHistory(){
   const grouped=new Map();
   rows.forEach(x=>{const k=x.semana_inicio;grouped.set(k,(grouped.get(k)||0)+1);});
   document.getElementById("history-list").innerHTML=[...grouped.entries()].sort((a,b)=>b[0].localeCompare(a[0])).map(([w,n])=>`<div class="history-card"><b>Semana de ${weekBR(w)}</b><span class="pill">${fmt(n)} alterações de pontuação</span></div>`).join("")||`<div class="empty">Nenhuma alteração de pontuação encontrada.</div>`;
-  document.getElementById("history-body").innerHTML=rows.slice(0,150).map(x=>`<tr><td>${dateBR(x.consultado_em)}</td><td><b>${esc(x.personagem)}</b></td><td>${esc(x.cla)}</td><td>${esc(x.classe_pt||"—")}</td><td>${fmt(x.pontuacao)}</td></tr>`).join("")||`<tr><td colspan="5" class="empty">Nenhuma alteração de pontuação encontrada.</td></tr>`;
+  document.getElementById("history-body").innerHTML=rows.slice(0,150).map(x=>{
+    const variacao=x.variacao_pontos;
+    const variacaoTexto=variacao===null?"—":(variacao>0?"+":"")+fmt(variacao);
+    const variacaoClasse=variacao===null?"":(variacao>0?"green":variacao<0?"red":"");
+    return `<tr><td>${dateBR(x.consultado_em)}</td><td><b>${esc(x.personagem)}</b></td><td>${esc(x.cla)}</td><td>${esc(x.classe_pt||"—")}</td><td>${fmt(x.pontuacao)}</td><td class="${variacaoClasse}"><b>${variacaoTexto}</b></td></tr>`;
+  }).join("")||`<tr><td colspan="6" class="empty">Nenhuma alteração de pontuação encontrada.</td></tr>`;
 }
 function init(data){
   DATA=data||{}; OBS=Array.isArray(DATA.observacoes)?DATA.observacoes:[];
