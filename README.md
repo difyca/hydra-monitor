@@ -30,6 +30,7 @@ Painel de coleta e análise individual dos personagens identificados durante o S
 - Comparativo de desempenho entre semanas, quando houver dados de semanas distintas.
 - Seção **Destaques da Semana**, com maiores aumentos observados, primeiras identificações disponíveis na semana, clãs com mais personagens em evolução e maior aumento individual e por clã.
 - Gráfico de **Evolução individual dos personagens**, com seleção do personagem sincronizada aos filtros superiores de clã e semana, pontuação inicial e final observada e variação durante a semana.
+- **Análise por classe**, com quantidade de personagens identificados, soma dos melhores registros individuais, maior pontuação observada e personagem destaque por classe na semana mais recente.
 
 **Página:** `sod.html`
 
@@ -49,7 +50,7 @@ Projeto planejado para análises mais aprofundadas do desempenho no SOD, como de
 | `monitor.py` | HYDRA MONITOR | Coleta e processa informações do ranking Bellatra, atualiza o histórico e executa a lógica de monitoramento e alertas. |
 | `historico.json` | HYDRA MONITOR | Armazena o histórico de consultas, pontuações, eventos e registros semanais do Bellatra. |
 | `diagnostico.py` | HYDRA MONITOR | Ferramenta auxiliar para diagnosticar a consulta e a leitura do ranking. |
-| `sod.html` | SOD CHARACTER ANALYTICS | Página principal do painel: visão geral, ranking de personagens, evolução individual, análise de clãs, evolução semanal, comparação entre semanas, destaques e histórico. |
+| `sod.html` | SOD CHARACTER ANALYTICS | Página principal do painel: visão geral, ranking de personagens, evolução individual, análise por classe e de clãs, evolução semanal, comparação entre semanas, destaques e histórico. |
 | `teste_personagens.py` | SOD CHARACTER ANALYTICS | Coleta informações dos personagens identificados no SOD, incluindo clã, classe e pontuação, e registra observações históricas. |
 | `historico_personagens.json` | SOD CHARACTER ANALYTICS | Armazena as observações históricas dos personagens coletados, com data da coleta, semana, clã, classe e pontuação. |
 | `requirements.txt` | Compartilhado | Lista as bibliotecas Python necessárias aos scripts de coleta e monitoramento. |
