@@ -49,6 +49,24 @@
 .about-section ul{margin:7px 0 0;padding-left:19px;color:#c5d3e5;font-size:13px;line-height:1.75}
 @media(max-width:560px){.about-content{padding:19px}.about-header h2{font-size:16px}}
 
+
+/* Destaques da semana */
+.highlights-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.highlight-metric{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px}
+.highlight-metric .metric-label{font-size:9px}
+.highlight-metric strong{display:block;font-size:20px;margin-top:6px;overflow-wrap:anywhere}
+.highlight-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.highlight-box{background:#101b2b;border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}
+.highlight-box h3{font-size:13px;margin:0 0 10px;color:var(--blue)}
+.highlight-list{margin:0;padding:0;list-style:none}
+.highlight-list li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.highlight-list li:last-child{border:0}
+.highlight-list small{display:block;color:var(--muted);font-size:10px}
+.highlight-value{font-weight:750;text-align:right;white-space:nowrap}
+.highlight-caveat{color:var(--muted);font-size:11px;line-height:1.6;margin:12px 0 0}
+@media(max-width:850px){.highlights-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.highlight-columns{grid-template-columns:1fr}.highlight-metric strong{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -73,6 +91,12 @@
     <div class="card"><div class="metric-label">Melhores registros por clã/semana</div><div class="metric purple" id="m-best">—</div></div>
   </div>
   <div class="panel"><h2>Personagens com maior pontuação observada</h2><p class="sub">Maior pontuação registrada para cada personagem nesta semana, conforme as observações armazenadas.</p><div id="top-characters"></div></div>
+
+  <div class="panel" id="weekly-highlights">
+    <h2>Destaques da Semana</h2>
+    <p class="sub">Resumo da evolução dos personagens e da atividade identificada dos clãs na semana mais recente.</p>
+    <div id="weekly-highlights-content"></div>
+  </div>
   <div class="panel"><h2>Distribuição por clã</h2><p class="sub">Quantidade de personagens distintos identificados em cada clã.</p><div id="clan-bars"></div></div>
   <p class="note" id="data-note"></p>
 </section>
@@ -126,6 +150,64 @@ function latestByPerson(week=""){
   rows.forEach(x=>{const k=(x.personagem||"").toLowerCase();const old=map.get(k);if(!old||x.pontuacao>old.pontuacao)map.set(k,x);});
   return [...map.values()].sort((a,b)=>b.pontuacao-a.pontuacao);
 }
+
+function renderWeeklyHighlights(week){
+  const target=document.getElementById("weekly-highlights-content");
+  const rows=OBS.filter(x=>x.semana_inicio===week && x.personagem);
+  if(!rows.length){
+    target.innerHTML='<div class="empty">Ainda não há observações para gerar os destaques desta semana.</div>';
+    return;
+  }
+
+  const byPerson=new Map();
+  rows.slice().sort((a,b)=>new Date(a.consultado_em)-new Date(b.consultado_em)).forEach(x=>{
+    const key=(x.personagem||"").trim().toLocaleLowerCase();
+    if(!key)return;
+    if(!byPerson.has(key))byPerson.set(key,{first:x,last:x,personagem:x.personagem,cla:x.cla||"Sem clã",classe:x.classe_pt||"Não identificada"});
+    const p=byPerson.get(key);
+    if(new Date(x.consultado_em)<new Date(p.first.consultado_em))p.first=x;
+    if(new Date(x.consultado_em)>=new Date(p.last.consultado_em)){p.last=x;p.cla=x.cla||p.cla;p.classe=x.classe_pt||p.classe;}
+  });
+
+  const people=[...byPerson.values()].map(p=>({
+    ...p,
+    ganho:(Number(p.last.pontuacao)||0)-(Number(p.first.pontuacao)||0),
+    primeiraData:new Date(p.first.consultado_em)
+  }));
+  const gains=people.filter(p=>p.ganho>0).sort((a,b)=>b.ganho-a.ganho);
+  const newPeople=people.slice().sort((a,b)=>a.primeiraData-b.primeiraData);
+  const clanMap=new Map();
+  people.forEach(p=>{
+    if(!clanMap.has(p.cla))clanMap.set(p.cla,{cla:p.cla,ativos:0,ganhoTotal:0,destaque:null});
+    const c=clanMap.get(p.cla);
+    if(p.ganho>0){c.ativos++;c.ganhoTotal+=p.ganho;}
+    if(!c.destaque||p.ganho>c.destaque.ganho)c.destaque=p;
+  });
+  const clans=[...clanMap.values()].sort((a,b)=>b.ativos-a.ativos||b.ganhoTotal-a.ganhoTotal);
+  const biggest=gains[0]||null;
+  const newCount=people.length;
+
+  const gainList=gains.slice(0,5).map((p,i)=>`<li><span><b>${i+1}. ${esc(p.personagem)}</b><small>${esc(p.cla)} · ${esc(p.classe)}</small></span><span class="highlight-value comparison-positive">+${fmt(p.ganho)}</span></li>`).join("");
+  const newList=newPeople.slice(0,6).map(p=>`<li><span><b>${esc(p.personagem)}</b><small>${esc(p.cla)} · primeira observação: ${dateBR(p.first.consultado_em)}</small></span><span class="highlight-value">Novo</span></li>`).join("");
+  const clanList=clans.map(c=>`<li><span><b>${esc(c.cla)}</b><small>${c.ativos} personagem(ns) com aumento observado</small></span><span class="highlight-value">${c.ativos} ativo(s)</span></li>`).join("");
+  const contributionList=clans.filter(c=>c.destaque&&c.destaque.ganho>0).map(c=>`<li><span><b>${esc(c.cla)}</b><small>${esc(c.destaque.personagem)}</small></span><span class="highlight-value comparison-positive">+${fmt(c.destaque.ganho)}</span></li>`).join("");
+
+  target.innerHTML=`
+    <div class="highlights-grid">
+      <div class="highlight-metric"><div class="metric-label">Personagens identificados</div><strong class="blue">${fmt(newCount)}</strong></div>
+      <div class="highlight-metric"><div class="metric-label">Com aumento observado</div><strong class="green">${fmt(gains.length)}</strong></div>
+      <div class="highlight-metric"><div class="metric-label">Clãs identificados</div><strong class="gold">${fmt(clans.length)}</strong></div>
+      <div class="highlight-metric"><div class="metric-label">Maior aumento individual</div><strong class="purple">${biggest?fmt(biggest.ganho):"—"}</strong><small>${biggest?esc(biggest.personagem):"Sem aumento registrado"}</small></div>
+    </div>
+    <div class="highlight-columns">
+      <div class="highlight-box"><h3>Maiores aumentos observados</h3><ul class="highlight-list">${gainList||'<li class="comparison-neutral">Ainda não há aumentos entre observações.</li>'}</ul></div>
+      <div class="highlight-box"><h3>Primeira identificação nesta semana</h3><ul class="highlight-list">${newList||'<li class="comparison-neutral">Nenhum personagem identificado.</li>'}</ul></div>
+      <div class="highlight-box"><h3>Clãs mais ativos</h3><ul class="highlight-list">${clanList||'<li class="comparison-neutral">Sem dados de clãs.</li>'}</ul></div>
+      <div class="highlight-box"><h3>Maior contribuição observada por clã</h3><ul class="highlight-list">${contributionList||'<li class="comparison-neutral">Ainda não há aumentos para destacar.</li>'}</ul></div>
+    </div>
+    <p class="highlight-caveat">Os aumentos são calculados pela diferença entre a primeira e a última pontuação coletada para cada personagem nesta semana. A primeira identificação significa a primeira observação disponível no histórico desta semana — não confirma que o personagem começou a participar do SOD nesse momento. Os horários indicam quando o coletor consultou os dados, não necessariamente quando os pontos foram obtidos. Os resultados representam apenas personagens identificados pelo coletor.</p>`;
+}
+
 function renderOverview(){
   const currentWeek=WEEKS[0]||"";
   const rows=latestByPerson(currentWeek);
@@ -139,6 +221,7 @@ function renderOverview(){
   const max=Math.max(1,...counts.map(x=>x.n));
   document.getElementById("clan-bars").innerHTML=counts.map(x=>`<div class="bar-row"><b>${esc(x.clan)}</b><div class="bar"><span style="width:${x.n/max*100}%"></span></div><span>${x.n} personagem(ns)</span></div>`).join("")||`<div class="empty">Sem dados para exibir.</div>`;
   document.getElementById("data-note").textContent=`Servidor: ${DATA.servidor||"—"} · Semana mais recente: ${weekBR(currentWeek)} · Fuso: ${DATA.fuso_horario||"—"}.`;
+  renderWeeklyHighlights(currentWeek);
 }
 function renderCharacters(){
   const search=document.getElementById("character-search").value.toLowerCase();
