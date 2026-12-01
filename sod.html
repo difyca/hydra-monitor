@@ -110,6 +110,7 @@
     <div id="weekly-highlights-content"></div>
   </div>
   <div class="panel"><h2>Distribuição por clã</h2><p class="sub">Quantidade de personagens distintos identificados em cada clã.</p><div id="clan-bars"></div></div>
+  <div class="panel"><h2>Análise por classe</h2><p class="sub">Quantidade de personagens identificados, soma dos melhores registros individuais e maior pontuação observada por classe na semana mais recente.</p><div id="class-analysis"></div><p class="note">Os totais representam somente os personagens identificados pelo coletor. Não são pontuações oficiais de classe ou de clã.</p></div>
   <p class="note" id="data-note"></p>
 </section>
 
@@ -241,6 +242,21 @@ function renderOverview(){
   const counts=clanNames.map(c=>({clan:c,n:unique(rows.filter(x=>x.cla===c).map(x=>x.personagem.toLowerCase())).length})).sort((a,b)=>b.n-a.n);
   const max=Math.max(1,...counts.map(x=>x.n));
   document.getElementById("clan-bars").innerHTML=counts.map(x=>`<div class="bar-row"><b>${esc(x.clan)}</b><div class="bar"><span style="width:${x.n/max*100}%"></span></div><span>${x.n} personagem(ns)</span></div>`).join("")||`<div class="empty">Sem dados para exibir.</div>`;
+
+  const classMap=new Map();
+  rows.forEach(x=>{
+    const name=x.classe_pt||"Não identificada";
+    if(!classMap.has(name))classMap.set(name,{classe:name,personagens:0,total:0,maior:0,destaque:""});
+    const item=classMap.get(name);
+    item.personagens++;
+    item.total+=Number(x.pontuacao)||0;
+    if((Number(x.pontuacao)||0)>item.maior){item.maior=Number(x.pontuacao)||0;item.destaque=x.personagem;}
+  });
+  const classRows=[...classMap.values()].sort((a,b)=>b.total-a.total);
+  document.getElementById("class-analysis").innerHTML=classRows.length
+    ? `<div class="table-wrap"><table><thead><tr><th>Classe</th><th>Personagens</th><th>Soma dos melhores registros</th><th>Maior pontuação individual</th><th>Personagem destaque</th></tr></thead><tbody>${classRows.map(x=>`<tr><td><b>${esc(x.classe)}</b></td><td>${fmt(x.personagens)}</td><td class="blue"><b>${fmt(x.total)}</b></td><td class="green"><b>${fmt(x.maior)}</b></td><td>${esc(x.destaque)}</td></tr>`).join("")}</tbody></table></div>`
+    : `<div class="empty">Sem dados de classes nesta semana.</div>`;
+
   document.getElementById("data-note").textContent=`Servidor: ${DATA.servidor||"—"} · Semana mais recente: ${weekBR(currentWeek)} · Fuso: ${DATA.fuso_horario||"—"}.`;
   renderWeeklyHighlights(currentWeek);
 }
