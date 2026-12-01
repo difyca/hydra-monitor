@@ -342,6 +342,23 @@ footer {
         height: 43px;
     }
 }
+
+/* Janela "Sobre este projeto" */
+.about-trigger{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;transition:.2s}
+.about-trigger:hover,.about-trigger:focus-visible{border-color:var(--blue);color:var(--text);background:#1b2b42;outline:none}
+.about-dialog{width:min(620px,calc(100% - 28px));max-height:min(82vh,760px);padding:0;border:1px solid var(--border);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 24px 80px #0009}
+.about-dialog::backdrop{background:rgba(3,8,16,.78);backdrop-filter:blur(3px)}
+.about-content{padding:24px}
+.about-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+.about-header h2{margin:0;font-size:19px;letter-spacing:.3px}
+.about-kicker{margin:4px 0 0;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
+.about-close{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--border);border-radius:9px;background:#0e1929;color:var(--text);font-size:20px;cursor:pointer}
+.about-section{padding:13px 0;border-top:1px solid var(--border)}
+.about-section h3{margin:0 0 6px;color:var(--blue);font-size:13px}
+.about-section p{margin:0;color:#c5d3e5;font-size:13px;line-height:1.65}
+.about-section ul{margin:7px 0 0;padding-left:19px;color:#c5d3e5;font-size:13px;line-height:1.75}
+@media(max-width:560px){.about-content{padding:19px}.about-header h2{font-size:16px}}
+
 </style>
 </head>
 
@@ -355,6 +372,7 @@ footer {
         <div>
             <h1>HYDRA MONITOR</h1>
             <div class="subtitle">PRISTON TALE BRASIL • AWELL</div>
+            <button class="about-trigger" id="about-open" type="button" aria-haspopup="dialog" aria-controls="about-dialog">ⓘ Sobre este projeto</button>
         </div>
     </div>
 
@@ -1688,6 +1706,53 @@ window.addEventListener("resize", function() {
     renderizarGraficoDisputaClas(historico, dadosMonitor.viradas_semanais || {});
     atualizarSemana();
 });
+</script>
+
+
+<dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title">
+  <div class="about-content">
+    <div class="about-header">
+      <div><h2 id="about-title">HYDRA MONITOR</h2><p class="about-kicker">Conheça o projeto</p></div>
+      <button class="about-close" id="about-close" type="button" aria-label="Fechar">×</button>
+    </div>
+    <section class="about-section">
+      <h3>O que é?</h3>
+      <p>É um sistema de monitoramento automático do ranking de clãs do Bellatra, no Priston Tale, servidor Awell. Seu principal objetivo é acompanhar a posição e a pontuação do CLÃ HYDRA, observando também o desempenho dos clãs concorrentes.</p>
+    </section>
+    <section class="about-section">
+      <h3>Para qual finalidade?</h3>
+      <p>Acompanhar a disputa durante a semana e avisar quando houver mudanças importantes no ranking. O sistema consulta o ranking oficial em intervalos programados, identifica as posições dos clãs e calcula a diferença de pontos entre o CLÃ HYDRA e seus concorrentes. O painel apresenta classificação, pontuações, histórico semanal, comparações e mudanças de liderança. Alertas pelo Telegram informam situações importantes, como perda ou recuperação da liderança.</p>
+    </section>
+    <section class="about-section">
+      <h3>O que esperamos dele?</h3>
+      <ul>
+        <li>Saber se o CLÃ HYDRA continua em primeiro lugar.</li>
+        <li>Acompanhar a aproximação dos concorrentes.</li>
+        <li>Identificar quando outro clã assume a liderança.</li>
+        <li>Registrar e comparar o histórico das disputas semanais.</li>
+        <li>Receber alertas sem precisar consultar o site manualmente.</li>
+        <li>Acompanhar o início da pontuação dos concorrentes e incentivar os membros do CLÃ HYDRA a pontuarem mais cedo.</li>
+      </ul>
+    </section>
+    <section class="about-section">
+      <h3>Onde queremos chegar?</h3>
+      <p>Transformar o HYDRA MONITOR em uma central de acompanhamento competitivo do Bellatra, capaz de mostrar não apenas a posição atual do CLÃ HYDRA, mas também a evolução da disputa, o comportamento dos concorrentes e os momentos em que precisamos reagir para defender a liderança.</p>
+    </section>
+  </div>
+</dialog>
+
+<script>
+(() => {
+  const dialog = document.getElementById("about-dialog");
+  const openButton = document.getElementById("about-open");
+  const closeButton = document.getElementById("about-close");
+  if (!dialog || !openButton || !closeButton) return;
+  openButton.addEventListener("click", () => dialog.showModal());
+  closeButton.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+})();
 </script>
 
 </body>
