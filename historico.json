@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-12-01T02:38:27.518860-03:00",
+  "ultima_atualizacao": "2026-12-01T17:14:48.120553-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -235,7 +235,7 @@
           "quantidade_clas_pontuando": 3
         }
       },
-      "ultima_consulta_data_hora": "2026-12-01T02:38:27.518860-03:00",
+      "ultima_consulta_data_hora": "2026-12-01T17:14:48.120553-03:00",
       "ranking_atual": [
         {
           "posicao": 1,
@@ -254,6 +254,12 @@
           "cla": "PANICO",
           "servidor": "Awell",
           "pontuacao": 92547366
+        },
+        {
+          "posicao": 4,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
         }
       ],
       "hydra_com_pontuacao": false
