@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-12-01T17:14:48.120553-03:00",
+  "ultima_atualizacao": "2026-12-01T22:33:08.926167-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -147,6 +147,54 @@
           "pontuacao": 246919413
         }
       ]
+    },
+    {
+      "data_hora": "2026-12-01T22:33:08.926167-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 3,
+      "pontuacao_hydra": 226748136,
+      "cla_comparacao": "Resilientes",
+      "pontuacao_comparacao": 450539169,
+      "diferenca_pontos": 223791033,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 450539169
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 321084273
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 226748136
+        },
+        {
+          "posicao": 4,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 5,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 6,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        }
+      ]
     }
   ],
   "eventos": [],
@@ -228,14 +276,16 @@
           1,
           2
         ],
-        "cancelado": false,
+        "cancelado": true,
         "ultimo_alerta": {
           "nivel": 3,
           "data_hora": "2026-11-29T14:48:05.804020-03:00",
           "quantidade_clas_pontuando": 3
-        }
+        },
+        "data_cancelamento": "2026-12-01T22:33:08.926167-03:00",
+        "motivo_cancelamento": "HYDRA_COMECOU_A_PONTUAR"
       },
-      "ultima_consulta_data_hora": "2026-12-01T17:14:48.120553-03:00",
+      "ultima_consulta_data_hora": "2026-12-01T22:33:08.926167-03:00",
       "ranking_atual": [
         {
           "posicao": 1,
@@ -245,24 +295,36 @@
         },
         {
           "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 321084273
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 226748136
+        },
+        {
+          "posicao": 4,
           "cla": "HunterS",
           "servidor": "Awell",
           "pontuacao": 109492653
         },
         {
-          "posicao": 3,
+          "posicao": 5,
           "cla": "PANICO",
           "servidor": "Awell",
           "pontuacao": 92547366
         },
         {
-          "posicao": 4,
+          "posicao": 6,
           "cla": "EOBOND",
           "servidor": "Awell",
           "pontuacao": 57816741
         }
       ],
-      "hydra_com_pontuacao": false
+      "hydra_com_pontuacao": true
     }
   }
 }
