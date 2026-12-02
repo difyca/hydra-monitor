@@ -79,6 +79,20 @@
 .person-chart-summary strong{display:block;font-size:17px;margin-top:4px}
 @media(max-width:560px){.person-chart-summary{grid-template-columns:1fr}}
 
+
+/* Análise de atividade dos personagens */
+.activity-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.activity-metric{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:13px;min-width:0}
+.activity-metric strong{display:block;font-size:22px;margin-top:6px;overflow-wrap:anywhere}
+.activity-columns{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+.activity-box{background:#101b2b;border:1px solid var(--line);border-radius:11px;padding:14px;min-width:0}
+.activity-box h3{font-size:13px;margin:0 0 8px;color:var(--blue)}
+.activity-box .sub{margin-bottom:12px}
+.activity-table{min-width:680px}
+.activity-caveat{color:var(--muted);font-size:11px;line-height:1.65;margin:14px 0 0}
+@media(max-width:850px){.activity-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.activity-metric strong{font-size:19px}}
+
 </style>
 </head>
 <body>
@@ -91,6 +105,7 @@
 <nav class="tabs" aria-label="Seções do painel">
   <button class="tab active" data-tab="overview">Visão geral</button>
   <button class="tab" data-tab="characters">Personagens</button>
+  <button class="tab" data-tab="activity">Atividade</button>
   <button class="tab" data-tab="clans">Clãs</button>
   <button class="tab" data-tab="history">Histórico</button>
 </nav>
@@ -127,6 +142,18 @@
     </div>
     <div id="character-evolution-chart"><div class="empty">Selecione um personagem para visualizar sua evolução.</div></div>
     <p class="note">O gráfico utiliza os horários das consultas do coletor. Eles indicam quando a pontuação foi observada, não necessariamente quando os pontos foram obtidos.</p>
+  </div>
+</section>
+
+<section class="view" id="activity">
+  <div class="panel">
+    <h2>Atividade dos personagens</h2>
+    <p class="sub">Acompanhe aumentos repetidos, sequências recentes sem alteração observada e aumentos retomados após períodos sem mudança.</p>
+    <div class="filters">
+      <select id="activity-week"><option value="">Semana mais recente</option></select>
+      <select id="activity-clan"><option value="">Todos os clãs</option></select>
+    </div>
+    <div id="activity-content"><div class="empty">Carregando análise de atividade...</div></div>
   </div>
 </section>
 
@@ -349,6 +376,117 @@ function renderCharacterEvolution(){
     <div class="person-chart-legend"><span>Personagem: <b>${esc(person)}</b></span><span>Clã observado: <b>${esc(points[points.length-1].clan)}</b></span><span>${points.length} registro(s) com pontuação distinta</span></div>`;
 }
 
+function analyzeCharacterActivity(week, selectedClan){
+  const weekRows=OBS.filter(x=>x.semana_inicio===week && x.personagem);
+  const byPerson=new Map();
+  weekRows.forEach(x=>{
+    const key=(x.personagem||"").trim().toLocaleLowerCase();
+    if(!key)return;
+    if(!byPerson.has(key))byPerson.set(key,[]);
+    byPerson.get(key).push(x);
+  });
+
+  const people=[];
+  byPerson.forEach(rows=>{
+    rows.sort((a,b)=>new Date(a.consultado_em)-new Date(b.consultado_em));
+    // Evita contar duas vezes o mesmo personagem no mesmo instante de coleta.
+    const snapshots=[];
+    rows.forEach(x=>{
+      const previous=snapshots[snapshots.length-1];
+      if(previous && previous.consultado_em===x.consultado_em){
+        snapshots[snapshots.length-1]=x;
+      }else{
+        snapshots.push(x);
+      }
+    });
+    if(!snapshots.length)return;
+
+    let positiveChanges=0, totalPositive=0, flatStreak=0, maxFlatStreak=0;
+    let flatStart=null, latestPositive=null, returnCount=0, latestReturn=null;
+    for(let i=1;i<snapshots.length;i++){
+      const previous=snapshots[i-1], current=snapshots[i];
+      const delta=Number(current.pontuacao||0)-Number(previous.pontuacao||0);
+      if(delta===0){
+        if(flatStreak===0)flatStart=previous.consultado_em;
+        flatStreak++;
+        maxFlatStreak=Math.max(maxFlatStreak,flatStreak);
+      }else if(delta>0){
+        positiveChanges++;
+        totalPositive+=delta;
+        latestPositive={delta,time:current.consultado_em};
+        if(flatStreak>=2){
+          returnCount++;
+          latestReturn={delta,time:current.consultado_em,flatIntervals:flatStreak};
+        }
+        flatStreak=0;
+        flatStart=null;
+      }else{
+        // Uma queda interrompe a sequência sem alteração; não é pontuação ativa.
+        flatStreak=0;
+        flatStart=null;
+      }
+    }
+
+    const last=snapshots[snapshots.length-1];
+    const person={
+      personagem:last.personagem,
+      cla:last.cla||"Sem clã",
+      classe:last.classe_pt||"Não identificada",
+      observations:snapshots.length,
+      firstTime:snapshots[0].consultado_em,
+      lastTime:last.consultado_em,
+      lastScore:Number(last.pontuacao||0),
+      positiveChanges,
+      totalPositive,
+      latestPositive,
+      flatStreak,
+      flatStart,
+      maxFlatStreak,
+      returnCount,
+      latestReturn
+    };
+    if(!selectedClan || person.cla===selectedClan)people.push(person);
+  });
+
+  return {
+    people,
+    repeated:people.filter(p=>p.positiveChanges>=2).sort((a,b)=>b.positiveChanges-a.positiveChanges||b.totalPositive-a.totalPositive),
+    unchanged:people.filter(p=>p.flatStreak>=2).sort((a,b)=>b.flatStreak-a.flatStreak||a.personagem.localeCompare(b.personagem,"pt-BR")),
+    returned:people.filter(p=>p.returnCount>0).sort((a,b)=>new Date(b.latestReturn.time)-new Date(a.latestReturn.time)),
+    insufficient:people.filter(p=>p.observations<2).length
+  };
+}
+
+function renderActivity(){
+  const target=document.getElementById("activity-content");
+  const week=document.getElementById("activity-week").value||WEEKS[0]||"";
+  const clan=document.getElementById("activity-clan").value;
+  if(!week){target.innerHTML='<div class="empty">Ainda não há semanas com observações para analisar.</div>';return;}
+  const result=analyzeCharacterActivity(week,clan);
+  const {repeated,unchanged,returned,insufficient,people}=result;
+  const table=(headers,rows,emptyText)=>rows.length
+    ? `<div class="table-wrap"><table class="activity-table"><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`
+    : `<div class="empty">${emptyText}</div>`;
+
+  const repeatedRows=repeated.map(p=>`<tr><td><b>${esc(p.personagem)}</b></td><td>${esc(p.cla)}</td><td>${esc(p.classe)}</td><td class="green"><b>${p.positiveChanges}</b></td><td class="comparison-positive"><b>+${fmt(p.totalPositive)}</b></td><td>${dateBR(p.latestPositive?.time)}</td></tr>`);
+  const unchangedRows=unchanged.map(p=>`<tr><td><b>${esc(p.personagem)}</b></td><td>${esc(p.cla)}</td><td>${p.flatStreak}</td><td>${fmt(p.lastScore)}</td><td>${dateBR(p.lastTime)}</td></tr>`);
+  const returnedRows=returned.map(p=>`<tr><td><b>${esc(p.personagem)}</b></td><td>${esc(p.cla)}</td><td>${p.returnCount}</td><td class="comparison-positive"><b>+${fmt(p.latestReturn.delta)}</b></td><td>${p.latestReturn.flatIntervals} intervalos</td><td>${dateBR(p.latestReturn.time)}</td></tr>`);
+
+  target.innerHTML=`
+    <div class="activity-summary">
+      <div class="activity-metric"><div class="metric-label">Aumentos repetidos</div><strong class="green">${fmt(repeated.length)}</strong><small class="note">2 ou mais aumentos observados</small></div>
+      <div class="activity-metric"><div class="metric-label">Sem alteração recente</div><strong class="gold">${fmt(unchanged.length)}</strong><small class="note">2 ou mais intervalos consecutivos</small></div>
+      <div class="activity-metric"><div class="metric-label">Retomada de aumento</div><strong class="blue">${fmt(returned.length)}</strong><small class="note">Aumento após 2+ intervalos sem mudança</small></div>
+      <div class="activity-metric"><div class="metric-label">Observações insuficientes</div><strong class="purple">${fmt(insufficient)}</strong><small class="note">Apenas 1 coleta nesta semana</small></div>
+    </div>
+    <div class="activity-columns">
+      <div class="activity-box"><h3>Personagens com aumentos repetidos</h3><p class="sub">Personagens com pelo menos dois intervalos de aumento de pontuação nesta semana.</p>${table(["Personagem","Clã","Classe","Aumentos","Total aumentado","Último aumento"],repeatedRows,"Nenhum personagem teve 2 ou mais aumentos observados nesta semana.")}</div>
+      <div class="activity-box"><h3>Sem alteração nas últimas coletas</h3><p class="sub">Personagens cuja pontuação permaneceu igual por pelo menos dois intervalos consecutivos até a última observação.</p>${table(["Personagem","Clã","Intervalos sem mudança","Última pontuação","Última coleta"],unchangedRows,"Nenhum personagem está com 2 ou mais intervalos consecutivos sem alteração observada.")}</div>
+      <div class="activity-box"><h3>Retomada de aumento observado</h3><p class="sub">Personagens que voltaram a apresentar aumento após pelo menos dois intervalos consecutivos sem mudança observada.</p>${table(["Personagem","Clã","Retomadas","Aumento mais recente","Pausa observada","Data do aumento"],returnedRows,"Ainda não há retomadas de aumento após sequências sem mudança.")}</div>
+    </div>
+    <p class="activity-caveat">A análise compara observações consecutivas do mesmo personagem dentro da semana selecionada. “Sem alteração” significa que o coletor encontrou a mesma pontuação em consultas consecutivas; não comprova que o personagem ficou offline ou inativo no jogo. “Retomada” significa que a pontuação voltou a aumentar depois desse padrão observado. Os dados representam apenas personagens identificados pelo coletor. O filtro de clã considera o clã da última observação do personagem na semana, enquanto a sequência é calculada com todas as observações semanais desse personagem.</p>`;
+}
+
 function renderClanEvolution(week){
   const target=document.getElementById("clan-evolution");
   const rows=OBS.filter(x=>!week||x.semana_inicio===week).slice().sort((a,b)=>new Date(a.consultado_em)-new Date(b.consultado_em));
@@ -515,7 +653,9 @@ function init(data){
   fillSelect("character-clan",CLANS);fillSelect("character-class",unique(OBS.map(x=>x.classe_pt)));
   fillSelect("character-week",WEEKS,weekBR);updateEvolutionPersonOptions();fillSelect("clan-week",WEEKS,weekBR);
   fillSelect("history-week",WEEKS,weekBR);fillSelect("history-clan",CLANS);
-  renderOverview();renderCharacters();renderCharacterEvolution();renderClans();renderHistory();
+  fillSelect("activity-week",WEEKS,weekBR);fillSelect("activity-clan",CLANS);
+  document.getElementById("activity-week").value=WEEKS[0]||"";
+  renderOverview();renderCharacters();renderCharacterEvolution();renderActivity();renderClans();renderHistory();
   document.getElementById("status").innerHTML="● DADOS CARREGADOS<small id='updated'>Última coleta: "+dateBR(DATA.ultima_atualizacao)+"</small>";
 }
 document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>{
@@ -530,6 +670,7 @@ document.querySelectorAll(".tab").forEach(btn=>btn.addEventListener("click",()=>
 document.getElementById("character-evolution-person").addEventListener("change",renderCharacterEvolution);
 ["clan-week"].forEach(id=>document.getElementById(id).addEventListener("change",renderClans));
 ["history-week","history-clan"].forEach(id=>document.getElementById(id).addEventListener("change",renderHistory));
+["activity-week","activity-clan"].forEach(id=>document.getElementById(id).addEventListener("change",renderActivity));
 
 async function loadData(){
   try{
