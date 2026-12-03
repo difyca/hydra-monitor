@@ -117,7 +117,7 @@
     <div class="card"><div class="metric-label">Observações registradas</div><div class="metric green" id="m-observations">—</div></div>
     <div class="card"><div class="metric-label">Melhores registros por clã/semana</div><div class="metric purple" id="m-best">—</div></div>
   </div>
-  <div class="panel"><h2>Personagens com maior pontuação observada</h2><p class="sub">Maior pontuação registrada para cada personagem nesta semana, conforme as observações armazenadas.</p><div id="top-characters"></div></div>
+  <div class="panel"><h2>Personagens com maior pontuação observada</h2><p class="sub">Maior pontuação registrada para cada personagem nesta semana, conforme as observações armazenadas. Exibe os 8 primeiros, em ordem decrescente de pontuação.</p><div id="top-characters"></div></div>
 
   <div class="panel" id="weekly-highlights">
     <h2>Destaques da Semana</h2>
@@ -654,7 +654,7 @@ function init(data){
   fillSelect("character-week",WEEKS,weekBR);updateEvolutionPersonOptions();fillSelect("clan-week",WEEKS,weekBR);
   fillSelect("history-week",WEEKS,weekBR);fillSelect("history-clan",CLANS);
   fillSelect("activity-week",WEEKS,weekBR);fillSelect("activity-clan",CLANS);
-  document.getElementById("activity-week").value=WEEKS[0]||"";
+  if(!WEEKS.includes(document.getElementById("activity-week").value))document.getElementById("activity-week").value=WEEKS[0]||"";
   renderOverview();renderCharacters();renderCharacterEvolution();renderActivity();renderClans();renderHistory();
   document.getElementById("status").innerHTML="● DADOS CARREGADOS<small id='updated'>Última coleta: "+dateBR(DATA.ultima_atualizacao)+"</small>";
 }
@@ -672,17 +672,37 @@ document.getElementById("character-evolution-person").addEventListener("change",
 ["history-week","history-clan"].forEach(id=>document.getElementById(id).addEventListener("change",renderHistory));
 ["activity-week","activity-clan"].forEach(id=>document.getElementById(id).addEventListener("change",renderActivity));
 
+let historicoOnlineCarregado = false;
+const INTERVALO_ATUALIZACAO_PAINEL = 5 * 60 * 1000;
+
 async function loadData(){
   try{
     const response=await fetch("historico_personagens.json?atualizacao="+Date.now(),{cache:"no-store"});
     if(!response.ok)throw new Error("HTTP "+response.status);
-    init(await response.json());
+
+    const data=await response.json();
+    init(data);
+    historicoOnlineCarregado = true;
+
+    document.getElementById("status").innerHTML=
+      "● DADOS CARREGADOS<small>Última coleta: "+dateBR(DATA.ultima_atualizacao)+
+      " · painel atualiza automaticamente a cada 5 min</small>";
   }catch(error){
-    init(DADOS_INICIAIS);
-    document.getElementById("status").innerHTML="● PRÉVIA COM DADOS INCORPORADOS<small>Para dados ao vivo, publique ao lado de historico_personagens.json.</small>";
+    console.error("Falha ao atualizar historico_personagens.json:",error);
+
+    if(!historicoOnlineCarregado){
+      init(DADOS_INICIAIS);
+      document.getElementById("status").innerHTML=
+        "● PRÉVIA COM DADOS INCORPORADOS<small>Para dados ao vivo, publique ao lado de historico_personagens.json.</small>";
+    }else{
+      document.getElementById("status").innerHTML=
+        "● FALHA AO ATUALIZAR<small>Exibindo os últimos dados carregados · nova tentativa em 5 min</small>";
+    }
   }
 }
+
 loadData();
+setInterval(loadData,INTERVALO_ATUALIZACAO_PAINEL);
 </script>
 
 <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title">
