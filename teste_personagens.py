@@ -22,6 +22,9 @@ ID_RANKING = 4
 SERVIDOR_NOME = "Awell"
 SERVIDOR_ID = 1
 
+# Limite de segurança para evitar loop caso o site repita páginas.
+MAX_PAGINAS_RANKING = 100
+
 ARQUIVO_RESULTADO = Path("teste_personagens_resultado.json")
 
 ARQUIVO_HISTORICO = Path("historico_personagens.json")
@@ -122,65 +125,120 @@ def converter_pontuacao(valor):
 
 
 def consultar_ranking(session):
-    parametros = {
-        "id": ID_RANKING,
-        "s": SERVIDOR_ID,
-        "p": 1,
-    }
+    """
+    Consulta todas as páginas disponíveis do ranking de clãs.
 
-    resposta = session.get(
-        URL_RANKING,
-        params=parametros,
-        headers=HEADERS,
-        timeout=30,
-    )
-    resposta.raise_for_status()
+    A paginação é encerrada quando a página não contém linhas,
+    repete os identificadores de uma página já consultada ou atinge
+    o limite de segurança.
+    """
+    clans = []
+    identificadores_encontrados = set()
+    assinaturas_paginas = set()
 
-    soup = BeautifulSoup(resposta.text, "html.parser")
-    linhas = soup.select("tr.toolTip")
+    for pagina in range(1, MAX_PAGINAS_RANKING + 1):
+        parametros = {
+            "id": ID_RANKING,
+            "s": SERVIDOR_ID,
+            "p": pagina,
+        }
 
-    if not linhas:
-        raise RuntimeError(
-            "Não encontrei linhas com a classe 'toolTip' no ranking. "
-            "A estrutura da página pode ter mudado."
+        resposta = session.get(
+            URL_RANKING,
+            params=parametros,
+            headers=HEADERS,
+            timeout=30,
+        )
+        resposta.raise_for_status()
+
+        soup = BeautifulSoup(resposta.text, "html.parser")
+        linhas = soup.select("tr.toolTip")
+
+        if not linhas:
+            if pagina == 1:
+                raise RuntimeError(
+                    "Não encontrei linhas com a classe 'toolTip' no ranking. "
+                    "A estrutura da página pode ter mudado."
+                )
+            print(f"Página {pagina} sem linhas de ranking; encerrando a leitura.")
+            break
+
+        assinatura = tuple(
+            linha.get("rel") or obter_texto(linha)
+            for linha in linhas
         )
 
-    clans = []
-
-    for linha in linhas:
-        celulas = linha.find_all("td", recursive=False)
-
-        if len(celulas) < 4:
-            continue
-
-        servidor = obter_texto(celulas[2])
-        if servidor.casefold() != SERVIDOR_NOME.casefold():
-            continue
-
-        identificador_t = linha.get("rel")
-        identificador_c = celulas[2].get("rel")
-
-        if not identificador_t or not identificador_c:
+        if assinatura in assinaturas_paginas:
             print(
-                "Aviso: linha ignorada porque não possui os "
-                "identificadores t e/ou c."
+                f"Página {pagina} repetiu os identificadores de uma página "
+                "anterior; encerrando a leitura para evitar duplicação."
             )
-            continue
+            break
 
-        clans.append({
-            "posicao": obter_texto(celulas[0]),
-            "cla": obter_texto(celulas[1]),
-            "servidor": servidor,
-            "pontuacao_cla_texto": obter_texto(celulas[3]),
-            "pontuacao_cla": converter_pontuacao(
-                obter_texto(celulas[3])
-            ),
-            "identificadores": {
-                "t": str(identificador_t),
-                "s": servidor,
-                "c": str(identificador_c),
-            },
-        })
+        assinaturas_paginas.add(assinatura)
+        novos_clas_nesta_pagina = 0
+
+
+        for linha in linhas:
+            celulas = linha.find_all("td", recursive=False)
+            if len(celulas) < 4:
+                continue
+
+            servidor = obter_texto(celulas[2])
+            if servidor.casefold() != SERVIDOR_NOME.casefold():
+                continue
+
+            identificador_t = linha.get("rel")
+            identificador_c = celulas[2].get("rel")
+
+            if not identificador_t or not identificador_c:
+                print(
+                    "Aviso: linha ignorada porque não possui os "
+                    "identificadores t e/ou c."
+                )
+                continue
+
+            chave_cla = (str(identificador_t), str(identificador_c))
+            if chave_cla in identificadores_encontrados:
+                continue
+
+            identificadores_encontrados.add(chave_cla)
+            novos_clas_nesta_pagina += 1
+
+            clans.append({
+                "posicao": obter_texto(celulas[0]),
+                "cla": obter_texto(celulas[1]),
+                "servidor": servidor,
+                "pontuacao_cla_texto": obter_texto(celulas[3]),
+                "pontuacao_cla": converter_pontuacao(
+                    obter_texto(celulas[3])
+                ),
+                "identificadores": {
+                    "t": str(identificador_t),
+                    "s": servidor,
+                    "c": str(identificador_c),
+                },
+            })
+
+        print(
+            f"Página {pagina}: {len(linhas)} linha(s) de ranking, "
+            f"{novos_clas_nesta_pagina} clã(s) Awell novo(s)."
+        )
+
+        if novos_clas_nesta_pagina == 0:
+            print("Nenhum clã novo encontrado; encerrando a leitura.")
+            break
+    else:
+        print(
+            f"Aviso: limite de {MAX_PAGINAS_RANKING} páginas atingido. "
+            "A coleta foi interrompida por segurança."
+        )
+
+    if not clans:
+        raise RuntimeError(
+            f"Nenhum clã do servidor {SERVIDOR_NOME} foi encontrado "
+            "nas páginas consultadas."
+        )
 
     return clans
 
