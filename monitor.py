@@ -14,6 +14,7 @@ SERVIDOR = "Awell"
 
 ARQUIVO_HISTORICO = Path("historico.json")
 FUSO_HORARIO = ZoneInfo("America/Sao_Paulo")
+ALERTA_ESTAGNACAO_HORAS = 3
 
 # Sexta-feira, a partir deste horário, as consultas observam a virada.
 # Elas não alteram o resultado oficial da semana que está terminando.
@@ -847,6 +848,148 @@ def processar_ranking_normal(dados, agora, semana, ranking):
     return True
 
 
+
+def obter_ranking_hydra(ranking):
+    """Retorna o registro do clã Hydra no ranking atual, se encontrado."""
+    return next(
+        (
+            cla for cla in ranking
+            if cla.get("cla", "").strip().casefold() == CLA_NOME.casefold()
+        ),
+        None
+    )
+
+
+
+
+def obter_ultima_alteracao_pontuacao_hydra(dados, semana, pontuacao_atual, agora):
+    """Recupera do histórico quando a pontuação atual começou a permanecer igual."""
+    registros = [
+        item for item in dados.get("historico", [])
+        if item.get("semana_bellatra") == semana
+        and item.get("pontuacao_hydra") is not None
+    ]
+
+    registros.sort(key=lambda item: item.get("data_hora", ""))
+
+    if not registros:
+        return agora
+
+    pontuacao_anterior = None
+    data_ultima_alteracao = None
+
+    for item in registros:
+        pontuacao = int(item.get("pontuacao_hydra") or 0)
+        if pontuacao_anterior is None or pontuacao != pontuacao_anterior:
+            data_ultima_alteracao = item.get("data_hora")
+        pontuacao_anterior = pontuacao
+
+    if pontuacao_anterior != int(pontuacao_atual):
+        return agora
+
+    try:
+        return datetime.fromisoformat(data_ultima_alteracao)
+    except (TypeError, ValueError):
+        return agora
+
+
+def processar_alerta_estagnacao_hydra(dados, agora, semana, ranking):
+    """
+    Alerta uma vez após 3h sem aumento observado na pontuação oficial Hydra.
+    Quando a pontuação voltar a subir, envia um alerta de retomada.
+    """
+    hydra = obter_ranking_hydra(ranking)
+    if hydra is None:
+        print("Hydra não aparece no ranking; alerta de estagnação não avaliado.")
+        return
+
+    pontuacao_atual = int(hydra.get("pontuacao") or 0)
+    if pontuacao_atual <= 0:
+        # O período de pontuação zero é coberto pelos alertas de início.
+        return
+
+    estado = dados.get("alerta_estagnacao_hydra", {})
+    if estado.get("semana_bellatra") != semana:
+        inicio = obter_ultima_alteracao_pontuacao_hydra(
+            dados, semana, pontuacao_atual, agora
+        )
+        estado = {
+            "semana_bellatra": semana,
+            "pontuacao": pontuacao_atual,
+            "ultima_alteracao": inicio.isoformat(),
+            "alerta_enviado": False,
+        }
+        dados["alerta_estagnacao_hydra"] = estado
+
+    pontuacao_anterior = int(estado.get("pontuacao") or pontuacao_atual)
+    try:
+        ultima_alteracao = datetime.fromisoformat(estado["ultima_alteracao"])
+    except (KeyError, TypeError, ValueError):
+        ultima_alteracao = agora
+
+    if pontuacao_atual != pontuacao_anterior:
+        houve_alerta = bool(estado.get("alerta_enviado"))
+
+        if pontuacao_atual > pontuacao_anterior and houve_alerta:
+            mensagem = (
+                "🟢 HYDRA MONITOR — HYDRA VOLTOU A PONTUAR!\n\n"
+                f"Pontuação anterior: {formatar_pontos(pontuacao_anterior)}\n"
+                f"Pontuação atual: {formatar_pontos(pontuacao_atual)}\n"
+                f"Aumento observado: "
+                f"{formatar_pontos(pontuacao_atual - pontuacao_anterior)} pontos\n\n"
+                f"Período sem alteração: "
+                f"{ultima_alteracao:%d/%m/%Y %H:%M} até "
+                f"{agora:%d/%m/%Y %H:%M}\n"
+                f"Posição atual: {hydra.get('posicao', '?')}º\n"
+                f"Data: {agora:%d/%m/%Y às %H:%M}"
+            )
+            try:
+                enviar_telegram(mensagem)
+            except Exception as erro:
+                print(f"Falha ao enviar alerta de retomada Hydra: {erro}")
+                return
+
+        estado["pontuacao"] = pontuacao_atual
+        estado["ultima_alteracao"] = agora.isoformat()
+        estado["alerta_enviado"] = False
+        estado["ultima_mudanca_observada"] = agora.isoformat()
+        dados["alerta_estagnacao_hydra"] = estado
+        print("Pontuação Hydra alterada; cronômetro de estagnação reiniciado.")
+        return
+
+    tempo_sem_alteracao = agora - ultima_alteracao
+    limite = timedelta(hours=ALERTA_ESTAGNACAO_HORAS)
+
+    if tempo_sem_alteracao >= limite and not estado.get("alerta_enviado"):
+        ranking_texto = "\n".join(
+            f"• {item.get('posicao', '?')}º {item.get('cla')}: "
+            f"{formatar_pontos(int(item.get('pontuacao') or 0))} pontos"
+            for item in sorted(
+                ranking, key=lambda item: int(item.get("posicao", 999999))
+            )
+        )
+        mensagem = (
+            "🟠 HYDRA MONITOR — PONTUAÇÃO SEM ALTERAÇÃO\n\n"
+            f"A pontuação oficial do Hydra está sem aumento observado "
+            f"há {int(tempo_sem_alteracao.total_seconds() // 3600)} hora(s).\n\n"
+            f"Pontuação Hydra: {formatar_pontos(pontuacao_atual)}\n"
+            f"Última alteração observada: "
+            f"{ultima_alteracao:%d/%m/%Y às %H:%M}\n"
+            f"Posição Hydra: {hydra.get('posicao', '?')}º\n\n"
+            f"Ranking atual — Awell:\n{ranking_texto}\n\n"
+            "O monitor verificará novamente na próxima consulta."
+        )
+        try:
+            enviar_telegram(mensagem)
+        except Exception as erro:
+            print(f"Falha ao enviar alerta de estagnação Hydra: {erro}")
+            return
+
+        estado["alerta_enviado"] = True
+        estado["data_alerta"] = agora.isoformat()
+        dados["alerta_estagnacao_hydra"] = estado
+        print("Alerta de estagnação Hydra enviado ao Telegram.")
+
 def executar_monitor():
     agora = datetime.now(FUSO_HORARIO)
     semana_atual = identificar_semana(agora)
@@ -950,6 +1093,14 @@ def executar_monitor():
     )
 
     processar_ranking_normal(
+        dados,
+        agora,
+        semana_atual,
+        ranking
+    )
+
+    # Alertas de estabilidade da pontuação oficial do clã.
+    processar_alerta_estagnacao_hydra(
         dados,
         agora,
         semana_atual,
