@@ -18,20 +18,17 @@ jobs:
 
     steps:
       - name: Baixar repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Configurar Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Executar coletor, atualizar historico e notificar Telegram
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - name: Executar coletor e atualizar historico
         run: python teste_personagens.py
 
       - name: Salvar historico permanente no GitHub
@@ -47,7 +44,7 @@ jobs:
           fi
 
       - name: Disponibilizar resultados para download
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: resultado-personagens-bellatra
           path: |
