@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import requests
 
@@ -365,15 +366,405 @@ def carregar_historico():
     return historico
 
 
-def atualizar_historico(historico, resultado):
+def formatar_pontos(valor):
+    return f"{int(valor or 0):,}".replace(",", ".")
+
+
+def enviar_telegram(mensagem):
+    """Envia uma mensagem usando os secrets do GitHub Actions."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN")
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID")
+
+    if not token or not chat_id:
+        raise RuntimeError(
+            "TELEGRAM_BOT_TOKEN ou TELEGRAM_CHAT_ID não foi configurado."
+        )
+
+    url = f"https://api.telegram.org/bot{token}/sendMessage"
+    resposta = requests.post(
+        url,
+        json={"chat_id": chat_id, "text": mensagem},
+        timeout=30,
+    )
+    resposta.raise_for_status()
+
+    resultado = resposta.json()
+    if not resultado.get("ok"):
+        raise RuntimeError("O Telegram não confirmou o envio da mensagem.")
+
+
+def dividir_mensagem_telegram(mensagem, limite=3500):
+    """Divide relatórios grandes em partes dentro do limite do Telegram."""
+    partes = []
+    atual = ""
+
+    for linha in mensagem.splitlines():
+        candidata = linha if not atual else atual + "\n" + linha
+        if len(candidata) <= limite:
+            atual = candidata
+            continue
+
+        if atual:
+            partes.append(atual)
+            atual = ""
+
+        while len(linha) > limite:
+            partes.append(linha[:limite])
+            linha = linha[limite:]
+
+        atual = linha
+
+    if atual:
+        partes.append(atual)
+
+    return partes or [mensagem]
+
+
+def construir_snapshot_personagens(resultado):
+    """Cria um registro atual por personagem a partir da coleta recém-feita."""
+    snapshot = {}
+
+    for cla in resultado.get("clans", []):
+        nome_cla = str(cla.get("cla") or "").strip()
+        if not nome_cla:
+            continue
+
+        for personagem in cla.get("personagens", []):
+            nome = str(personagem.get("personagem") or "").strip()
+            if not nome:
+                continue
+
+            chave = f"{SERVIDOR_NOME.casefold()}|{nome.casefold()}"
+            snapshot[chave] = {
+                "servidor": SERVIDOR_NOME,
+                "personagem": nome,
+                "cla": nome_cla,
+                "pontuacao": int(personagem.get("pontuacao") or 0),
+                "data_registro_site": str(
+                    personagem.get("data_registro") or ""
+                ).strip(),
+                "classe_pt": str(personagem.get("classe_pt") or "").strip(),
+                "icone_classe": str(personagem.get("icone_classe") or "").strip(),
+            }
+
+    return snapshot
+
+
+def montar_relatorio_movimentacao(
+    resultado,
+    consultado_em,
+    snapshot,
+    clans_afetados,
+    movimentacoes=None,
+    primeira_coleta=False
+):
+    """Inclui ranking completo e o elenco atual dos clãs afetados."""
+    linhas = [
+        "🔔 HYDRA MONITOR — MOVIMENTAÇÃO DE PERSONAGENS",
+        f"Coleta: {datetime.fromisoformat(consultado_em):%d/%m/%Y às %H:%M}",
+        "Horário de pontuação: horário do tooltip do site",
+        "",
+        "RANKING DE CLÃS — AWELL (NESTA COLETA)",
+    ]
+
+    ranking = sorted(
+        resultado.get("ranking_clas", []),
+        key=lambda item: int(item.get("posicao", 999999))
+    )
+    for cla in ranking:
+        linhas.append(
+            f"{cla.get('posicao', '?')}º {cla.get('cla', 'Clã')}: "
+            f"{formatar_pontos(cla.get('pontuacao'))} pontos"
+        )
+
+    falhas = resultado.get("clans_com_falha", [])
+    if falhas:
+        linhas.extend([
+            "",
+            "⚠ Coleta parcial de detalhes. Não foi possível consultar: "
+            + ", ".join(str(nome) for nome in falhas)
+        ])
+
+    if primeira_coleta:
+        linhas.extend([
+            "",
+            "FOTOGRAFIA INICIAL",
+            "Esta é a primeira relação registrada; ainda não há coleta anterior para comparar."
+        ])
+    elif movimentacoes:
+        linhas.extend(["", "PERSONAGENS COM MOVIMENTAÇÃO OBSERVADA"])
+        for movimento in movimentacoes:
+            linhas.append(f"• {movimento}")
+
+    linhas.extend(["", "RELAÇÃO COMPLETA DOS CLÃS AFETADOS"])
+
+    afetados_por_chave = {
+        str(nome).casefold(): str(nome)
+        for nome in clans_afetados
+        if str(nome).strip()
+    }
+    personagens_por_cla = {}
+
+    for personagem in snapshot.values():
+        chave_cla = str(personagem.get("cla") or "").casefold()
+        if chave_cla in afetados_por_chave:
+            personagens_por_cla.setdefault(chave_cla, []).append(personagem)
+
+    for chave_cla in sorted(afetados_por_chave):
+        nome_cla = afetados_por_chave[chave_cla]
+        pontuacao_cla = next(
+            (
+                int(item.get("pontuacao") or 0)
+                for item in ranking
+                if str(item.get("cla") or "").casefold() == chave_cla
+            ),
+            None
+        )
+
+        linhas.append("")
+        if pontuacao_cla is None:
+            linhas.append(f"CLÃ: {nome_cla}")
+        else:
+            linhas.append(
+                f"CLÃ: {nome_cla} — {formatar_pontos(pontuacao_cla)} pontos"
+            )
+
+        roster = sorted(
+            personagens_por_cla.get(chave_cla, []),
+            key=lambda item: int(item.get("pontuacao") or 0),
+            reverse=True
+        )
+
+        if not roster:
+            linhas.append("• Nenhum personagem consta na coleta deste clã.")
+            continue
+
+        for personagem in roster:
+            classe = (
+                f" · {personagem['classe_pt']}"
+                if personagem.get("classe_pt") else ""
+            )
+            horario = (
+                personagem.get("data_registro_site")
+                or "horário não informado"
+            )
+            linhas.append(
+                f"• {personagem['personagem']}{classe} — "
+                f"{formatar_pontos(personagem['pontuacao'])} pontos"
+                f" | Última pontuação: {horario}"
+            )
+
+    return "\n".join(linhas)
+
+
+def enviar_relatorio_movimentacao_personagens(
+    historico,
+    resultado,
+    consultado_em
+):
+    """
+    Envia o relatório logo após a coleta, no workflow horário.
+
+    A primeira execução envia a fotografia inicial. Depois, só envia
+    quando pontuação, horário do tooltip, personagem ou clã mudarem.
+    Cada clã afetado aparece com seu roster completo da coleta atual.
+    """
+    estado = historico.setdefault("telegram_personagens", {})
+    snapshot_anterior = estado.get("snapshot")
+    primeira_coleta = not isinstance(snapshot_anterior, dict)
+
+    snapshot_atual = construir_snapshot_personagens(resultado)
+    clans_coletados = {
+        str(cla.get("cla") or "").casefold()
+        for cla in resultado.get("clans", [])
+        if cla.get("cla")
+    }
+
+    if isinstance(snapshot_anterior, dict):
+        # Mantém a última informação de clãs cujos detalhes falharam.
+        for chave, anterior in snapshot_anterior.items():
+            cla_anterior = str(anterior.get("cla") or "").casefold()
+            if chave not in snapshot_atual and cla_anterior not in clans_coletados:
+                snapshot_atual[chave] = anterior
+
+    clans_afetados = set()
+
+    if primeira_coleta:
+        # Primeira mensagem: apresenta todos os clãs do ranking.
+        clans_afetados = {
+            str(item.get("cla") or "").strip()
+            for item in resultado.get("ranking_clas", [])
+            if item.get("cla")
+        }
+        if not clans_afetados:
+            clans_afetados = {
+                item["cla"] for item in snapshot_atual.values()
+            }
+    else:
+        for chave, atual in snapshot_atual.items():
+            anterior = snapshot_anterior.get(chave)
+
+            if anterior is None:
+                clans_afetados.add(atual["cla"])
+                continue
+
+            pontuacao_mudou = (
+                int(atual.get("pontuacao") or 0)
+                != int(anterior.get("pontuacao") or 0)
+            )
+            horario_mudou = (
+                atual.get("data_registro_site")
+                != anterior.get("data_registro_site")
+            )
+            cla_mudou = (
+                str(atual.get("cla") or "").casefold()
+                != str(anterior.get("cla") or "").casefold()
+            )
+
+            if pontuacao_mudou or horario_mudou or cla_mudou:
+                clans_afetados.add(atual["cla"])
+                if cla_mudou:
+                    clans_afetados.add(anterior.get("cla", ""))
+
+        # Se um personagem deixou de aparecer em um clã que foi
+        # consultado com sucesso, atualiza a lista desse clã.
+        for chave, anterior in snapshot_anterior.items():
+            if (
+                chave not in snapshot_atual
+                and str(anterior.get("cla") or "").casefold()
+                in clans_coletados
+            ):
+                clans_afetados.add(anterior.get("cla", ""))
+
+    clans_afetados.discard("")
+    movimentacoes = []
+
+    if not primeira_coleta:
+        for chave, atual in snapshot_atual.items():
+            anterior = snapshot_anterior.get(chave)
+            if anterior is None:
+                movimentacoes.append(
+                    f"{atual['personagem']} ({atual['cla']}): "
+                    f"novo na relação — {formatar_pontos(atual['pontuacao'])} pontos; "
+                    f"tooltip: {atual.get('data_registro_site') or 'horário não informado'}"
+                )
+                continue
+
+            diferenca = (
+                int(atual.get("pontuacao") or 0)
+                - int(anterior.get("pontuacao") or 0)
+            )
+            horario_mudou = (
+                atual.get("data_registro_site")
+                != anterior.get("data_registro_site")
+            )
+            cla_mudou = (
+                str(atual.get("cla") or "").casefold()
+                != str(anterior.get("cla") or "").casefold()
+            )
+
+            if diferenca:
+                sinal = "+" if diferenca > 0 else "−"
+                movimentacoes.append(
+                    f"{atual['personagem']} ({atual['cla']}): "
+                    f"{sinal}{formatar_pontos(abs(diferenca))} pontos; "
+                    f"total {formatar_pontos(atual['pontuacao'])}; "
+                    f"tooltip: {atual.get('data_registro_site') or 'horário não informado'}"
+                )
+            elif horario_mudou:
+                movimentacoes.append(
+                    f"{atual['personagem']} ({atual['cla']}): "
+                    f"horário do tooltip atualizado para "
+                    f"{atual.get('data_registro_site') or 'não informado'}"
+                )
+
+            if cla_mudou:
+                movimentacoes.append(
+                    f"{atual['personagem']}: mudou de clã "
+                    f"{anterior.get('cla')} → {atual.get('cla')}"
+                )
+
+        for chave, anterior in snapshot_anterior.items():
+            if (
+                chave not in snapshot_atual
+                and str(anterior.get("cla") or "").casefold()
+                in clans_coletados
+            ):
+                movimentacoes.append(
+                    f"{anterior['personagem']} ({anterior.get('cla')}): "
+                    "não aparece mais na relação desta coleta."
+                )
+
+    if not clans_afetados:
+        estado["ultima_coleta_processada"] = consultado_em
+        estado["snapshot"] = snapshot_atual
+        print(
+            "Coleta de personagens sem mudanças de pontuação/horário; "
+            "nenhuma mensagem Telegram necessária."
+        )
+        return
+
+    mensagem = montar_relatorio_movimentacao(
+        resultado,
+        consultado_em,
+        snapshot_atual,
+        clans_afetados,
+        movimentacoes=movimentacoes,
+        primeira_coleta=primeira_coleta
+    )
+    partes = dividir_mensagem_telegram(mensagem)
+
+    try:
+        for indice, parte in enumerate(partes, start=1):
+            if len(partes) > 1:
+                enviar_telegram(
+                    f"Parte {indice}/{len(partes)}\n\n{parte}"
+                )
+            else:
+                enviar_telegram(parte)
+    except Exception as erro:
+        # A coleta continua; a próxima execução compara com o último
+        # snapshot notificado e tenta novamente caso ainda haja mudança.
+        print(f"Falha no relatório Telegram de personagens: {erro}")
+        return
+
+    estado["ultima_coleta_processada"] = consultado_em
+    estado["ultima_coleta_notificada"] = consultado_em
+    estado["snapshot"] = snapshot_atual
+    estado["ultimo_relatorio_enviado"] = consultado_em
+    estado["clans_incluidos_ultimo_relatorio"] = sorted(clans_afetados)
+
+    print(
+        "Relatório de movimentação enviado ao Telegram. Clãs: "
+        + ", ".join(sorted(clans_afetados))
+    )
+
+
+def atualizar_historico(historico, resultado, consultado_em=None):
     """Acrescenta a coleta atual e atualiza os melhores resultados."""
     agora = datetime.now(FUSO_HORARIO)
+    consultado_em = consultado_em or agora.isoformat()
     inicio_semana, fim_semana = identificar_semana(agora)
-    consultado_em = agora.isoformat()
 
     historico["ultima_atualizacao"] = consultado_em
     historico["servidor"] = resultado["servidor"]
     historico["servidor_id"] = resultado["servidor_id"]
+
+    historico["ultima_coleta_clas"] = {
+        "consultado_em": consultado_em,
+        "servidor": resultado["servidor"],
+        "servidor_id": resultado["servidor_id"],
+        "ranking": resultado.get("ranking_clas", []),
+        "clans_coletados": [
+            cla.get("cla") for cla in resultado.get("clans", [])
+            if cla.get("cla")
+        ],
+        "clans_com_falha": resultado.get("clans_com_falha", []),
+        "total_personagens": sum(
+            int(cla.get("quantidade_personagens") or 0)
+            for cla in resultado.get("clans", [])
+        ),
+    }
 
     quantidade_novas_observacoes = 0
 
@@ -531,7 +922,17 @@ def executar():
             "ranking_id": ID_RANKING,
             "servidor": SERVIDOR_NOME,
             "servidor_id": SERVIDOR_ID,
+            "ranking_clas": [
+                {
+                    "posicao": cla.get("posicao"),
+                    "cla": cla.get("cla"),
+                    "pontuacao": int(cla.get("pontuacao_cla") or 0),
+                    "pontuacao_texto": cla.get("pontuacao_cla_texto"),
+                }
+                for cla in clans
+            ],
             "clans": [],
+            "clans_com_falha": [],
         }
 
         for indice, cla in enumerate(clans, start=1):
@@ -573,8 +974,10 @@ def executar():
 
             except requests.RequestException as erro:
                 print(f"Falha na consulta de {cla['cla']}: {erro}")
+                resultado["clans_com_falha"].append(cla["cla"])
             except Exception as erro:
                 print(f"Erro ao processar {cla['cla']}: {erro}")
+                resultado["clans_com_falha"].append(cla["cla"])
 
         with ARQUIVO_RESULTADO.open("w", encoding="utf-8") as arquivo:
             json.dump(
@@ -585,7 +988,19 @@ def executar():
             )
 
         historico = carregar_historico()
-        novas_observacoes = atualizar_historico(historico, resultado)
+        consultado_em = datetime.now(FUSO_HORARIO).isoformat()
+
+        enviar_relatorio_movimentacao_personagens(
+            historico,
+            resultado,
+            consultado_em
+        )
+
+        novas_observacoes = atualizar_historico(
+            historico,
+            resultado,
+            consultado_em
+        )
         salvar_historico(historico)
 
         total_personagens = sum(
