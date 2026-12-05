@@ -1,1642 +1,1589 @@
 {
-    "projeto": "HYDRA MONITOR",
-    "servidor": "Awell",
-    "cla": "Hydra",
-    "ultima_atualizacao": "2026-12-04T23:55:05.547665-03:00",
-    "historico": [
+  "projeto": "HYDRA MONITOR",
+  "servidor": "Awell",
+  "cla": "Hydra",
+  "ultima_atualizacao": "2026-12-05T19:14:08.130061-03:00",
+  "historico": [
+    {
+      "data_hora": "2026-11-27T17:18:02.338633-03:00",
+      "semana_bellatra": "2026-11-21",
+      "posicao_hydra": 1,
+      "pontuacao_hydra": 620327160,
+      "cla_comparacao": "RevoltZ",
+      "pontuacao_comparacao": 610624272,
+      "diferenca_pontos": 9702888,
+      "situacao": "NA_LIDERANCA",
+      "ranking": [
         {
-            "data_hora": "2026-11-27T17:18:02.338633-03:00",
-            "semana_bellatra": "2026-11-21",
-            "posicao_hydra": 1,
-            "pontuacao_hydra": 620327160,
-            "cla_comparacao": "RevoltZ",
-            "pontuacao_comparacao": 610624272,
-            "diferenca_pontos": 9702888,
-            "situacao": "NA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 620327160
-                },
-                {
-                    "posicao": 2,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 610624272
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 489200949
-                },
-                {
-                    "posicao": 4,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 246919413
-                }
-            ]
+          "posicao": 1,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 620327160
         },
         {
-            "data_hora": "2026-11-27T18:06:25.296806-03:00",
-            "semana_bellatra": "2026-11-21",
-            "posicao_hydra": 1,
-            "pontuacao_hydra": 620327160,
-            "cla_comparacao": "RevoltZ",
-            "pontuacao_comparacao": 610624272,
-            "diferenca_pontos": 9702888,
-            "situacao": "NA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 620327160
-                },
-                {
-                    "posicao": 2,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 610624272
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 489200949
-                },
-                {
-                    "posicao": 4,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 246919413
-                }
-            ]
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 610624272
         },
         {
-            "data_hora": "2026-11-27T18:08:26.222207-03:00",
-            "semana_bellatra": "2026-11-21",
-            "posicao_hydra": 1,
-            "pontuacao_hydra": 620327160,
-            "cla_comparacao": "RevoltZ",
-            "pontuacao_comparacao": 610624272,
-            "diferenca_pontos": 9702888,
-            "situacao": "NA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 620327160
-                },
-                {
-                    "posicao": 2,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 610624272
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 489200949
-                },
-                {
-                    "posicao": 4,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 246919413
-                }
-            ]
+          "posicao": 3,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 489200949
         },
         {
-            "data_hora": "2026-11-27T18:20:27.792486-03:00",
-            "semana_bellatra": "2026-11-21",
-            "posicao_hydra": 1,
-            "pontuacao_hydra": 620327160,
-            "cla_comparacao": "RevoltZ",
-            "pontuacao_comparacao": 610624272,
-            "diferenca_pontos": 9702888,
-            "situacao": "NA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 620327160
-                },
-                {
-                    "posicao": 2,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 610624272
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 489200949
-                },
-                {
-                    "posicao": 4,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 246919413
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-01T22:33:08.926167-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 3,
-            "pontuacao_hydra": 226748136,
-            "cla_comparacao": "Resilientes",
-            "pontuacao_comparacao": 450539169,
-            "diferenca_pontos": 223791033,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 450539169
-                },
-                {
-                    "posicao": 2,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 321084273
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 226748136
-                },
-                {
-                    "posicao": 4,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 5,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 6,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-01T23:52:31.366346-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 3,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "RevoltZ",
-            "pontuacao_comparacao": 524692428,
-            "diferenca_pontos": 145076973,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 524692428
-                },
-                {
-                    "posicao": 2,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 450539169
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 4,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 5,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 6,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-02T19:27:32.263261-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 3,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "RevoltZ",
-            "pontuacao_comparacao": 565924872,
-            "diferenca_pontos": 186309417,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 565924872
-                },
-                {
-                    "posicao": 2,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 450539169
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 4,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 5,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 6,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 7,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 8,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-02T19:34:13.970504-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 3,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "RevoltZ",
-            "pontuacao_comparacao": 565924872,
-            "diferenca_pontos": 186309417,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 565924872
-                },
-                {
-                    "posicao": 2,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 450539169
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 4,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 5,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 6,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 7,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 8,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-02T22:50:56.012733-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 4,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "RevoltZ",
-            "pontuacao_comparacao": 565924872,
-            "diferenca_pontos": 186309417,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 565924872
-                },
-                {
-                    "posicao": 2,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 486352014
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 450539169
-                },
-                {
-                    "posicao": 4,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-02T23:04:25.575392-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 4,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "RevoltZ",
-            "pontuacao_comparacao": 565924872,
-            "diferenca_pontos": 186309417,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 565924872
-                },
-                {
-                    "posicao": 2,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 486352014
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 450539169
-                },
-                {
-                    "posicao": 4,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-03T11:20:44.149598-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 4,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "Resilientes",
-            "pontuacao_comparacao": 573489855,
-            "diferenca_pontos": 193874400,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 573489855
-                },
-                {
-                    "posicao": 2,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 565924872
-                },
-                {
-                    "posicao": 3,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 486352014
-                },
-                {
-                    "posicao": 4,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-03T11:21:05.207674-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 4,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "Resilientes",
-            "pontuacao_comparacao": 573489855,
-            "diferenca_pontos": 193874400,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 573489855
-                },
-                {
-                    "posicao": 2,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 565924872
-                },
-                {
-                    "posicao": 3,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 486352014
-                },
-                {
-                    "posicao": 4,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-03T18:05:12.131951-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 4,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "Resilientes",
-            "pontuacao_comparacao": 582408621,
-            "diferenca_pontos": 202793166,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 582408621
-                },
-                {
-                    "posicao": 2,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 565924872
-                },
-                {
-                    "posicao": 3,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 486352014
-                },
-                {
-                    "posicao": 4,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-03T19:51:47.792181-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 4,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "Resilientes",
-            "pontuacao_comparacao": 582408621,
-            "diferenca_pontos": 202793166,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 582408621
-                },
-                {
-                    "posicao": 2,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 565924872
-                },
-                {
-                    "posicao": 3,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 486352014
-                },
-                {
-                    "posicao": 4,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-03T21:22:43.667281-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 4,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "Resilientes",
-            "pontuacao_comparacao": 582408621,
-            "diferenca_pontos": 202793166,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 582408621
-                },
-                {
-                    "posicao": 2,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 579238626
-                },
-                {
-                    "posicao": 3,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 486352014
-                },
-                {
-                    "posicao": 4,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-03T21:45:03.566542-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 4,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "RevoltZ",
-            "pontuacao_comparacao": 584108784,
-            "diferenca_pontos": 204493329,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 584108784
-                },
-                {
-                    "posicao": 2,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 582408621
-                },
-                {
-                    "posicao": 3,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 538752291
-                },
-                {
-                    "posicao": 4,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-03T22:37:44.624982-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 4,
-            "pontuacao_hydra": 379615455,
-            "cla_comparacao": "Resilientes",
-            "pontuacao_comparacao": 615044880,
-            "diferenca_pontos": 235429425,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 615044880
-                },
-                {
-                    "posicao": 2,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 598821402
-                },
-                {
-                    "posicao": 3,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 589720620
-                },
-                {
-                    "posicao": 4,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 379615455
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-04T01:00:11.912280-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 3,
-            "pontuacao_hydra": 611544999,
-            "cla_comparacao": "upsMula",
-            "pontuacao_comparacao": 648784770,
-            "diferenca_pontos": 37239771,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 648784770
-                },
-                {
-                    "posicao": 2,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 615044880
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 611544999
-                },
-                {
-                    "posicao": 4,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 589720620
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-04T09:04:16.191043-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 3,
-            "pontuacao_hydra": 611544999,
-            "cla_comparacao": "upsMula",
-            "pontuacao_comparacao": 648784770,
-            "diferenca_pontos": 37239771,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 648784770
-                },
-                {
-                    "posicao": 2,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 622670199
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 611544999
-                },
-                {
-                    "posicao": 4,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 589720620
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-04T10:45:20.325809-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 3,
-            "pontuacao_hydra": 611544999,
-            "cla_comparacao": "upsMula",
-            "pontuacao_comparacao": 648784770,
-            "diferenca_pontos": 37239771,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 648784770
-                },
-                {
-                    "posicao": 2,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 622670199
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 611544999
-                },
-                {
-                    "posicao": 4,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 589720620
-                },
-                {
-                    "posicao": 5,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 6,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 7,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 60941367
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-04T18:50:35.412751-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 3,
-            "pontuacao_hydra": 611544999,
-            "cla_comparacao": "upsMula",
-            "pontuacao_comparacao": 648784770,
-            "diferenca_pontos": 37239771,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 648784770
-                },
-                {
-                    "posicao": 2,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 622670199
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 611544999
-                },
-                {
-                    "posicao": 4,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 589720620
-                },
-                {
-                    "posicao": 5,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 116616219
-                },
-                {
-                    "posicao": 6,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 7,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
-        },
-        {
-            "data_hora": "2026-12-04T20:35:44.889064-03:00",
-            "semana_bellatra": "2026-11-28",
-            "posicao_hydra": 3,
-            "pontuacao_hydra": 611544999,
-            "cla_comparacao": "upsMula",
-            "pontuacao_comparacao": 648784770,
-            "diferenca_pontos": 37239771,
-            "situacao": "FORA_DA_LIDERANCA",
-            "ranking": [
-                {
-                    "posicao": 1,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 648784770
-                },
-                {
-                    "posicao": 2,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 622670199
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 611544999
-                },
-                {
-                    "posicao": 4,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 589720620
-                },
-                {
-                    "posicao": 5,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 116616219
-                },
-                {
-                    "posicao": 6,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 7,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ]
+          "posicao": 4,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 246919413
         }
-    ],
-    "eventos": [],
-    "fechamentos_semanais": [
-        {
-            "semana_bellatra": "2026-11-21",
-            "data_ultima_consulta": "2026-11-27T18:20:27.792486-03:00",
-            "posicao_hydra": 1,
-            "pontuacao_hydra": 620327160,
-            "cla_campeao": "Hydra",
-            "pontuacao_campeao": 620327160,
-            "diferenca_pontos": 9702888,
-            "descricao_diferenca": "Vantagem Hydra sobre o segundo colocado",
-            "hydra_campea": true,
-            "total_perdas_lideranca": 0,
-            "total_recuperacoes_lideranca": 0,
-            "total_consultas": 4,
-            "ranking_final": [
-                {
-                    "posicao": 1,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 620327160
-                },
-                {
-                    "posicao": 2,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 610624272
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 489200949
-                },
-                {
-                    "posicao": 4,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 246919413
-                }
-            ]
-        }
-    ],
-    "viradas_semanais": {
-        "2026-11-28": {
-            "semana_bellatra": "2026-11-28",
-            "estado": "VIRADA_CONFIRMADA",
-            "confirmada": true,
-            "observacoes": [
-                {
-                    "data_hora": "2026-11-28T16:35:49.706498-03:00",
-                    "fase": "POS_VIRADA",
-                    "quantidade_clas": 1,
-                    "hydra_encontrado": false,
-                    "classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
-                },
-                {
-                    "data_hora": "2026-11-28T19:04:43.017408-03:00",
-                    "fase": "POS_VIRADA",
-                    "quantidade_clas": 1,
-                    "hydra_encontrado": false,
-                    "classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
-                }
-            ],
-            "verificacoes_vazias_consecutivas": 0,
-            "verificacoes_reducao_consecutivas": 2,
-            "verificacoes_sem_clas_consecutivas": 0,
-            "ultima_verificacao": "2026-11-28T19:04:43.017408-03:00",
-            "ultima_classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL",
-            "data_confirmacao": "2026-11-28T19:04:43.017408-03:00",
-            "motivo_confirmacao": "Duas verificações consecutivas mostraram pontuações menores que as da semana anterior.",
-            "alertas_inicio_pontuacao": {
-                "niveis_enviados": [
-                    3
-                ],
-                "niveis_cobertos": [
-                    1,
-                    2
-                ],
-                "cancelado": true,
-                "ultimo_alerta": {
-                    "nivel": 3,
-                    "data_hora": "2026-11-29T14:48:05.804020-03:00",
-                    "quantidade_clas_pontuando": 3
-                },
-                "data_cancelamento": "2026-12-01T22:33:08.926167-03:00",
-                "motivo_cancelamento": "HYDRA_COMECOU_A_PONTUAR"
-            },
-            "ultima_consulta_data_hora": "2026-12-04T20:35:44.889064-03:00",
-            "ranking_atual": [
-                {
-                    "posicao": 1,
-                    "cla": "upsMula",
-                    "servidor": "Awell",
-                    "pontuacao": 648784770
-                },
-                {
-                    "posicao": 2,
-                    "cla": "Resilientes",
-                    "servidor": "Awell",
-                    "pontuacao": 622670199
-                },
-                {
-                    "posicao": 3,
-                    "cla": "Hydra",
-                    "servidor": "Awell",
-                    "pontuacao": 611544999
-                },
-                {
-                    "posicao": 4,
-                    "cla": "RevoltZ",
-                    "servidor": "Awell",
-                    "pontuacao": 589720620
-                },
-                {
-                    "posicao": 5,
-                    "cla": "RANGERS",
-                    "servidor": "Awell",
-                    "pontuacao": 116616219
-                },
-                {
-                    "posicao": 6,
-                    "cla": "HunterS",
-                    "servidor": "Awell",
-                    "pontuacao": 109492653
-                },
-                {
-                    "posicao": 7,
-                    "cla": "PANICO",
-                    "servidor": "Awell",
-                    "pontuacao": 92547366
-                },
-                {
-                    "posicao": 8,
-                    "cla": "BattleField",
-                    "servidor": "Awell",
-                    "pontuacao": 60055146
-                },
-                {
-                    "posicao": 9,
-                    "cla": "EOBOND",
-                    "servidor": "Awell",
-                    "pontuacao": 57816741
-                },
-                {
-                    "posicao": 10,
-                    "cla": "KaTCHaNGa",
-                    "servidor": "Awell",
-                    "pontuacao": 53059425
-                }
-            ],
-            "hydra_com_pontuacao": true
-        },
-        "2026-12-05": {
-            "semana_bellatra": "2026-12-05",
-            "estado": "AGUARDANDO_MEIA_NOITE",
-            "confirmada": false,
-            "observacoes": [
-                {
-                    "data_hora": "2026-12-04T23:48:17.485527-03:00",
-                    "fase": "PRE_VIRADA",
-                    "quantidade_clas": 11,
-                    "hydra_encontrado": true,
-                    "classificacao": "OBSERVACAO_ANTES_DA_VIRADA"
-                },
-                {
-                    "data_hora": "2026-12-04T23:55:05.547665-03:00",
-                    "fase": "PRE_VIRADA",
-                    "quantidade_clas": 11,
-                    "hydra_encontrado": true,
-                    "classificacao": "OBSERVACAO_ANTES_DA_VIRADA"
-                }
-            ],
-            "verificacoes_vazias_consecutivas": 0,
-            "verificacoes_reducao_consecutivas": 0,
-            "verificacoes_sem_clas_consecutivas": 0,
-            "ultima_verificacao": "2026-12-04T23:55:05.547665-03:00",
-            "ultima_classificacao": "OBSERVACAO_ANTES_DA_VIRADA",
-            "ranking_atual": [
-                {
-                    "posicao": "01",
-                    "cla": "H0odeD",
-                    "pontuacao": 767807187,
-                    "pontuacao_texto": "767.807.187"
-                },
-                {
-                    "posicao": "02",
-                    "cla": "upsMula",
-                    "pontuacao": 648784770,
-                    "pontuacao_texto": "648.784.770"
-                },
-                {
-                    "posicao": "03",
-                    "cla": "Resilientes",
-                    "pontuacao": 629021145,
-                    "pontuacao_texto": "629.021.145"
-                },
-                {
-                    "posicao": "04",
-                    "cla": "Hydra",
-                    "pontuacao": 619292103,
-                    "pontuacao_texto": "619.292.103"
-                },
-                {
-                    "posicao": "05",
-                    "cla": "RevoltZ",
-                    "pontuacao": 589720620,
-                    "pontuacao_texto": "589.720.620"
-                },
-                {
-                    "posicao": "06",
-                    "cla": "RANGERS",
-                    "pontuacao": 116616219,
-                    "pontuacao_texto": "116.616.219"
-                },
-                {
-                    "posicao": "07",
-                    "cla": "HunterS",
-                    "pontuacao": 109492653,
-                    "pontuacao_texto": "109.492.653"
-                },
-                {
-                    "posicao": "08",
-                    "cla": "PANICO",
-                    "pontuacao": 92547366,
-                    "pontuacao_texto": "92.547.366"
-                },
-                {
-                    "posicao": "09",
-                    "cla": "BattleField",
-                    "pontuacao": 60055146,
-                    "pontuacao_texto": "60.055.146"
-                },
-                {
-                    "posicao": "10",
-                    "cla": "EOBOND",
-                    "pontuacao": 57816741,
-                    "pontuacao_texto": "57.816.741"
-                },
-                {
-                    "posicao": "11",
-                    "cla": "KaTCHaNGa",
-                    "pontuacao": 53059425,
-                    "pontuacao_texto": "53.059.425"
-                }
-            ],
-            "ultima_consulta_data_hora": "2026-12-04T23:51:48.023699-03:00",
-            "hydra_com_pontuacao": true,
-            "ranking_recuperado": {
-                "origem": "historico_personagens.json / ultima_coleta_clas",
-                "data_hora_recuperacao": "2026-12-04T23:51:48.023699-03:00",
-                "total_clas": 11,
-                "total_personagens_coletados": 71,
-                "clans_com_falha": [],
-                "validacao": "Ranking oficial recuperado; soma dos 10 personagens de H0odeD confere com a pontuacao do cla."
-            }
-        }
+      ]
     },
-    "alerta_estagnacao_hydra": {
-        "semana_bellatra": "2026-11-28",
-        "pontuacao": 611544999,
-        "ultima_alteracao": "2026-12-04T01:00:11.912280-03:00",
-        "alerta_enviado": true,
-        "data_alerta": "2026-12-04T09:04:16.191043-03:00",
-        "ultima_mudanca_observada": "2026-12-04T01:00:11.912280-03:00"
+    {
+      "data_hora": "2026-11-27T18:06:25.296806-03:00",
+      "semana_bellatra": "2026-11-21",
+      "posicao_hydra": 1,
+      "pontuacao_hydra": 620327160,
+      "cla_comparacao": "RevoltZ",
+      "pontuacao_comparacao": 610624272,
+      "diferenca_pontos": 9702888,
+      "situacao": "NA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 620327160
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 610624272
+        },
+        {
+          "posicao": 3,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 489200949
+        },
+        {
+          "posicao": 4,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 246919413
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-11-27T18:08:26.222207-03:00",
+      "semana_bellatra": "2026-11-21",
+      "posicao_hydra": 1,
+      "pontuacao_hydra": 620327160,
+      "cla_comparacao": "RevoltZ",
+      "pontuacao_comparacao": 610624272,
+      "diferenca_pontos": 9702888,
+      "situacao": "NA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 620327160
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 610624272
+        },
+        {
+          "posicao": 3,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 489200949
+        },
+        {
+          "posicao": 4,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 246919413
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-11-27T18:20:27.792486-03:00",
+      "semana_bellatra": "2026-11-21",
+      "posicao_hydra": 1,
+      "pontuacao_hydra": 620327160,
+      "cla_comparacao": "RevoltZ",
+      "pontuacao_comparacao": 610624272,
+      "diferenca_pontos": 9702888,
+      "situacao": "NA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 620327160
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 610624272
+        },
+        {
+          "posicao": 3,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 489200949
+        },
+        {
+          "posicao": 4,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 246919413
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-01T22:33:08.926167-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 3,
+      "pontuacao_hydra": 226748136,
+      "cla_comparacao": "Resilientes",
+      "pontuacao_comparacao": 450539169,
+      "diferenca_pontos": 223791033,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 450539169
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 321084273
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 226748136
+        },
+        {
+          "posicao": 4,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 5,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 6,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-01T23:52:31.366346-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 3,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "RevoltZ",
+      "pontuacao_comparacao": 524692428,
+      "diferenca_pontos": 145076973,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 524692428
+        },
+        {
+          "posicao": 2,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 450539169
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 4,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 5,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 6,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-02T19:27:32.263261-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 3,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "RevoltZ",
+      "pontuacao_comparacao": 565924872,
+      "diferenca_pontos": 186309417,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 565924872
+        },
+        {
+          "posicao": 2,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 450539169
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 4,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 5,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 6,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 7,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 8,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-02T19:34:13.970504-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 3,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "RevoltZ",
+      "pontuacao_comparacao": 565924872,
+      "diferenca_pontos": 186309417,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 565924872
+        },
+        {
+          "posicao": 2,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 450539169
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 4,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 5,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 6,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 7,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 8,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-02T22:50:56.012733-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 4,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "RevoltZ",
+      "pontuacao_comparacao": 565924872,
+      "diferenca_pontos": 186309417,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 565924872
+        },
+        {
+          "posicao": 2,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 486352014
+        },
+        {
+          "posicao": 3,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 450539169
+        },
+        {
+          "posicao": 4,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-02T23:04:25.575392-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 4,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "RevoltZ",
+      "pontuacao_comparacao": 565924872,
+      "diferenca_pontos": 186309417,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 565924872
+        },
+        {
+          "posicao": 2,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 486352014
+        },
+        {
+          "posicao": 3,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 450539169
+        },
+        {
+          "posicao": 4,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-03T11:20:44.149598-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 4,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "Resilientes",
+      "pontuacao_comparacao": 573489855,
+      "diferenca_pontos": 193874400,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 573489855
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 565924872
+        },
+        {
+          "posicao": 3,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 486352014
+        },
+        {
+          "posicao": 4,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-03T11:21:05.207674-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 4,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "Resilientes",
+      "pontuacao_comparacao": 573489855,
+      "diferenca_pontos": 193874400,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 573489855
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 565924872
+        },
+        {
+          "posicao": 3,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 486352014
+        },
+        {
+          "posicao": 4,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-03T18:05:12.131951-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 4,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "Resilientes",
+      "pontuacao_comparacao": 582408621,
+      "diferenca_pontos": 202793166,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 582408621
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 565924872
+        },
+        {
+          "posicao": 3,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 486352014
+        },
+        {
+          "posicao": 4,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-03T19:51:47.792181-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 4,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "Resilientes",
+      "pontuacao_comparacao": 582408621,
+      "diferenca_pontos": 202793166,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 582408621
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 565924872
+        },
+        {
+          "posicao": 3,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 486352014
+        },
+        {
+          "posicao": 4,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-03T21:22:43.667281-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 4,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "Resilientes",
+      "pontuacao_comparacao": 582408621,
+      "diferenca_pontos": 202793166,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 582408621
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 579238626
+        },
+        {
+          "posicao": 3,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 486352014
+        },
+        {
+          "posicao": 4,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-03T21:45:03.566542-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 4,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "RevoltZ",
+      "pontuacao_comparacao": 584108784,
+      "diferenca_pontos": 204493329,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 584108784
+        },
+        {
+          "posicao": 2,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 582408621
+        },
+        {
+          "posicao": 3,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 538752291
+        },
+        {
+          "posicao": 4,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-03T22:37:44.624982-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 4,
+      "pontuacao_hydra": 379615455,
+      "cla_comparacao": "Resilientes",
+      "pontuacao_comparacao": 615044880,
+      "diferenca_pontos": 235429425,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 615044880
+        },
+        {
+          "posicao": 2,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 598821402
+        },
+        {
+          "posicao": 3,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 589720620
+        },
+        {
+          "posicao": 4,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 379615455
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-04T01:00:11.912280-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 3,
+      "pontuacao_hydra": 611544999,
+      "cla_comparacao": "upsMula",
+      "pontuacao_comparacao": 648784770,
+      "diferenca_pontos": 37239771,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 648784770
+        },
+        {
+          "posicao": 2,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 615044880
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 611544999
+        },
+        {
+          "posicao": 4,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 589720620
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-04T09:04:16.191043-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 3,
+      "pontuacao_hydra": 611544999,
+      "cla_comparacao": "upsMula",
+      "pontuacao_comparacao": 648784770,
+      "diferenca_pontos": 37239771,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 648784770
+        },
+        {
+          "posicao": 2,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 622670199
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 611544999
+        },
+        {
+          "posicao": 4,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 589720620
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-04T10:45:20.325809-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 3,
+      "pontuacao_hydra": 611544999,
+      "cla_comparacao": "upsMula",
+      "pontuacao_comparacao": 648784770,
+      "diferenca_pontos": 37239771,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 648784770
+        },
+        {
+          "posicao": 2,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 622670199
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 611544999
+        },
+        {
+          "posicao": 4,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 589720620
+        },
+        {
+          "posicao": 5,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 6,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 7,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 60941367
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-04T18:50:35.412751-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 3,
+      "pontuacao_hydra": 611544999,
+      "cla_comparacao": "upsMula",
+      "pontuacao_comparacao": 648784770,
+      "diferenca_pontos": 37239771,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 648784770
+        },
+        {
+          "posicao": 2,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 622670199
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 611544999
+        },
+        {
+          "posicao": 4,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 589720620
+        },
+        {
+          "posicao": 5,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 116616219
+        },
+        {
+          "posicao": 6,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 7,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
+    },
+    {
+      "data_hora": "2026-12-04T20:35:44.889064-03:00",
+      "semana_bellatra": "2026-11-28",
+      "posicao_hydra": 3,
+      "pontuacao_hydra": 611544999,
+      "cla_comparacao": "upsMula",
+      "pontuacao_comparacao": 648784770,
+      "diferenca_pontos": 37239771,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 648784770
+        },
+        {
+          "posicao": 2,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 622670199
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 611544999
+        },
+        {
+          "posicao": 4,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 589720620
+        },
+        {
+          "posicao": 5,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 116616219
+        },
+        {
+          "posicao": 6,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 7,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
     }
+  ],
+  "eventos": [],
+  "fechamentos_semanais": [
+    {
+      "semana_bellatra": "2026-11-21",
+      "data_ultima_consulta": "2026-11-27T18:20:27.792486-03:00",
+      "posicao_hydra": 1,
+      "pontuacao_hydra": 620327160,
+      "cla_campeao": "Hydra",
+      "pontuacao_campeao": 620327160,
+      "diferenca_pontos": 9702888,
+      "descricao_diferenca": "Vantagem Hydra sobre o segundo colocado",
+      "hydra_campea": true,
+      "total_perdas_lideranca": 0,
+      "total_recuperacoes_lideranca": 0,
+      "total_consultas": 4,
+      "ranking_final": [
+        {
+          "posicao": 1,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 620327160
+        },
+        {
+          "posicao": 2,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 610624272
+        },
+        {
+          "posicao": 3,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 489200949
+        },
+        {
+          "posicao": 4,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 246919413
+        }
+      ]
+    }
+  ],
+  "viradas_semanais": {
+    "2026-11-28": {
+      "semana_bellatra": "2026-11-28",
+      "estado": "VIRADA_CONFIRMADA",
+      "confirmada": true,
+      "observacoes": [
+        {
+          "data_hora": "2026-11-28T16:35:49.706498-03:00",
+          "fase": "POS_VIRADA",
+          "quantidade_clas": 1,
+          "hydra_encontrado": false,
+          "classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
+        },
+        {
+          "data_hora": "2026-11-28T19:04:43.017408-03:00",
+          "fase": "POS_VIRADA",
+          "quantidade_clas": 1,
+          "hydra_encontrado": false,
+          "classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
+        }
+      ],
+      "verificacoes_vazias_consecutivas": 0,
+      "verificacoes_reducao_consecutivas": 2,
+      "verificacoes_sem_clas_consecutivas": 0,
+      "ultima_verificacao": "2026-11-28T19:04:43.017408-03:00",
+      "ultima_classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL",
+      "data_confirmacao": "2026-11-28T19:04:43.017408-03:00",
+      "motivo_confirmacao": "Duas verificações consecutivas mostraram pontuações menores que as da semana anterior.",
+      "alertas_inicio_pontuacao": {
+        "niveis_enviados": [
+          3
+        ],
+        "niveis_cobertos": [
+          1,
+          2
+        ],
+        "cancelado": true,
+        "ultimo_alerta": {
+          "nivel": 3,
+          "data_hora": "2026-11-29T14:48:05.804020-03:00",
+          "quantidade_clas_pontuando": 3
+        },
+        "data_cancelamento": "2026-12-01T22:33:08.926167-03:00",
+        "motivo_cancelamento": "HYDRA_COMECOU_A_PONTUAR"
+      },
+      "ultima_consulta_data_hora": "2026-12-04T20:35:44.889064-03:00",
+      "ranking_atual": [
+        {
+          "posicao": 1,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 648784770
+        },
+        {
+          "posicao": 2,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 622670199
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 611544999
+        },
+        {
+          "posicao": 4,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 589720620
+        },
+        {
+          "posicao": 5,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 116616219
+        },
+        {
+          "posicao": 6,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 7,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ],
+      "hydra_com_pontuacao": true
+    },
+    "2026-12-05": {
+      "semana_bellatra": "2026-12-05",
+      "estado": "POSSIVEL_NOVA_SEMANA",
+      "confirmada": false,
+      "observacoes": [
+        {
+          "data_hora": "2026-12-04T23:48:17.485527-03:00",
+          "fase": "PRE_VIRADA",
+          "quantidade_clas": 11,
+          "hydra_encontrado": true,
+          "classificacao": "OBSERVACAO_ANTES_DA_VIRADA"
+        },
+        {
+          "data_hora": "2026-12-04T23:55:05.547665-03:00",
+          "fase": "PRE_VIRADA",
+          "quantidade_clas": 11,
+          "hydra_encontrado": true,
+          "classificacao": "OBSERVACAO_ANTES_DA_VIRADA"
+        },
+        {
+          "data_hora": "2026-12-05T19:14:08.130061-03:00",
+          "fase": "POS_VIRADA",
+          "quantidade_clas": 1,
+          "hydra_encontrado": false,
+          "classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
+        }
+      ],
+      "verificacoes_vazias_consecutivas": 0,
+      "verificacoes_reducao_consecutivas": 1,
+      "verificacoes_sem_clas_consecutivas": 0,
+      "ultima_verificacao": "2026-12-05T19:14:08.130061-03:00",
+      "ultima_classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL",
+      "ranking_atual": [
+        {
+          "posicao": 1,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 53619519
+        }
+      ],
+      "ultima_consulta_data_hora": "2026-12-05T19:14:08.130061-03:00",
+      "hydra_com_pontuacao": false,
+      "ranking_recuperado": {
+        "origem": "historico_personagens.json / ultima_coleta_clas",
+        "data_hora_recuperacao": "2026-12-04T23:51:48.023699-03:00",
+        "total_clas": 11,
+        "total_personagens_coletados": 71,
+        "clans_com_falha": [],
+        "validacao": "Ranking oficial recuperado; soma dos 10 personagens de H0odeD confere com a pontuacao do cla."
+      }
+    }
+  },
+  "alerta_estagnacao_hydra": {
+    "semana_bellatra": "2026-11-28",
+    "pontuacao": 611544999,
+    "ultima_alteracao": "2026-12-04T01:00:11.912280-03:00",
+    "alerta_enviado": true,
+    "data_alerta": "2026-12-04T09:04:16.191043-03:00",
+    "ultima_mudanca_observada": "2026-12-04T01:00:11.912280-03:00"
+  }
 }
