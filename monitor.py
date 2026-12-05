@@ -363,6 +363,24 @@ def observar_virada(
         }
     )
 
+    # Mantém uma fotografia independente do ranking mais recente.
+    # Isso permite exibir a liderança durante a observação pré-virada,
+    # sem inserir essa consulta no histórico oficial da semana anterior.
+    if ranking:
+        virada["ranking_atual"] = ranking
+        virada["ultima_consulta_data_hora"] = agora.isoformat()
+
+        hydra_atual = next(
+            (
+                cla for cla in ranking
+                if cla["cla"].strip().lower() == CLA_NOME.lower()
+            ),
+            None
+        )
+        virada["hydra_com_pontuacao"] = bool(
+            hydra_atual and int(hydra_atual.get("pontuacao", 0)) > 0
+        )
+
     if virada.get("confirmada"):
         return True
 
