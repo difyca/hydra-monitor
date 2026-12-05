@@ -342,23 +342,6 @@ footer {
         height: 43px;
     }
 }
-
-/* Janela "Sobre este projeto" */
-.about-trigger{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--muted);font-size:11px;font-weight:600;cursor:pointer;transition:.2s}
-.about-trigger:hover,.about-trigger:focus-visible{border-color:var(--blue);color:var(--text);background:#1b2b42;outline:none}
-.about-dialog{width:min(620px,calc(100% - 28px));max-height:min(82vh,760px);padding:0;border:1px solid var(--border);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 24px 80px #0009}
-.about-dialog::backdrop{background:rgba(3,8,16,.78);backdrop-filter:blur(3px)}
-.about-content{padding:24px}
-.about-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
-.about-header h2{margin:0;font-size:19px;letter-spacing:.3px}
-.about-kicker{margin:4px 0 0;color:var(--muted);font-size:11px;letter-spacing:1px;text-transform:uppercase}
-.about-close{flex:0 0 auto;width:34px;height:34px;border:1px solid var(--border);border-radius:9px;background:#0e1929;color:var(--text);font-size:20px;cursor:pointer}
-.about-section{padding:13px 0;border-top:1px solid var(--border)}
-.about-section h3{margin:0 0 6px;color:var(--blue);font-size:13px}
-.about-section p{margin:0;color:#c5d3e5;font-size:13px;line-height:1.65}
-.about-section ul{margin:7px 0 0;padding-left:19px;color:#c5d3e5;font-size:13px;line-height:1.75}
-@media(max-width:560px){.about-content{padding:19px}.about-header h2{font-size:16px}}
-
 </style>
 </head>
 
@@ -372,7 +355,6 @@ footer {
         <div>
             <h1>HYDRA MONITOR</h1>
             <div class="subtitle">PRISTON TALE BRASIL • AWELL</div>
-            <button class="about-trigger" id="about-open" type="button" aria-haspopup="dialog" aria-controls="about-dialog">ⓘ Sobre este projeto</button>
         </div>
     </div>
 
@@ -483,32 +465,6 @@ footer {
         </div>
     </div>
     <div class="summary-note" id="performance-note">
-        Aguardando semanas oficialmente encerradas.
-    </div>
-</section>
-
-<section class="panel">
-    <h2>🏆 Recordes históricos do CLÃ HYDRA</h2>
-    <p class="panel-subtitle">
-        Recordes calculados somente com semanas oficialmente encerradas.
-        Vantagens e vitórias apertadas consideram apenas semanas vencidas pelo CLÃ HYDRA.
-    </p>
-
-    <div class="historical-stats-grid">
-        <div class="card">
-            <div class="card-label">Maior vantagem sobre o 2º colocado</div>
-            <div class="card-value green" id="record-largest-margin">--</div>
-        </div>
-        <div class="card">
-            <div class="card-label">Vitória mais apertada</div>
-            <div class="card-value gold" id="record-smallest-margin">--</div>
-        </div>
-        <div class="card">
-            <div class="card-label">Melhor colocação histórica</div>
-            <div class="card-value blue" id="record-best-position">--</div>
-        </div>
-    </div>
-    <div class="summary-note" id="records-note">
         Aguardando semanas oficialmente encerradas.
     </div>
 </section>
@@ -702,14 +658,23 @@ function preencherSeletor(historico, viradasSemanais) {
         .map(item => item.semana_bellatra)
         .filter(Boolean);
 
-    const semanasConfirmadas = Object.entries(viradasSemanais || {})
+    const semanasComRankingAtual = Object.entries(viradasSemanais || {})
         .filter(([semana, virada]) =>
-            Boolean(virada && virada.confirmada)
+            Boolean(
+                virada &&
+                (
+                    virada.confirmada ||
+                    (
+                        Array.isArray(virada.ranking_atual) &&
+                        virada.ranking_atual.length
+                    )
+                )
+            )
         )
         .map(([semana]) => semana);
 
     const semanas = [
-        ...new Set([...semanasHistorico, ...semanasConfirmadas])
+        ...new Set([...semanasHistorico, ...semanasComRankingAtual])
     ].sort((a, b) => b.localeCompare(a));
 
     seletor.innerHTML = "";
@@ -827,19 +792,6 @@ function renderizarDesempenho(fechamentosSemanais) {
 
     const totalSemanas = fechamentos.length;
 
-    const recordLargest = document.getElementById("record-largest-margin");
-    const recordSmallest = document.getElementById("record-smallest-margin");
-    const recordPosition = document.getElementById("record-best-position");
-    const recordsNote = document.getElementById("records-note");
-
-    if (recordLargest) recordLargest.textContent = "--";
-    if (recordSmallest) recordSmallest.textContent = "--";
-    if (recordPosition) recordPosition.textContent = "--";
-    if (recordsNote) {
-        recordsNote.textContent =
-            "Ainda não há semanas oficialmente encerradas para calcular recordes.";
-    }
-
     if (!totalSemanas) {
         document.getElementById("best-score").textContent = "--";
         document.getElementById("title-count").textContent = "0";
@@ -869,60 +821,6 @@ function renderizarDesempenho(fechamentosSemanais) {
     const mediaPontuacao = pontuacoes.reduce((soma, valor) => soma + valor, 0) / totalSemanas;
     const percentual = (totalTitulos / totalSemanas) * 100;
 
-    // Recordes são calculados exclusivamente com fechamentos oficiais.
-    const semanasComPosicao = fechamentos
-        .map(item => ({
-            semana: item.semana_bellatra,
-            posicao: Number(item.posicao_hydra)
-        }))
-        .filter(item => Number.isFinite(item.posicao) && item.posicao > 0);
-
-    const melhorPosicao = semanasComPosicao.length
-        ? Math.min(...semanasComPosicao.map(item => item.posicao))
-        : null;
-
-    const semanasVencidas = fechamentos
-        .filter(ehCampea)
-        .map(item => {
-            const ranking = Array.isArray(item.ranking_final)
-                ? item.ranking_final.slice().sort(
-                    (a, b) => Number(a.posicao || 999) - Number(b.posicao || 999)
-                )
-                : [];
-
-            const hydra = ranking.find(
-                cla => String(cla.cla || "").trim().toLowerCase() === "hydra"
-            );
-            const segundo = ranking.find(
-                cla => String(cla.cla || "").trim().toLowerCase() !== "hydra"
-            );
-
-            let margem = null;
-            if (hydra && segundo) {
-                margem = Number(hydra.pontuacao) - Number(segundo.pontuacao);
-            } else if (Number.isFinite(Number(item.diferenca_pontos))) {
-                margem = Number(item.diferenca_pontos);
-            }
-
-            return {
-                semana: item.semana_bellatra,
-                margem: Number.isFinite(margem) && margem > 0 ? margem : null
-            };
-        })
-        .filter(item => item.margem !== null);
-
-    const maiorVantagem = semanasVencidas.length
-        ? semanasVencidas.reduce((melhor, item) =>
-            item.margem > melhor.margem ? item : melhor
-        )
-        : null;
-
-    const vitoriaMaisApertada = semanasVencidas.length
-        ? semanasVencidas.reduce((menor, item) =>
-            item.margem < menor.margem ? item : menor
-        )
-        : null;
-
     let sequenciaAtual = 0;
     for (let i = fechamentos.length - 1; i >= 0; i--) {
         if (!ehCampea(fechamentos[i])) break;
@@ -939,44 +837,6 @@ function renderizarDesempenho(fechamentosSemanais) {
             minimumFractionDigits: 1,
             maximumFractionDigits: 1
         }) + "%";
-
-    if (recordLargest) {
-        recordLargest.textContent = maiorVantagem
-            ? numero(maiorVantagem.margem)
-            : "--";
-    }
-    if (recordSmallest) {
-        recordSmallest.textContent = vitoriaMaisApertada
-            ? numero(vitoriaMaisApertada.margem)
-            : "--";
-    }
-    if (recordPosition) {
-        recordPosition.textContent = melhorPosicao
-            ? melhorPosicao + "º lugar"
-            : "--";
-    }
-
-    if (recordsNote) {
-        const partesNota = [
-            "Base: " + totalSemanas + (totalSemanas === 1
-                ? " semana oficialmente encerrada."
-                : " semanas oficialmente encerradas.")
-        ];
-
-        if (maiorVantagem) {
-            partesNota.push(
-                "Maior vantagem registrada em " +
-                dataSemanaFormatada(maiorVantagem.semana) + "."
-            );
-        }
-        if (vitoriaMaisApertada) {
-            partesNota.push(
-                "Vitória mais apertada em " +
-                dataSemanaFormatada(vitoriaMaisApertada.semana) + "."
-            );
-        }
-        recordsNote.textContent = partesNota.join(" ");
-    }
 
     document.getElementById("performance-note").textContent =
         "Base: " + totalSemanas + (totalSemanas === 1
@@ -1221,7 +1081,6 @@ function obterDadosGraficoPorSemana(historicoCompleto, viradasSemanais) {
     Object.entries(viradasSemanais || {}).forEach(([semana, virada]) => {
         if (
             !virada ||
-            !virada.confirmada ||
             !Array.isArray(virada.ranking_atual) ||
             !virada.ranking_atual.length
         ) {
@@ -1501,8 +1360,8 @@ function atualizarSemana() {
     if (historicoSemana.length) {
         atual = historicoSemana[historicoSemana.length - 1];
     } else if (
-        viradaSelecionada.confirmada &&
-        Array.isArray(viradaSelecionada.ranking_atual)
+        Array.isArray(viradaSelecionada.ranking_atual) &&
+        viradaSelecionada.ranking_atual.length
     ) {
         atual = {
             data_hora: viradaSelecionada.ultima_consulta_data_hora,
@@ -1523,7 +1382,7 @@ function atualizarSemana() {
             dataSemanaFormatada(semanaSelecionada);
         document.getElementById("difference-label").textContent = "Situação";
         document.getElementById("weekly-note").textContent =
-            "A semana está confirmada, mas ainda não há uma consulta de ranking salva.";
+            "Ainda não há uma fotografia atual do ranking salva para esta semana.";
         document.getElementById("ranking").innerHTML =
             '<tr><td colspan="3">Aguardando consulta do ranking.</td></tr>';
         document.getElementById("history").innerHTML =
@@ -1706,53 +1565,6 @@ window.addEventListener("resize", function() {
     renderizarGraficoDisputaClas(historico, dadosMonitor.viradas_semanais || {});
     atualizarSemana();
 });
-</script>
-
-
-<dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title">
-  <div class="about-content">
-    <div class="about-header">
-      <div><h2 id="about-title">HYDRA MONITOR</h2><p class="about-kicker">Conheça o projeto</p></div>
-      <button class="about-close" id="about-close" type="button" aria-label="Fechar">×</button>
-    </div>
-    <section class="about-section">
-      <h3>O que é?</h3>
-      <p>É um sistema de monitoramento automático do ranking de clãs do Bellatra, no Priston Tale, servidor Awell. Seu principal objetivo é acompanhar a posição e a pontuação do CLÃ HYDRA, observando também o desempenho dos clãs concorrentes.</p>
-    </section>
-    <section class="about-section">
-      <h3>Para qual finalidade?</h3>
-      <p>Acompanhar a disputa durante a semana e avisar quando houver mudanças importantes no ranking. O sistema consulta o ranking oficial em intervalos programados, identifica as posições dos clãs e calcula a diferença de pontos entre o CLÃ HYDRA e seus concorrentes. O painel apresenta classificação, pontuações, histórico semanal, comparações e mudanças de liderança. Alertas pelo Telegram informam situações importantes, como perda ou recuperação da liderança.</p>
-    </section>
-    <section class="about-section">
-      <h3>O que esperamos dele?</h3>
-      <ul>
-        <li>Saber se o CLÃ HYDRA continua em primeiro lugar.</li>
-        <li>Acompanhar a aproximação dos concorrentes.</li>
-        <li>Identificar quando outro clã assume a liderança.</li>
-        <li>Registrar e comparar o histórico das disputas semanais.</li>
-        <li>Receber alertas sem precisar consultar o site manualmente.</li>
-        <li>Acompanhar o início da pontuação dos concorrentes e incentivar os membros do CLÃ HYDRA a pontuarem mais cedo.</li>
-      </ul>
-    </section>
-    <section class="about-section">
-      <h3>Onde queremos chegar?</h3>
-      <p>Transformar o HYDRA MONITOR em uma central de acompanhamento competitivo do Bellatra, capaz de mostrar não apenas a posição atual do CLÃ HYDRA, mas também a evolução da disputa, o comportamento dos concorrentes e os momentos em que precisamos reagir para defender a liderança.</p>
-    </section>
-  </div>
-</dialog>
-
-<script>
-(() => {
-  const dialog = document.getElementById("about-dialog");
-  const openButton = document.getElementById("about-open");
-  const closeButton = document.getElementById("about-close");
-  if (!dialog || !openButton || !closeButton) return;
-  openButton.addEventListener("click", () => dialog.showModal());
-  closeButton.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", event => {
-    if (event.target === dialog) dialog.close();
-  });
-})();
 </script>
 
 </body>
