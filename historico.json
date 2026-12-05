@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-12-04T23:48:17.485527-03:00",
+  "ultima_atualizacao": "2026-12-04T23:55:05.547665-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -1537,12 +1537,19 @@
           "quantidade_clas": 11,
           "hydra_encontrado": true,
           "classificacao": "OBSERVACAO_ANTES_DA_VIRADA"
+        },
+        {
+          "data_hora": "2026-12-04T23:55:05.547665-03:00",
+          "fase": "PRE_VIRADA",
+          "quantidade_clas": 11,
+          "hydra_encontrado": true,
+          "classificacao": "OBSERVACAO_ANTES_DA_VIRADA"
         }
       ],
       "verificacoes_vazias_consecutivas": 0,
       "verificacoes_reducao_consecutivas": 0,
       "verificacoes_sem_clas_consecutivas": 0,
-      "ultima_verificacao": "2026-12-04T23:48:17.485527-03:00",
+      "ultima_verificacao": "2026-12-04T23:55:05.547665-03:00",
       "ultima_classificacao": "OBSERVACAO_ANTES_DA_VIRADA"
     }
   },
