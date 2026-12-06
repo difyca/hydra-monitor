@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-12-05T19:14:08.130061-03:00",
+  "ultima_atualizacao": "2026-12-06T00:46:03.250027-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -1414,6 +1414,82 @@
           "pontuacao": 246919413
         }
       ]
+    },
+    {
+      "semana_bellatra": "2026-11-28",
+      "data_ultima_consulta": "2026-12-04T20:35:44.889064-03:00",
+      "posicao_hydra": 3,
+      "pontuacao_hydra": 611544999,
+      "cla_campeao": "upsMula",
+      "pontuacao_campeao": 648784770,
+      "diferenca_pontos": 37239771,
+      "descricao_diferenca": "Diferença para o clã campeão",
+      "hydra_campea": false,
+      "total_perdas_lideranca": 0,
+      "total_recuperacoes_lideranca": 0,
+      "total_consultas": 18,
+      "ranking_final": [
+        {
+          "posicao": 1,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 648784770
+        },
+        {
+          "posicao": 2,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 622670199
+        },
+        {
+          "posicao": 3,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 611544999
+        },
+        {
+          "posicao": 4,
+          "cla": "RevoltZ",
+          "servidor": "Awell",
+          "pontuacao": 589720620
+        },
+        {
+          "posicao": 5,
+          "cla": "RANGERS",
+          "servidor": "Awell",
+          "pontuacao": 116616219
+        },
+        {
+          "posicao": 6,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 109492653
+        },
+        {
+          "posicao": 7,
+          "cla": "PANICO",
+          "servidor": "Awell",
+          "pontuacao": 92547366
+        },
+        {
+          "posicao": 8,
+          "cla": "BattleField",
+          "servidor": "Awell",
+          "pontuacao": 60055146
+        },
+        {
+          "posicao": 9,
+          "cla": "EOBOND",
+          "servidor": "Awell",
+          "pontuacao": 57816741
+        },
+        {
+          "posicao": 10,
+          "cla": "KaTCHaNGa",
+          "servidor": "Awell",
+          "pontuacao": 53059425
+        }
+      ]
     }
   ],
   "viradas_semanais": {
@@ -1528,8 +1604,8 @@
     },
     "2026-12-05": {
       "semana_bellatra": "2026-12-05",
-      "estado": "POSSIVEL_NOVA_SEMANA",
-      "confirmada": false,
+      "estado": "VIRADA_CONFIRMADA",
+      "confirmada": true,
       "observacoes": [
         {
           "data_hora": "2026-12-04T23:48:17.485527-03:00",
@@ -1551,12 +1627,19 @@
           "quantidade_clas": 1,
           "hydra_encontrado": false,
           "classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
+        },
+        {
+          "data_hora": "2026-12-06T00:46:03.250027-03:00",
+          "fase": "POS_VIRADA",
+          "quantidade_clas": 1,
+          "hydra_encontrado": false,
+          "classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
         }
       ],
       "verificacoes_vazias_consecutivas": 0,
-      "verificacoes_reducao_consecutivas": 1,
+      "verificacoes_reducao_consecutivas": 2,
       "verificacoes_sem_clas_consecutivas": 0,
-      "ultima_verificacao": "2026-12-05T19:14:08.130061-03:00",
+      "ultima_verificacao": "2026-12-06T00:46:03.250027-03:00",
       "ultima_classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL",
       "ranking_atual": [
         {
@@ -1566,7 +1649,7 @@
           "pontuacao": 53619519
         }
       ],
-      "ultima_consulta_data_hora": "2026-12-05T19:14:08.130061-03:00",
+      "ultima_consulta_data_hora": "2026-12-06T00:46:03.250027-03:00",
       "hydra_com_pontuacao": false,
       "ranking_recuperado": {
         "origem": "historico_personagens.json / ultima_coleta_clas",
@@ -1575,6 +1658,20 @@
         "total_personagens_coletados": 71,
         "clans_com_falha": [],
         "validacao": "Ranking oficial recuperado; soma dos 10 personagens de H0odeD confere com a pontuacao do cla."
+      },
+      "data_confirmacao": "2026-12-06T00:46:03.250027-03:00",
+      "motivo_confirmacao": "Duas verificações consecutivas mostraram pontuações menores que as da semana anterior.",
+      "alertas_inicio_pontuacao": {
+        "niveis_enviados": [
+          1
+        ],
+        "niveis_cobertos": [],
+        "cancelado": false,
+        "ultimo_alerta": {
+          "nivel": 1,
+          "data_hora": "2026-12-06T00:46:03.250027-03:00",
+          "quantidade_clas_pontuando": 1
+        }
       }
     }
   },
