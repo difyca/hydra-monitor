@@ -17393,6 +17393,57 @@
             "classe_en": "Priestess",
             "sigla_en": "PRS",
             "sigla_pt": "SC"
+        },
+        {
+            "consultado_em": "2026-12-06T16:37:32.760318-03:00",
+            "semana_inicio": "2026-12-05",
+            "semana_fim": "2026-12-11",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "EOBOND",
+            "personagem": "SnKBnUu",
+            "pontuacao": 28741209,
+            "pontuacao_texto": "28.741.209",
+            "data_registro_site": "05/12/2026 12:56",
+            "icone_classe": "icone_ranking_01.gif",
+            "classe_pt": "Lutador",
+            "classe_en": "Fighter",
+            "sigla_en": "FS",
+            "sigla_pt": null
+        },
+        {
+            "consultado_em": "2026-12-06T16:37:32.760318-03:00",
+            "semana_inicio": "2026-12-05",
+            "semana_fim": "2026-12-11",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "EOBOND",
+            "personagem": "SrPonG",
+            "pontuacao": 14202684,
+            "pontuacao_texto": "14.202.684",
+            "data_registro_site": "05/12/2026 12:56",
+            "icone_classe": "icone_ranking_05.gif",
+            "classe_pt": "Atalanta",
+            "classe_en": "Atalanta",
+            "sigla_en": "ATS",
+            "sigla_pt": null
+        },
+        {
+            "consultado_em": "2026-12-06T16:37:32.760318-03:00",
+            "semana_inicio": "2026-12-05",
+            "semana_fim": "2026-12-11",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "EOBOND",
+            "personagem": "SraPonG",
+            "pontuacao": 10675626,
+            "pontuacao_texto": "10.675.626",
+            "data_registro_site": "05/12/2026 12:56",
+            "icone_classe": "icone_ranking_08.gif",
+            "classe_pt": "Sacerdotisa",
+            "classe_en": "Priestess",
+            "sigla_en": "PRS",
+            "sigla_pt": "SC"
         }
     ],
     "resumo_personagens": {
@@ -17851,13 +17902,13 @@
                     "melhor_pontuacao": 10675626,
                     "data_melhor_pontuacao": "2026-12-05T18:00:05.515274-03:00",
                     "cla_na_melhor_pontuacao": "EOBOND",
-                    "quantidade_observacoes": 3
+                    "quantidade_observacoes": 4
                 }
             },
             "clans_observados": [
                 "EOBOND"
             ],
-            "ultima_observacao": "2026-12-06T08:06:03.535357-03:00"
+            "ultima_observacao": "2026-12-06T16:37:32.760318-03:00"
         },
         "awell|pongjr": {
             "servidor": "Awell",
@@ -19411,13 +19462,13 @@
                     "melhor_pontuacao": 28741209,
                     "data_melhor_pontuacao": "2026-12-05T18:00:05.515274-03:00",
                     "cla_na_melhor_pontuacao": "EOBOND",
-                    "quantidade_observacoes": 3
+                    "quantidade_observacoes": 4
                 }
             },
             "clans_observados": [
                 "EOBOND"
             ],
-            "ultima_observacao": "2026-12-06T08:06:03.535357-03:00"
+            "ultima_observacao": "2026-12-06T16:37:32.760318-03:00"
         },
         "awell|srpong": {
             "servidor": "Awell",
@@ -19435,13 +19486,13 @@
                     "melhor_pontuacao": 14202684,
                     "data_melhor_pontuacao": "2026-12-05T18:00:05.515274-03:00",
                     "cla_na_melhor_pontuacao": "EOBOND",
-                    "quantidade_observacoes": 3
+                    "quantidade_observacoes": 4
                 }
             },
             "clans_observados": [
                 "EOBOND"
             ],
-            "ultima_observacao": "2026-12-06T08:06:03.535357-03:00"
+            "ultima_observacao": "2026-12-06T16:37:32.760318-03:00"
         }
     },
     "melhores_por_cla_semana": {
@@ -20534,7 +20585,7 @@
             "classe_pt": "Lutador",
             "classe_en": "Fighter",
             "icone_classe": "icone_ranking_01.gif",
-            "ultima_observacao": "2026-12-06T08:06:03.535357-03:00"
+            "ultima_observacao": "2026-12-06T16:37:32.760318-03:00"
         },
         "awell|2026-12-05|eobond|srpong": {
             "servidor": "Awell",
@@ -20547,7 +20598,7 @@
             "classe_pt": "Atalanta",
             "classe_en": "Atalanta",
             "icone_classe": "icone_ranking_05.gif",
-            "ultima_observacao": "2026-12-06T08:06:03.535357-03:00"
+            "ultima_observacao": "2026-12-06T16:37:32.760318-03:00"
         },
         "awell|2026-12-05|eobond|srapong": {
             "servidor": "Awell",
@@ -20560,13 +20611,13 @@
             "classe_pt": "Sacerdotisa",
             "classe_en": "Priestess",
             "icone_classe": "icone_ranking_08.gif",
-            "ultima_observacao": "2026-12-06T08:06:03.535357-03:00"
+            "ultima_observacao": "2026-12-06T16:37:32.760318-03:00"
         }
     },
-    "ultima_atualizacao": "2026-12-06T08:06:03.535357-03:00",
+    "ultima_atualizacao": "2026-12-06T16:37:32.760318-03:00",
     "servidor": "Awell",
     "servidor_id": 1,
-    "total_observacoes": 1023,
+    "total_observacoes": 1026,
     "total_personagens": 85,
     "total_melhores_por_cla_semana": 86,
     "telegram_personagens": {
@@ -21111,7 +21162,7 @@
         ]
     },
     "ultima_coleta_clas": {
-        "consultado_em": "2026-12-06T08:06:03.535357-03:00",
+        "consultado_em": "2026-12-06T16:37:32.760318-03:00",
         "servidor": "Awell",
         "servidor_id": 1,
         "ranking": [
