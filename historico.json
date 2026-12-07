@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-12-06T13:14:59.803444-03:00",
+  "ultima_atualizacao": "2026-12-07T09:56:51.995204-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -1644,12 +1644,18 @@
       "ranking_atual": [
         {
           "posicao": 1,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 202011480
+        },
+        {
+          "posicao": 2,
           "cla": "EOBOND",
           "servidor": "Awell",
           "pontuacao": 53619519
         }
       ],
-      "ultima_consulta_data_hora": "2026-12-06T13:14:59.803444-03:00",
+      "ultima_consulta_data_hora": "2026-12-07T09:56:51.995204-03:00",
       "hydra_com_pontuacao": false,
       "ranking_recuperado": {
         "origem": "historico_personagens.json / ultima_coleta_clas",
@@ -1663,14 +1669,15 @@
       "motivo_confirmacao": "Duas verificações consecutivas mostraram pontuações menores que as da semana anterior.",
       "alertas_inicio_pontuacao": {
         "niveis_enviados": [
-          1
+          1,
+          2
         ],
         "niveis_cobertos": [],
         "cancelado": false,
         "ultimo_alerta": {
-          "nivel": 1,
-          "data_hora": "2026-12-06T00:46:03.250027-03:00",
-          "quantidade_clas_pontuando": 1
+          "nivel": 2,
+          "data_hora": "2026-12-07T09:56:51.995204-03:00",
+          "quantidade_clas_pontuando": 2
         }
       }
     }
