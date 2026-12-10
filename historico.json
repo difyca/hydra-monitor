@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-12-09T13:09:47.053846-03:00",
+  "ultima_atualizacao": "2026-12-10T03:38:49.599107-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -1646,34 +1646,40 @@
           "posicao": 1,
           "cla": "upsMula",
           "servidor": "Awell",
-          "pontuacao": 601919460
+          "pontuacao": 652415307
         },
         {
           "posicao": 2,
+          "cla": "H0odeD",
+          "servidor": "Awell",
+          "pontuacao": 603848871
+        },
+        {
+          "posicao": 3,
           "cla": "Resilientes",
           "servidor": "Awell",
           "pontuacao": 248880906
         },
         {
-          "posicao": 3,
+          "posicao": 4,
           "cla": "Tomatinhu",
           "servidor": "Awell",
-          "pontuacao": 99982008
+          "pontuacao": 101211486
         },
         {
-          "posicao": 4,
+          "posicao": 5,
           "cla": "HoPIAbSoLuT",
           "servidor": "Awell",
           "pontuacao": 69221646
         },
         {
-          "posicao": 5,
+          "posicao": 6,
           "cla": "EOBOND",
           "servidor": "Awell",
           "pontuacao": 53619519
         }
       ],
-      "ultima_consulta_data_hora": "2026-12-09T13:09:47.053846-03:00",
+      "ultima_consulta_data_hora": "2026-12-10T03:38:49.599107-03:00",
       "hydra_com_pontuacao": false,
       "ranking_recuperado": {
         "origem": "historico_personagens.json / ultima_coleta_clas",
