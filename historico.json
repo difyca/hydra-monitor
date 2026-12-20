@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-12-20T13:00:29.410983-03:00",
+  "ultima_atualizacao": "2026-12-20T19:12:48.459875-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -1371,6 +1371,30 @@
           "pontuacao": 53059425
         }
       ]
+    },
+    {
+      "data_hora": "2026-12-20T19:12:48.459875-03:00",
+      "semana_bellatra": "2026-12-19",
+      "posicao_hydra": 2,
+      "pontuacao_hydra": 63969477,
+      "cla_comparacao": "HunterS",
+      "pontuacao_comparacao": 70710252,
+      "diferenca_pontos": 6740775,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 70710252
+        },
+        {
+          "posicao": 2,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 63969477
+        }
+      ]
     }
   ],
   "eventos": [],
@@ -1750,31 +1774,37 @@
           1
         ],
         "niveis_cobertos": [],
-        "cancelado": false,
+        "cancelado": true,
         "ultimo_alerta": {
           "nivel": 1,
           "data_hora": "2026-12-19T23:01:20.334055-03:00",
           "quantidade_clas_pontuando": 1
-        }
+        },
+        "data_cancelamento": "2026-12-20T19:12:48.459875-03:00",
+        "motivo_cancelamento": "HYDRA_COMECOU_A_PONTUAR"
       },
-      "ultima_consulta_data_hora": "2026-12-20T13:00:29.410983-03:00",
+      "ultima_consulta_data_hora": "2026-12-20T19:12:48.459875-03:00",
       "ranking_atual": [
         {
           "posicao": 1,
           "cla": "HunterS",
           "servidor": "Awell",
           "pontuacao": 70710252
+        },
+        {
+          "posicao": 2,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 63969477
         }
       ],
-      "hydra_com_pontuacao": false
+      "hydra_com_pontuacao": true
     }
   },
   "alerta_estagnacao_hydra": {
-    "semana_bellatra": "2026-11-28",
-    "pontuacao": 611544999,
-    "ultima_alteracao": "2026-12-04T01:00:11.912280-03:00",
-    "alerta_enviado": true,
-    "data_alerta": "2026-12-04T09:04:16.191043-03:00",
-    "ultima_mudanca_observada": "2026-12-04T01:00:11.912280-03:00"
+    "semana_bellatra": "2026-12-19",
+    "pontuacao": 63969477,
+    "ultima_alteracao": "2026-12-20T19:12:48.459875-03:00",
+    "alerta_enviado": false
   }
 }
