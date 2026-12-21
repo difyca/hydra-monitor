@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-12-21T07:17:26.583485-03:00",
+  "ultima_atualizacao": "2026-12-21T17:07:54.809922-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -1419,6 +1419,30 @@
           "pontuacao": 70710252
         }
       ]
+    },
+    {
+      "data_hora": "2026-12-21T17:07:54.809922-03:00",
+      "semana_bellatra": "2026-12-19",
+      "posicao_hydra": 1,
+      "pontuacao_hydra": 135758517,
+      "cla_comparacao": "HunterS",
+      "pontuacao_comparacao": 70710252,
+      "diferenca_pontos": 65048265,
+      "situacao": "NA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 135758517
+        },
+        {
+          "posicao": 2,
+          "cla": "HunterS",
+          "servidor": "Awell",
+          "pontuacao": 70710252
+        }
+      ]
     }
   ],
   "eventos": [
@@ -1817,7 +1841,7 @@
         "data_cancelamento": "2026-12-20T19:12:48.459875-03:00",
         "motivo_cancelamento": "HYDRA_COMECOU_A_PONTUAR"
       },
-      "ultima_consulta_data_hora": "2026-12-21T07:17:26.583485-03:00",
+      "ultima_consulta_data_hora": "2026-12-21T17:07:54.809922-03:00",
       "ranking_atual": [
         {
           "posicao": 1,
@@ -1839,7 +1863,8 @@
     "semana_bellatra": "2026-12-19",
     "pontuacao": 135758517,
     "ultima_alteracao": "2026-12-21T07:17:26.583485-03:00",
-    "alerta_enviado": false,
-    "ultima_mudanca_observada": "2026-12-21T07:17:26.583485-03:00"
+    "alerta_enviado": true,
+    "ultima_mudanca_observada": "2026-12-21T07:17:26.583485-03:00",
+    "data_alerta": "2026-12-21T17:07:54.809922-03:00"
   }
 }
