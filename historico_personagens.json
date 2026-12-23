@@ -31265,6 +31265,193 @@
             "classe_en": "Shaman",
             "sigla_en": "SS",
             "sigla_pt": "XM"
+        },
+        {
+            "consultado_em": "2026-12-22T21:01:48.886448-03:00",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "Hydra",
+            "personagem": "PrincesaLeia",
+            "pontuacao": 39795366,
+            "pontuacao_texto": "39.795.366",
+            "data_registro_site": "20/12/2026 13:14",
+            "icone_classe": "icone_ranking_08.gif",
+            "classe_pt": "Sacerdotisa",
+            "classe_en": "Priestess",
+            "sigla_en": "PRS",
+            "sigla_pt": "SC"
+        },
+        {
+            "consultado_em": "2026-12-22T21:01:48.886448-03:00",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "Hydra",
+            "personagem": "Samitwo",
+            "pontuacao": 34585299,
+            "pontuacao_texto": "34.585.299",
+            "data_registro_site": "21/12/2026 01:43",
+            "icone_classe": "icone_ranking_03.gif",
+            "classe_pt": "Arqueira",
+            "classe_en": "Archer",
+            "sigla_en": "AS",
+            "sigla_pt": null
+        },
+        {
+            "consultado_em": "2026-12-22T21:01:48.886448-03:00",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "Hydra",
+            "personagem": "EdSan",
+            "pontuacao": 32767530,
+            "pontuacao_texto": "32.767.530",
+            "data_registro_site": "21/12/2026 01:43",
+            "icone_classe": "icone_ranking_01.gif",
+            "classe_pt": "Lutador",
+            "classe_en": "Fighter",
+            "sigla_en": "FS",
+            "sigla_pt": null
+        },
+        {
+            "consultado_em": "2026-12-22T21:01:48.886448-03:00",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "Hydra",
+            "personagem": "8DaRKcHEk8",
+            "pontuacao": 16638069,
+            "pontuacao_texto": "16.638.069",
+            "data_registro_site": "20/12/2026 13:14",
+            "icone_classe": "icone_ranking_07.gif",
+            "classe_pt": "Mago",
+            "classe_en": "Magician",
+            "sigla_en": "MG",
+            "sigla_pt": null
+        },
+        {
+            "consultado_em": "2026-12-22T21:01:48.886448-03:00",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "Hydra",
+            "personagem": "zPrinceXp",
+            "pontuacao": 11972253,
+            "pontuacao_texto": "11.972.253",
+            "data_registro_site": "21/12/2026 01:43",
+            "icone_classe": "icone_ranking_10.gif",
+            "classe_pt": "Xamã",
+            "classe_en": "Shaman",
+            "sigla_en": "SS",
+            "sigla_pt": "XM"
+        },
+        {
+            "consultado_em": "2026-12-22T21:01:48.886448-03:00",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "HunterS",
+            "personagem": "Ryu™",
+            "pontuacao": 29286162,
+            "pontuacao_texto": "29.286.162",
+            "data_registro_site": "19/12/2026 00:25",
+            "icone_classe": "icone_ranking_06.gif",
+            "classe_pt": "Cavaleiro",
+            "classe_en": "Knight",
+            "sigla_en": "KS",
+            "sigla_pt": null
+        },
+        {
+            "consultado_em": "2026-12-22T21:01:48.886448-03:00",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "HunterS",
+            "personagem": "[C]ris™",
+            "pontuacao": 26693187,
+            "pontuacao_texto": "26.693.187",
+            "data_registro_site": "19/12/2026 00:25",
+            "icone_classe": "icone_ranking_08.gif",
+            "classe_pt": "Sacerdotisa",
+            "classe_en": "Priestess",
+            "sigla_en": "PRS",
+            "sigla_pt": "SC"
+        },
+        {
+            "consultado_em": "2026-12-22T21:01:48.886448-03:00",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "HunterS",
+            "personagem": "lBones",
+            "pontuacao": 14730903,
+            "pontuacao_texto": "14.730.903",
+            "data_registro_site": "19/12/2026 00:25",
+            "icone_classe": "icone_ranking_10.gif",
+            "classe_pt": "Xamã",
+            "classe_en": "Shaman",
+            "sigla_en": "SS",
+            "sigla_pt": "XM"
+        },
+        {
+            "consultado_em": "2026-12-22T21:01:48.886448-03:00",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "Fox",
+            "personagem": "[AC°",
+            "pontuacao": 27713445,
+            "pontuacao_texto": "27.713.445",
+            "data_registro_site": "22/12/2026 20:53",
+            "icone_classe": "icone_ranking_07.gif",
+            "classe_pt": "Mago",
+            "classe_en": "Magician",
+            "sigla_en": "MG",
+            "sigla_pt": null
+        },
+        {
+            "consultado_em": "2026-12-22T21:01:48.886448-03:00",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "Fox",
+            "personagem": "Azullit0",
+            "pontuacao": 24659448,
+            "pontuacao_texto": "24.659.448",
+            "data_registro_site": "22/12/2026 20:53",
+            "icone_classe": "icone_ranking_01.gif",
+            "classe_pt": "Lutador",
+            "classe_en": "Fighter",
+            "sigla_en": "FS",
+            "sigla_pt": null
+        },
+        {
+            "consultado_em": "2026-12-22T21:01:48.886448-03:00",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "servidor": "Awell",
+            "servidor_id": 1,
+            "cla": "Fox",
+            "personagem": "Tulsaking",
+            "pontuacao": 15537327,
+            "pontuacao_texto": "15.537.327",
+            "data_registro_site": "22/12/2026 20:53",
+            "icone_classe": "icone_ranking_10.gif",
+            "classe_pt": "Xamã",
+            "classe_en": "Shaman",
+            "sigla_en": "SS",
+            "sigla_pt": "XM"
         }
     ],
     "resumo_personagens": {
@@ -31515,13 +31702,13 @@
                     "melhor_pontuacao": 14730903,
                     "data_melhor_pontuacao": "2026-12-19T00:56:13.509028-03:00",
                     "cla_na_melhor_pontuacao": "HunterS",
-                    "quantidade_observacoes": 15
+                    "quantidade_observacoes": 16
                 }
             },
             "clans_observados": [
                 "HunterS"
             ],
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|arautodaguerra": {
             "servidor": "Awell",
@@ -31646,13 +31833,13 @@
                     "melhor_pontuacao": 26693187,
                     "data_melhor_pontuacao": "2026-12-19T00:56:13.509028-03:00",
                     "cla_na_melhor_pontuacao": "HunterS",
-                    "quantidade_observacoes": 15
+                    "quantidade_observacoes": 16
                 }
             },
             "clans_observados": [
                 "HunterS"
             ],
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|bonny¹": {
             "servidor": "Awell",
@@ -33360,13 +33547,13 @@
                     "melhor_pontuacao": 32767530,
                     "data_melhor_pontuacao": "2026-12-21T03:45:07.221428-03:00",
                     "cla_na_melhor_pontuacao": "Hydra",
-                    "quantidade_observacoes": 5
+                    "quantidade_observacoes": 6
                 }
             },
             "clans_observados": [
                 "Hydra"
             ],
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|krzlthugnigga": {
             "servidor": "Awell",
@@ -33777,13 +33964,13 @@
                     "melhor_pontuacao": 39795366,
                     "data_melhor_pontuacao": "2026-12-20T15:03:08.590523-03:00",
                     "cla_na_melhor_pontuacao": "Hydra",
-                    "quantidade_observacoes": 8
+                    "quantidade_observacoes": 9
                 }
             },
             "clans_observados": [
                 "Hydra"
             ],
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|snkbnuu": {
             "servidor": "Awell",
@@ -34638,13 +34825,13 @@
                     "melhor_pontuacao": 29286162,
                     "data_melhor_pontuacao": "2026-12-19T00:56:13.509028-03:00",
                     "cla_na_melhor_pontuacao": "HunterS",
-                    "quantidade_observacoes": 15
+                    "quantidade_observacoes": 16
                 }
             },
             "clans_observados": [
                 "HunterS"
             ],
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|8darkchek8": {
             "servidor": "Awell",
@@ -34662,13 +34849,13 @@
                     "melhor_pontuacao": 16638069,
                     "data_melhor_pontuacao": "2026-12-20T15:03:08.590523-03:00",
                     "cla_na_melhor_pontuacao": "Hydra",
-                    "quantidade_observacoes": 8
+                    "quantidade_observacoes": 9
                 }
             },
             "clans_observados": [
                 "Hydra"
             ],
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|zprincexp": {
             "servidor": "Awell",
@@ -34686,13 +34873,13 @@
                     "melhor_pontuacao": 11972253,
                     "data_melhor_pontuacao": "2026-12-21T03:45:07.221428-03:00",
                     "cla_na_melhor_pontuacao": "Hydra",
-                    "quantidade_observacoes": 8
+                    "quantidade_observacoes": 9
                 }
             },
             "clans_observados": [
                 "Hydra"
             ],
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|samitwo": {
             "servidor": "Awell",
@@ -34710,13 +34897,85 @@
                     "melhor_pontuacao": 34585299,
                     "data_melhor_pontuacao": "2026-12-21T03:45:07.221428-03:00",
                     "cla_na_melhor_pontuacao": "Hydra",
-                    "quantidade_observacoes": 5
+                    "quantidade_observacoes": 6
                 }
             },
             "clans_observados": [
                 "Hydra"
             ],
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
+        },
+        "awell|[ac°": {
+            "servidor": "Awell",
+            "personagem": "[AC°",
+            "classe_pt": "Mago",
+            "classe_en": "Magician",
+            "sigla_en": "MG",
+            "sigla_pt": null,
+            "icone_classe": "icone_ranking_07.gif",
+            "recorde_historico": 27713445,
+            "data_recorde_historico": "2026-12-22T21:01:48.886448-03:00",
+            "semanas": {
+                "2026-12-19": {
+                    "semana_fim": "2026-12-25",
+                    "melhor_pontuacao": 27713445,
+                    "data_melhor_pontuacao": "2026-12-22T21:01:48.886448-03:00",
+                    "cla_na_melhor_pontuacao": "Fox",
+                    "quantidade_observacoes": 1
+                }
+            },
+            "clans_observados": [
+                "Fox"
+            ],
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
+        },
+        "awell|azullit0": {
+            "servidor": "Awell",
+            "personagem": "Azullit0",
+            "classe_pt": "Lutador",
+            "classe_en": "Fighter",
+            "sigla_en": "FS",
+            "sigla_pt": null,
+            "icone_classe": "icone_ranking_01.gif",
+            "recorde_historico": 24659448,
+            "data_recorde_historico": "2026-12-22T21:01:48.886448-03:00",
+            "semanas": {
+                "2026-12-19": {
+                    "semana_fim": "2026-12-25",
+                    "melhor_pontuacao": 24659448,
+                    "data_melhor_pontuacao": "2026-12-22T21:01:48.886448-03:00",
+                    "cla_na_melhor_pontuacao": "Fox",
+                    "quantidade_observacoes": 1
+                }
+            },
+            "clans_observados": [
+                "Fox"
+            ],
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
+        },
+        "awell|tulsaking": {
+            "servidor": "Awell",
+            "personagem": "Tulsaking",
+            "classe_pt": "Xamã",
+            "classe_en": "Shaman",
+            "sigla_en": "SS",
+            "sigla_pt": "XM",
+            "icone_classe": "icone_ranking_10.gif",
+            "recorde_historico": 15537327,
+            "data_recorde_historico": "2026-12-22T21:01:48.886448-03:00",
+            "semanas": {
+                "2026-12-19": {
+                    "semana_fim": "2026-12-25",
+                    "melhor_pontuacao": 15537327,
+                    "data_melhor_pontuacao": "2026-12-22T21:01:48.886448-03:00",
+                    "cla_na_melhor_pontuacao": "Fox",
+                    "quantidade_observacoes": 1
+                }
+            },
+            "clans_observados": [
+                "Fox"
+            ],
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         }
     },
     "melhores_por_cla_semana": {
@@ -37198,7 +37457,7 @@
             "classe_pt": "Cavaleiro",
             "classe_en": "Knight",
             "icone_classe": "icone_ranking_06.gif",
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|2026-12-19|hunters|[c]ris™": {
             "servidor": "Awell",
@@ -37211,7 +37470,7 @@
             "classe_pt": "Sacerdotisa",
             "classe_en": "Priestess",
             "icone_classe": "icone_ranking_08.gif",
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|2026-12-19|hunters|lbones": {
             "servidor": "Awell",
@@ -37224,7 +37483,7 @@
             "classe_pt": "Xamã",
             "classe_en": "Shaman",
             "icone_classe": "icone_ranking_10.gif",
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|2026-12-19|hydra|princesaleia": {
             "servidor": "Awell",
@@ -37237,7 +37496,7 @@
             "classe_pt": "Sacerdotisa",
             "classe_en": "Priestess",
             "icone_classe": "icone_ranking_08.gif",
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|2026-12-19|hydra|8darkchek8": {
             "servidor": "Awell",
@@ -37250,7 +37509,7 @@
             "classe_pt": "Mago",
             "classe_en": "Magician",
             "icone_classe": "icone_ranking_07.gif",
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|2026-12-19|hydra|zprincexp": {
             "servidor": "Awell",
@@ -37263,7 +37522,7 @@
             "classe_pt": "Xamã",
             "classe_en": "Shaman",
             "icone_classe": "icone_ranking_10.gif",
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|2026-12-19|hydra|samitwo": {
             "servidor": "Awell",
@@ -37276,7 +37535,7 @@
             "classe_pt": "Arqueira",
             "classe_en": "Archer",
             "icone_classe": "icone_ranking_03.gif",
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
         },
         "awell|2026-12-19|hydra|edsan": {
             "servidor": "Awell",
@@ -37289,15 +37548,51 @@
             "classe_pt": "Lutador",
             "classe_en": "Fighter",
             "icone_classe": "icone_ranking_01.gif",
-            "ultima_observacao": "2026-12-22T16:44:52.419151-03:00"
+            "ultima_observacao": "2026-12-22T21:01:48.886448-03:00"
+        },
+        "awell|2026-12-19|fox|[ac°": {
+            "servidor": "Awell",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "cla": "Fox",
+            "personagem": "[AC°",
+            "melhor_pontuacao": 27713445,
+            "data_melhor_pontuacao": "2026-12-22T21:01:48.886448-03:00",
+            "classe_pt": "Mago",
+            "classe_en": "Magician",
+            "icone_classe": "icone_ranking_07.gif"
+        },
+        "awell|2026-12-19|fox|azullit0": {
+            "servidor": "Awell",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "cla": "Fox",
+            "personagem": "Azullit0",
+            "melhor_pontuacao": 24659448,
+            "data_melhor_pontuacao": "2026-12-22T21:01:48.886448-03:00",
+            "classe_pt": "Lutador",
+            "classe_en": "Fighter",
+            "icone_classe": "icone_ranking_01.gif"
+        },
+        "awell|2026-12-19|fox|tulsaking": {
+            "servidor": "Awell",
+            "semana_inicio": "2026-12-19",
+            "semana_fim": "2026-12-25",
+            "cla": "Fox",
+            "personagem": "Tulsaking",
+            "melhor_pontuacao": 15537327,
+            "data_melhor_pontuacao": "2026-12-22T21:01:48.886448-03:00",
+            "classe_pt": "Xamã",
+            "classe_en": "Shaman",
+            "icone_classe": "icone_ranking_10.gif"
         }
     },
-    "ultima_atualizacao": "2026-12-22T16:44:52.419151-03:00",
+    "ultima_atualizacao": "2026-12-22T21:01:48.886448-03:00",
     "servidor": "Awell",
     "servidor_id": 1,
-    "total_observacoes": 1839,
-    "total_personagens": 121,
-    "total_melhores_por_cla_semana": 199,
+    "total_observacoes": 1850,
+    "total_personagens": 124,
+    "total_melhores_por_cla_semana": 202,
     "telegram_personagens": {
         "ultima_coleta_processada": "2026-12-03T22:31:12.461462-03:00",
         "ultima_coleta_notificada": "2026-12-03T22:31:12.461462-03:00",
@@ -37840,7 +38135,7 @@
         ]
     },
     "ultima_coleta_clas": {
-        "consultado_em": "2026-12-22T16:44:52.419151-03:00",
+        "consultado_em": "2026-12-22T21:01:48.886448-03:00",
         "servidor": "Awell",
         "servidor_id": 1,
         "ranking": [
@@ -37855,13 +38150,20 @@
                 "cla": "HunterS",
                 "pontuacao": 70710252,
                 "pontuacao_texto": "70.710.252"
+            },
+            {
+                "posicao": "03",
+                "cla": "Fox",
+                "pontuacao": 67910220,
+                "pontuacao_texto": "67.910.220"
             }
         ],
         "clans_coletados": [
             "Hydra",
-            "HunterS"
+            "HunterS",
+            "Fox"
         ],
         "clans_com_falha": [],
-        "total_personagens": 8
+        "total_personagens": 11
     }
 }
