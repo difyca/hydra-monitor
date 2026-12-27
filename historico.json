@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-12-26T23:22:20.880495-03:00",
+  "ultima_atualizacao": "2026-12-27T06:58:22.513449-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -2487,7 +2487,7 @@
     },
     "2026-12-26": {
       "semana_bellatra": "2026-12-26",
-      "estado": "AGUARDANDO_ATUALIZACAO",
+      "estado": "POSSIVEL_NOVA_SEMANA",
       "confirmada": false,
       "observacoes": [
         {
@@ -2496,10 +2496,17 @@
           "quantidade_clas": 1,
           "hydra_encontrado": false,
           "classificacao": "RANKING_DIFERENTE_SEM_EVIDENCIA_SUFICIENTE"
+        },
+        {
+          "data_hora": "2026-12-27T06:58:22.513449-03:00",
+          "fase": "POS_VIRADA",
+          "quantidade_clas": 2,
+          "hydra_encontrado": false,
+          "classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
         }
       ],
       "verificacoes_vazias_consecutivas": 0,
-      "verificacoes_reducao_consecutivas": 0,
+      "verificacoes_reducao_consecutivas": 1,
       "verificacoes_sem_clas_consecutivas": 0,
       "ranking_atual": [
         {
@@ -2507,12 +2514,18 @@
           "cla": "upsMula",
           "servidor": "Awell",
           "pontuacao": 336327957
+        },
+        {
+          "posicao": 2,
+          "cla": "Madrugada",
+          "servidor": "Awell",
+          "pontuacao": 56846496
         }
       ],
-      "ultima_consulta_data_hora": "2026-12-26T23:22:20.880495-03:00",
+      "ultima_consulta_data_hora": "2026-12-27T06:58:22.513449-03:00",
       "hydra_com_pontuacao": false,
-      "ultima_verificacao": "2026-12-26T23:22:20.880495-03:00",
-      "ultima_classificacao": "RANKING_DIFERENTE_SEM_EVIDENCIA_SUFICIENTE"
+      "ultima_verificacao": "2026-12-27T06:58:22.513449-03:00",
+      "ultima_classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL"
     }
   },
   "alerta_estagnacao_hydra": {
