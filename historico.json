@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-12-25T22:46:41.464670-03:00",
+  "ultima_atualizacao": "2026-12-26T23:22:20.880495-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -2484,6 +2484,35 @@
         }
       ],
       "hydra_com_pontuacao": true
+    },
+    "2026-12-26": {
+      "semana_bellatra": "2026-12-26",
+      "estado": "AGUARDANDO_ATUALIZACAO",
+      "confirmada": false,
+      "observacoes": [
+        {
+          "data_hora": "2026-12-26T23:22:20.880495-03:00",
+          "fase": "POS_VIRADA",
+          "quantidade_clas": 1,
+          "hydra_encontrado": false,
+          "classificacao": "RANKING_DIFERENTE_SEM_EVIDENCIA_SUFICIENTE"
+        }
+      ],
+      "verificacoes_vazias_consecutivas": 0,
+      "verificacoes_reducao_consecutivas": 0,
+      "verificacoes_sem_clas_consecutivas": 0,
+      "ranking_atual": [
+        {
+          "posicao": 1,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 336327957
+        }
+      ],
+      "ultima_consulta_data_hora": "2026-12-26T23:22:20.880495-03:00",
+      "hydra_com_pontuacao": false,
+      "ultima_verificacao": "2026-12-26T23:22:20.880495-03:00",
+      "ultima_classificacao": "RANKING_DIFERENTE_SEM_EVIDENCIA_SUFICIENTE"
     }
   },
   "alerta_estagnacao_hydra": {
