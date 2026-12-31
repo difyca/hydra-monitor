@@ -2,7 +2,7 @@
   "projeto": "HYDRA MONITOR",
   "servidor": "Awell",
   "cla": "Hydra",
-  "ultima_atualizacao": "2026-12-30T15:20:06.579053-03:00",
+  "ultima_atualizacao": "2026-12-30T21:22:57.418080-03:00",
   "historico": [
     {
       "data_hora": "2026-11-27T17:18:02.338633-03:00",
@@ -2175,6 +2175,54 @@
           "pontuacao": 56846496
         }
       ]
+    },
+    {
+      "data_hora": "2026-12-30T21:22:57.418080-03:00",
+      "semana_bellatra": "2026-12-26",
+      "posicao_hydra": 5,
+      "pontuacao_hydra": 90757344,
+      "cla_comparacao": "AlcatraZ",
+      "pontuacao_comparacao": 937143576,
+      "diferenca_pontos": 846386232,
+      "situacao": "FORA_DA_LIDERANCA",
+      "ranking": [
+        {
+          "posicao": 1,
+          "cla": "AlcatraZ",
+          "servidor": "Awell",
+          "pontuacao": 937143576
+        },
+        {
+          "posicao": 2,
+          "cla": "upsMula",
+          "servidor": "Awell",
+          "pontuacao": 703490301
+        },
+        {
+          "posicao": 3,
+          "cla": "HoodeD",
+          "servidor": "Awell",
+          "pontuacao": 652445046
+        },
+        {
+          "posicao": 4,
+          "cla": "Resilientes",
+          "servidor": "Awell",
+          "pontuacao": 135636447
+        },
+        {
+          "posicao": 5,
+          "cla": "Hydra",
+          "servidor": "Awell",
+          "pontuacao": 90757344
+        },
+        {
+          "posicao": 6,
+          "cla": "Madrugada",
+          "servidor": "Awell",
+          "pontuacao": 56846496
+        }
+      ]
     }
   ],
   "eventos": [
@@ -2727,15 +2775,15 @@
         },
         {
           "posicao": 2,
-          "cla": "HoodeD",
+          "cla": "upsMula",
           "servidor": "Awell",
-          "pontuacao": 652445046
+          "pontuacao": 703490301
         },
         {
           "posicao": 3,
-          "cla": "upsMula",
+          "cla": "HoodeD",
           "servidor": "Awell",
-          "pontuacao": 336327957
+          "pontuacao": 652445046
         },
         {
           "posicao": 4,
@@ -2756,7 +2804,7 @@
           "pontuacao": 56846496
         }
       ],
-      "ultima_consulta_data_hora": "2026-12-30T15:20:06.579053-03:00",
+      "ultima_consulta_data_hora": "2026-12-30T21:22:57.418080-03:00",
       "hydra_com_pontuacao": true,
       "ultima_verificacao": "2026-12-27T14:17:59.124779-03:00",
       "ultima_classificacao": "PONTUACOES_REDUZIDAS_NOVA_SEMANA_POSSIVEL",
